@@ -8,6 +8,8 @@ A Rust engine with Python and Node.js SDKs for extracting structured records,
 checking their quality, removing exact duplicates, and writing resumable JSONL
 or CSV datasets.
 
+**Start here:** [Run the CLI](#quick-start) · [Use an SDK](#use-an-sdk) · [Measured results and limits](#scale-and-current-scope) · [Contribute](CONTRIBUTING.md)
+
 [![CI](https://github.com/Vamshavardhan50/crawlingo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Vamshavardhan50/crawlingo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-007f78)](LICENSE)
 
