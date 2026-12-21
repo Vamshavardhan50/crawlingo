@@ -10,6 +10,8 @@ or CSV datasets.
 
 **Start here:** [Run the CLI](#quick-start) · [Use an SDK](#use-an-sdk) · [Measured results and limits](#scale-and-current-scope) · [Contribute](CONTRIBUTING.md)
 
+**See it work:** The [local product catalog](examples/product_dataset/README.md) demonstrates extraction, validation, deduplication and resume. Its expected result is two records from two pages, with one rejected row and one duplicate record; the example documents its intentional partial-success exit.
+
 [![CI](https://github.com/Vamshavardhan50/crawlingo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Vamshavardhan50/crawlingo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-007f78)](LICENSE)
 
