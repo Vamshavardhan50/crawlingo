@@ -477,18 +477,21 @@ impl Crawler {
         })
     }
 
-    /// Spawns a background thread to repeat crawling on a fixed interval.
+    /// Runs sequential crawls in the background until cancellation. Waits between runs.
     pub fn run_scheduled(&self, interval_seconds: u64) {
         let crawler = self.clone();
-        std::thread::spawn(move || loop {
-            tracing::info!(
-                "Executing scheduled crawl loop for start url: {}",
-                crawler.start_url
-            );
-            if let Err(e) = crawler.crawl() {
-                tracing::error!("Scheduled crawl error for {}: {}", crawler.start_url, e);
+        crate::TOKIO_RUNTIME.spawn(async move {
+            let interval =
+                std::time::Duration::from_secs(interval_seconds.clamp(1, u32::MAX as u64));
+            while !crawler.cancellation_token.is_cancelled() {
+                if let Err(e) = crawler.crawl_async().await {
+                    tracing::error!("Scheduled crawl error for {}: {}", crawler.start_url, e);
+                }
+                tokio::select! {
+                    _ = crawler.cancellation_token.cancelled() => break,
+                    _ = tokio::time::sleep(interval) => {}
+                }
             }
-            std::thread::sleep(std::time::Duration::from_secs(interval_seconds));
         });
     }
 }
@@ -634,7 +637,26 @@ impl PyCrawl {
         Ok(result.results.into_iter().map(|r| r.fields).collect())
     }
 
-    pub fn build(&self, py: Python<'_>) -> PyResult<Vec<HashMap<String, String>>> {
-        self.crawl(py)
+    pub fn webhook(&mut self, url: String) {
+        self.inner.webhook_url = Some(url);
+    }
+
+    pub fn schedule(&self, interval_seconds: u32) -> PyResult<()> {
+        if interval_seconds == 0 {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "interval_seconds must be positive",
+            ));
+        }
+        self.inner.run_scheduled(interval_seconds.into());
+        Ok(())
+    }
+
+    pub fn build(&self, py: Python<'_>) -> PyResult<Vec<crate::dataset::builder::PyDatasetResult>> {
+        let result = py.detach(|| self.inner.crawl())?;
+        Ok(result
+            .results
+            .into_iter()
+            .map(|inner| crate::dataset::builder::PyDatasetResult { inner })
+            .collect())
     }
 }

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { chromium } from 'playwright';
+import { launchStudio } from '../browser.mjs';
 import { saveSelection, savePreview, validateSelection } from '../export.mjs';
 import { installLauncher, validatePageUrl } from '../launcher.mjs';
 
@@ -23,6 +23,10 @@ h1{font-size:44px;letter-spacing:-2px}small{letter-spacing:2px;color:#56766b}art
 test('export rejects unsafe paths, invalid fields and unsupported CSS', () => {
   const payload = { fields: [{ name: 'title', selector: 'h2', extract_type: 'text', required: true }] };
   assert.equal(validateSelection(payload, 'https://example.com/#anchor').url, 'https://example.com/');
+  assert.throws(() => validateSelection({ ...payload, browser_render: true }, 'https://example.com'));
+  const dynamic = { ...payload, row_selector: 'article', browser_render: true, browser_wait_ms: -1 };
+  assert.equal(validateSelection(dynamic, 'https://example.com').config.browser_wait_ms, 5000);
+  assert.throws(() => validateSelection({ ...dynamic, browser_fallback: true }, 'https://example.com'));
   for (const url of ['file:///etc/passwd', 'https://user:password@example.com/']) assert.throws(() => validateSelection(payload, url));
   assert.throws(() => validateSelection({ fields: [...payload.fields, ...payload.fields] }, 'https://example.com'));
   assert.throws(() => validateSelection({ fields: [{ ...payload.fields[0], selector: 'div > h2' }] }, 'https://example.com'));
@@ -37,7 +41,7 @@ test('real browser: pick, row scope, scroll, export, browse and navigation', asy
   const output = await mkdtemp(join(tmpdir(), 'crawlingo-inspector-'));
   let browser;
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await launchStudio({ headless: true });
     const page = await browser.newPage({ viewport: { width: 1360, height: 940 } });
     const panel = page.locator('#crawlingo-selector-studio');
     let previewDirectory;
@@ -154,6 +158,8 @@ test('real browser: pick, row scope, scroll, export, browse and navigation', asy
     await page.screenshot({ path: 'test-results/centered-spider.png' });
     await page.waitForFunction(() => document.querySelector('#crawlingo-selector-studio').shadowRoot.querySelector('#auto-progress').textContent === 'Saved collected preview.');
     const previewData = JSON.parse(await readFile(join(previewDirectory, 'records.json'), 'utf8'));
+    const lines = (await readFile(join(previewDirectory, 'records.jsonl'), 'utf8')).trim().split('\n').map(line => JSON.parse(line));
+    assert.deepEqual(lines, previewData.records);
     assert.deepEqual(previewData.records.map(item => item.title), ['Open methods collection', 'Public data handbook', 'Long-page reference']);
     assert.equal(previewData.method, 'browser-heuristic-preview');
     assert.ok(await page.evaluate(() => scrollY > 0));
@@ -191,4 +197,46 @@ test('real browser: pick, row scope, scroll, export, browse and navigation', asy
     await browser?.close();
     await new Promise(resolve => server.close(resolve));
   }
+});
+
+test('late rows, pause, resume, instant collection and rendered job options', async () => {
+  const browser = await launchStudio({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const panel = page.locator('#crawlingo-selector-studio');
+    let saved, job;
+    await page.exposeBinding('__crawlingoSavePreview', (_, records) => { saved = records; return 'Done'; });
+    await page.exposeBinding('__crawlingoExport', (_, config) => { job = config; return 'Saved'; });
+    await page.addInitScript({ path: fileURLToPath(new URL('../overlay.js', import.meta.url)) });
+    await page.route('https://fixture.test/**', route => route.fulfill({ contentType: 'text/html', body: '<main></main>' }));
+    await page.goto('https://fixture.test/');
+    await panel.locator('#limit').fill('2');
+    await panel.locator('#pace').selectOption('instant');
+    await panel.locator('#auto').click();
+    await panel.locator('#pause-auto').click();
+    await page.locator('main').evaluate(main => {
+      main.innerHTML = [1, 2, 3].map(n => '<article style="height:600px"><h2>Research directory number ' + n + '</h2></article>').join('');
+    });
+    await page.waitForTimeout(400);
+    assert.equal(saved, undefined);
+    assert.equal(await panel.locator('#phase').textContent(), 'Paused');
+    await panel.getByRole('button', { name: 'Resume' }).click();
+    await panel.getByText('Done', { exact: true }).waitFor({ timeout: 1500 });
+    assert.equal(saved.length, 2);
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    assert.equal(await panel.locator('.reach').isVisible(), false);
+    await panel.locator('#manual > summary').click();
+    await panel.locator('#row').fill('article');
+    await panel.locator('#apply-row').click();
+    await panel.locator('#selector').fill('h2');
+    await panel.locator('#add').click();
+    await panel.locator('#render').selectOption('browser');
+    await panel.locator('#export').click();
+    await panel.getByText('Saved', { exact: true }).waitFor();
+    assert.equal(job.browser_render, true);
+    assert.equal(job.browser_wait_ms, 5000);
+    await page.evaluate(() => history.pushState({}, '', '/other'));
+    await page.waitForFunction(() => document.querySelector('#crawlingo-selector-studio').shadowRoot.querySelector('#render').value === 'http');
+    assert.equal(await panel.locator('#fields li').count(), 0);
+  } finally { await browser.close(); }
 });

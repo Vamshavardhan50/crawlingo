@@ -8,7 +8,7 @@ Discover linked pages and extract a small in-memory result set.
 
 Use follow, limit, depth and concurrency to bound discovery. For a large output dataset, persist discovered URLs and pass them to DatasetJob.
 
-Node run returns DatasetResult[]. Python build returns a CrawlResults wrapper, but the native result conversion currently has a documented mismatch; review known issues.
+Node run returns DatasetResult[]. Python build returns iterable CrawlResults with one DatasetResult per successful page.
 
 Persistent crawl frontier state and DatasetJob checkpoint state are different formats and APIs.
 
@@ -19,7 +19,7 @@ Persistent crawl frontier state and DatasetJob checkpoint state are different fo
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Package export. 4 member(s) have a known limitation; see the marked entries below.
+Source snapshot: 1.0.0-alpha.3. Package export. 2 member(s) have a known limitation; see the marked entries below.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 
@@ -42,7 +42,7 @@ class Crawl
 | follow | method | 'Crawl' | Present in source |
 | with_pagination | method | 'Crawl' | Present in source |
 | limit | method | 'Crawl' | Present in source |
-| depth | method | 'Crawl' | Known limitation — read entry |
+| depth | method | 'Crawl' | Present in source |
 | field | method | 'Crawl' | Present in source |
 | auto_match | method | 'Crawl' | Present in source |
 | concurrency | method | 'Crawl' | Present in source |
@@ -52,7 +52,7 @@ class Crawl
 | cancel | method | Not annotated; see behavior notes | Present in source |
 | webhook | method | 'Crawl' | Known limitation — read entry |
 | schedule | method | Not annotated; see behavior notes | Known limitation — read entry |
-| build | method | CrawlResults | Known limitation — read entry |
+| build | method | CrawlResults | Present in source |
 
 - [__init__](crawl.md#init)
 - [resumable](crawl.md#resumable)
@@ -178,8 +178,6 @@ def limit(self, pages: int) -> 'Crawl'
 <a id="depth"></a>
 
 ## depth()
-
-Known limitation: The wrapper calls native depth(), but PyCrawl exposes max_depth(). This method cannot currently be used through the public wrapper.
 
 Set the maximum link-hop depth from the starting URL.
 
@@ -325,7 +323,7 @@ def respect_robots(self, enabled: bool) -> 'Crawl'
 
 ## cancel()
 
-Request cancellation of the crawler. Await completion before restarting or reusing its state.
+Signal cancellation of current and scheduled work. Create a new crawler for a later run.
 
 Returns / value: Not annotated; see behavior notes.
 
@@ -341,7 +339,7 @@ def cancel(self)
 
 ## webhook()
 
-Known limitation: The wrapper calls webhook(), which is not exported by PyCrawl. The Rust and Node APIs expose a webhook setting.
+Known limitation: Delivery runs in the background. The crawl can finish before the webhook arrives.
 
 Send results to an application-owned endpoint. Delivery is not an exactly-once queue and has no durable retry receipt API.
 
@@ -363,9 +361,9 @@ def webhook(self, url: str) -> 'Crawl'
 
 ## schedule()
 
-Known limitation: The wrapper calls schedule(), which is not exported by PyCrawl. Use an application scheduler around a supported operation.
+Known limitation: cancel() stops future runs. Keep the process alive and use a separate worker for durable scheduling.
 
-Start an unmanaged native background thread that repeats the crawl. Node exposes no stop/join handle for it. Prefer a worker scheduler that owns one run at a time.
+Run immediately, then wait the specified positive number of seconds after each run. Keep the process alive and call cancel() to stop. Use a new crawler to restart.
 
 Returns / value: Not annotated; see behavior notes.
 
@@ -385,9 +383,7 @@ def schedule(self, interval_seconds: int)
 
 ## build()
 
-Known limitation: PyCrawl.build returns dictionaries, while this wrapper constructs DatasetResult objects expecting native result handles. Their to_dict/export calls can fail. Prefer DatasetJob for production file exports.
-
-Run the Python crawl synchronously. Current wrapper/native result types differ; see the known issue on this member.
+Run the Python crawl synchronously and return CrawlResults.
 
 Returns / value: CrawlResults.
 
@@ -397,7 +393,7 @@ Returns / value: CrawlResults.
 def build(self) -> CrawlResults
 ```
 
-- [Source · sdk/python/crawlingo/crawl.py:211](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L211)
+- [Source · sdk/python/crawlingo/crawl.py:213](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L213)
 
 <a id="errors"></a>
 

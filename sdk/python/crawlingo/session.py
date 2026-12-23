@@ -73,7 +73,15 @@ class Session:
         return self
 
     def rate_limit(self, requests_per_second: float) -> "Session":
-        """Configure per-host rate limiter."""
+        """Set a finite per-host rate. Zero disables pacing."""
+        rate = requests_per_second
+        try:
+            valid = (isinstance(rate, (int, float)) and not isinstance(rate, bool)
+                     and math.isfinite(rate) and rate >= 0)
+        except OverflowError:
+            valid = False
+        if not valid:
+            raise ValueError("rate_limit must be finite and nonnegative (0 disables pacing)")
         self._core_session.rate_limit(requests_per_second)
         return self
 
@@ -83,7 +91,9 @@ class Session:
         return self
 
     def timeout(self, seconds: int) -> "Session":
-        """Set request timeouts."""
+        """Set a request timeout in whole seconds from 1 to 86400."""
+        if isinstance(seconds, bool) or not isinstance(seconds, int) or not 1 <= seconds <= 86400:
+            raise ValueError("timeout must be an integer between 1 and 86400 seconds")
         self._core_session.timeout(seconds)
         return self
 

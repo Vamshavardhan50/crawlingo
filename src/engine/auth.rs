@@ -96,10 +96,18 @@ impl AuthTransport {
 
 impl Transport for AuthTransport {
     fn fetch<'a>(&'a self, request: &'a FetchRequest) -> BoxFuture<'a, Result<NormalizedResponse>> {
+        self.fetch_with_options(request, Default::default())
+    }
+
+    fn fetch_with_options<'a>(
+        &'a self,
+        request: &'a FetchRequest,
+        options: crate::engine::fetcher::FetchOptions<'a>,
+    ) -> BoxFuture<'a, Result<NormalizedResponse>> {
         Box::pin(async move {
             let mut authed = request.clone();
             self.apply(&mut authed, None).await?;
-            let result = self.inner.fetch(&authed).await?;
+            let result = self.inner.fetch_with_options(&authed, options).await?;
 
             // Only a Dynamic scheme can do anything useful with a 401 — static credentials
             // (Basic/Bearer/Header/ApiKeyQuery) would just fail identically a second time.
@@ -108,7 +116,7 @@ impl Transport for AuthTransport {
                     let fresh = provider.refresh().await?;
                     let mut retried = request.clone();
                     self.apply(&mut retried, Some(&fresh)).await?;
-                    return self.inner.fetch(&retried).await;
+                    return self.inner.fetch_with_options(&retried, options).await;
                 }
             }
             Ok(result)

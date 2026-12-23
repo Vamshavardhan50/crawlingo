@@ -6,7 +6,7 @@ Browse every package export and its declared methods, fields, parameters, return
 
 ## What this reference covers
 
-34 package exports; 34 documented symbols including reachable types and helpers; 193 explicitly declared members. Inherited standard-library members are not included in this count.
+35 package exports; 35 documented symbols including reachable types and helpers; 212 explicitly declared members. Inherited standard-library members are not included in this count.
 
 These are source inventory counts, not a percentage of working features. Classes with broken or limited wrapper paths are marked in their member entries.
 
@@ -21,7 +21,7 @@ These are source inventory counts, not a percentage of working features. Classes
 | Page | 13 | Fetch one page and inspect its parsed HTML before defining a dataset schema. |
 | Element | 4 | Read one selected DOM element and its attributes. |
 | ElementCollection | 8 | Read, iterate and select from multiple DOM matches. |
-| Session | 23 | Own shared request defaults, connection pools, per-host pacing and retry settings. |
+| Session | 29 | Own shared request defaults, connection pools, per-host pacing and retry settings. |
 | CrawlingoError | 9 | Base class for failures reported by the Crawlingo engine. |
 | FetchError | 1 |  |
 | ParseError | 1 |  |
@@ -36,7 +36,7 @@ These are source inventory counts, not a percentage of working features. Classes
 | Dataset | 11 | Extract named fields from one page, with optional validation and small-result exports. |
 | DatasetResult | 5 | Read and export a single extracted field map. |
 | DatasetJob | 3 | Process a URL file into bounded, validated, resumable dataset shards. |
-| Crawl | 13 | Discover linked pages and extract a small in-memory result set. |
+| Crawl | 15 | Discover linked pages and extract a small in-memory result set. |
 | Watch | 5 | Poll selected fields and deliver detected changes to application callbacks. |
 | Sitemap | 11 | Discover URLs from a sitemap or use them to seed a bounded crawl. |
 | Downloader | 5 | Save a response to a local file or receive its bytes in memory. |
@@ -76,14 +76,16 @@ These are source inventory counts, not a percentage of working features. Classes
 
 | Symbol | Members | Purpose |
 | --- | --- | --- |
+| SessionMetrics | 7 | Per-session counters for fetch attempts, including retries and cache hits. |
 | CrawlingoErrorOptions | 7 | Optional Node error context, including inherited ErrorOptions.cause. Native context is optional. |
-| JobConfig | 14 | Shared input, output, schema and resource-limit configuration. Unknown keys are rejected. |
+| JobConfig | 18 | Shared input, output, schema and resource-limit configuration. Unknown keys are rejected. |
 | JobField | 9 | One extraction rule and its validation requirements. Exported values remain strings. |
 | JobReport | 11 | Job progress and quality counters. Completion is distinct from successful extraction. |
 | WatchChangeEvent | 5 | Node callback event with camelCase names and change types such as ContentChange and PriceChange. |
 | SitemapEntry | 4 | Sitemap URL metadata. lastmod and priority are source strings, not validated dates or numbers. |
 | DownloadResult | 6 | Response metadata and bytes actually retained/written. Check status and resumed explicitly. |
 
+- [SessionMetrics](node/session-metrics.md)
 - [CrawlingoErrorOptions](node/crawlingo-error-options.md)
 - [JobConfig](node/job-config.md)
 - [JobField](node/job-field.md)

@@ -1,3 +1,3 @@
 {
-  "names": ["rust", "python", "nodejs", "web-scraping", "data-extraction", "dataset-generation", "etl", "jsonl", "csv"]
+  "names": ["rust", "python", "nodejs", "typescript", "web-scraping", "web-crawler", "data-extraction", "dataset-generation", "change-detection", "data-validation", "deduplication", "etl", "jsonl", "csv"]
 }

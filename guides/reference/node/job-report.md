@@ -16,7 +16,7 @@ Job progress and quality counters. Completion is distinct from successful extrac
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Package export. Declared in source; this is not a runtime test result.
+Source snapshot: 1.0.0-alpha.3. Package export. Declared in source; this is not a runtime test result.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 
@@ -38,7 +38,7 @@ export interface JobReport {
 }
 ```
 
-- [sdk/nodejs/src/dataset-job.ts:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L33)
+- [sdk/nodejs/src/dataset-job.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L37)
 
 <a id="members"></a>
 
@@ -84,7 +84,7 @@ Returns / value: number.
 source_lines: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:34](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L34)
+- [Source · sdk/nodejs/src/dataset-job.ts:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L38)
 
 <a id="pages-fetched"></a>
 
@@ -100,7 +100,7 @@ Returns / value: number.
 pages_fetched: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:35](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L35)
+- [Source · sdk/nodejs/src/dataset-job.ts:39](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L39)
 
 <a id="pages-failed"></a>
 
@@ -116,7 +116,7 @@ Returns / value: number.
 pages_failed: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:36](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L36)
+- [Source · sdk/nodejs/src/dataset-job.ts:40](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L40)
 
 <a id="duplicate-urls"></a>
 
@@ -132,7 +132,7 @@ Returns / value: number.
 duplicate_urls: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L37)
+- [Source · sdk/nodejs/src/dataset-job.ts:41](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L41)
 
 <a id="records-written"></a>
 
@@ -148,7 +148,7 @@ Returns / value: number.
 records_written: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L38)
+- [Source · sdk/nodejs/src/dataset-job.ts:42](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L42)
 
 <a id="records-rejected"></a>
 
@@ -164,7 +164,7 @@ Returns / value: number.
 records_rejected: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:39](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L39)
+- [Source · sdk/nodejs/src/dataset-job.ts:43](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L43)
 
 <a id="duplicate-records"></a>
 
@@ -180,7 +180,7 @@ Returns / value: number.
 duplicate_records: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:40](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L40)
+- [Source · sdk/nodejs/src/dataset-job.ts:44](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L44)
 
 <a id="shards"></a>
 
@@ -196,7 +196,7 @@ Returns / value: number.
 shards: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:41](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L41)
+- [Source · sdk/nodejs/src/dataset-job.ts:45](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L45)
 
 <a id="complete"></a>
 
@@ -212,7 +212,7 @@ Returns / value: boolean.
 complete: boolean;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:42](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L42)
+- [Source · sdk/nodejs/src/dataset-job.ts:46](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L46)
 
 <a id="cancelled"></a>
 
@@ -228,7 +228,7 @@ Returns / value: boolean.
 cancelled: boolean;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:43](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L43)
+- [Source · sdk/nodejs/src/dataset-job.ts:47](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L47)
 
 <a id="elapsed-ms"></a>
 
@@ -244,7 +244,7 @@ Returns / value: number.
 elapsed_ms: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:44](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L44)
+- [Source · sdk/nodejs/src/dataset-job.ts:48](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L48)
 
 <a id="errors"></a>
 

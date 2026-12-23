@@ -19,7 +19,7 @@ HTTP statuses such as 404, 429 and 500 are returned through status, including af
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Package export. Declared in source; this is not a runtime test result.
+Source snapshot: 1.0.0-alpha.3. Package export. Declared in source; this is not a runtime test result.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 
@@ -108,7 +108,7 @@ constructor(nativePage: JsPage): Page
 
 ## create()
 
-Fetch and parse the URL. Node request headers/cookies merge over the session defaults; explicit timeout, proxy and profile take precedence. Python passes its Page defaults to native code, including 30 seconds and 3 retries.
+Fetch and parse the URL. Node request headers/cookies merge over the session defaults; explicit timeout, proxy and profile take precedence. Python inherits timeout and retries from the session unless supplied on Page.
 
 Returns / value: Promise<Page>.
 

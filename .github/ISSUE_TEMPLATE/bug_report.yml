@@ -11,7 +11,7 @@ body:
     id: component
     attributes:
       label: Component
-      options: [Rust engine, Python SDK, Node.js SDK, CLI, Packaging or installation]
+      options: [Rust engine, Python SDK, Node.js SDK, CLI, Developer pack or comparison report, Packaging or installation]
     validations:
       required: true
   - type: input
@@ -32,7 +32,7 @@ body:
     id: reproduce
     attributes:
       label: Minimal reproduction
-      description: Commands, job configuration and a small HTML fixture when possible.
+      description: Include the working directory, command, and a minimal job with synthetic HTML if possible. For a comparison, include the key and two small sample rows. Remove private URLs and credentials.
       render: text
     validations:
       required: true
@@ -46,7 +46,7 @@ body:
     id: actual
     attributes:
       label: Actual result and relevant logs
-      description: Include report counters and errors. Say whether this was a fresh run or resume.
+      description: Include the exit code, report counters and redacted errors. Say whether this was a fresh run or resume. Avoid uploading complete reports or state directories.
       render: text
     validations:
       required: true

@@ -1,0 +1,5 @@
+{
+  "json.schemas": [
+    { "fileMatch": ["/job.json", "/*.job.json"], "url": "./job.schema.json" }
+  ]
+}

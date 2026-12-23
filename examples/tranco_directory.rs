@@ -3,9 +3,9 @@
 use crawlingo::engine::fetcher::{FetchRequest, FetcherTier, HttpFetcher, Transport};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::fs::{self, File};
-use std::io::{BufRead, BufReader, BufWriter, Write};
+use std::io::{BufRead, BufReader, BufWriter};
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
@@ -55,35 +55,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .from_reader(response.body.as_ref())
     };
     let partial = dir.join("domains.jsonl.partial");
-    let mut domains = HashSet::with_capacity(ROWS);
-    let mut output = BufWriter::new(File::create(&partial)?);
-    for (index, row) in csv_reader().records().enumerate() {
-        let row = row?;
-        let rank = index + 1;
-        let domain = row.get(1).ok_or("missing domain")?;
-        if rank > ROWS
-            || row.len() != 2
-            || row[0].parse::<usize>()? != rank
-            || domain.is_empty()
-            || domain.contains(char::is_whitespace)
-            || !domains.insert(domain.to_ascii_lowercase())
-        {
-            return Err(format!("invalid rank, domain or duplicate at CSV record {rank}").into());
-        }
-        serde_json::to_writer(
-            &mut output,
-            &RankedDomain {
-                rank,
-                domain: domain.to_owned(),
-            },
-        )?;
-        output.write_all(b"\n")?;
-    }
-    if domains.len() != ROWS {
-        return Err(format!("expected {ROWS} unique domains, got {}", domains.len()).into());
-    }
-    drop(domains);
-    output.flush()?;
+    let mut output = BufWriter::with_capacity(256 * 1024, File::create(&partial)?);
+    crawlingo::dataset::ranked_feed::write_ranked_domains(
+        response.body.as_ref(),
+        &mut output,
+        ROWS,
+    )?;
     output.get_ref().sync_all()?;
     drop(output);
     let export_seconds = started.elapsed().as_secs_f64();

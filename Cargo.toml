@@ -5,10 +5,10 @@ edition = "2021"
 license = "MIT"
 description = "Validated datasets from web pages with bounded processing and resumable exports."
 repository = "https://github.com/Vamshavardhan50/crawlingo"
-homepage = "https://crawlingo-docs.vercel.app"
 documentation = "https://crawlingo-docs.vercel.app"
 exclude = [
     "sdk/",
+    "developer-pack/",
     "crawlingo-docs/",
     "archive/",
     "assets/",

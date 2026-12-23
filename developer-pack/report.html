@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Crawlingo · Dataset changes</title>
+<style>
+:root {
+  --bg:#0a1017; --panel:#111c27; --line:#263644; --text:#edf4f7; --muted:#a2b5c5;
+  --accent:#76e2be; --added:#76e2be; --changed:#ffc477; --removed:#ff9b98;
+  color-scheme:dark; font:16px/1.5 "Segoe UI",system-ui,sans-serif; color:var(--text); background:var(--bg);
+}
+* { box-sizing:border-box }
+body,h1,p { margin:0 }
+body { width:min(1104px,92%); margin:auto; overflow-wrap:anywhere }
+header,.title,.tools,.brand,.filters,footer { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+header,.title,.tools,footer { justify-content:space-between }
+header { padding:20px 0; border-bottom:1px solid var(--line) }
+.brand { font-size:21px; font-weight:650; letter-spacing:-.6px }
+.brand svg { width:32px; color:var(--accent) }
+.local { color:var(--accent); font:12px Consolas,monospace; letter-spacing:1.5px }
+.local:before { content:""; display:inline-block; background:currentColor; border-radius:50%; width:7px; height:7px; margin-right:10px }
+.title { margin:32px 0 24px }
+h1 { font-size:clamp(30px,4vw,44px); letter-spacing:-.045em; font-weight:600; line-height:1.2 }
+p,footer,.label { color:var(--muted); font-size:14px }
+.title p { margin-top:8px }
+code,.value { font:14px/1.6 Consolas,monospace }
+code { color:var(--accent) }
+button,input { background:transparent; border:1px solid var(--line); border-radius:8px; color:inherit; padding:10px 16px; font:500 14px "Segoe UI",system-ui,sans-serif }
+button { cursor:pointer }
+button:hover, input:hover { border-color:var(--accent) }
+button:focus-visible,input:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+button:disabled { opacity:.5; cursor:default }
+#download { display:flex; align-items:center; gap:8px; background:var(--accent); color:#08261f; font-weight:650 }
+#download:hover { background:#a1efd7 }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); background:var(--panel); border-radius:12px; overflow:hidden }
+.stat { padding:18px 24px; border-right:1px solid var(--line); display:flex; gap:14px; align-items:center }
+.stat:last-child { border:0 }
+.stat strong { font-size:30px; font-weight:550; font-variant-numeric:tabular-nums; line-height:1.2 }
+.symbol { width:32px; height:32px; display:grid; place-items:center; background:color-mix(in srgb,currentColor 10%,transparent); border-radius:8px; font:22px/1 Consolas,monospace; flex:none }
+.added { color:var(--added) } .removed { color:var(--removed) } .changed { color:var(--changed) } .unchanged { color:var(--muted) }
+.tools { margin:28px 0 16px }
+.filters { gap:4px }
+.filters button { border:1px solid transparent; padding:8px 12px; color:var(--muted) }
+.filters button:hover { color:var(--text) }
+.filters [aria-pressed=true] { background:var(--panel); color:var(--text); border-color:var(--line) }
+input { width:248px; min-width:0; max-width:100% }
+input::placeholder { color:var(--muted) }
+.grid { display:grid; grid-template-columns:1.1fr 1.6fr 1fr 1.5fr 1.5fr 16px; gap:16px; align-items:center; text-align:left; padding:16px 20px }
+.head { border-block:1px solid var(--line); font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px }
+.entry { border-bottom:1px solid var(--line) }
+.entry button { width:100%; border:0; border-radius:0; font-size:15px; line-height:1.5 }
+.entry button:hover,.entry button[aria-expanded=true] { background:var(--panel) }
+.kind { font-size:14px; font-weight:600 }
+.identity { font-weight:600 }
+.identity small { display:block; color:var(--muted); font:13px/1.6 Consolas,monospace }
+.value { white-space:pre-wrap; max-height:8em; overflow:hidden }
+.marker { color:var(--muted); font-size:20px }
+.entry button[aria-expanded=true] .marker { transform:rotate(90deg) }
+.details { padding:8px 20px 20px; background:var(--panel) }
+.details .grid { grid-template-columns:1fr 2fr 2fr; padding:8px 0; border-top:1px solid var(--line); font-size:14px }
+.details .value { max-height:none }
+#empty { text-align:center; padding:36px }
+footer { margin:16px 0 36px; font-size:13px }
+#note { color:var(--changed); margin:12px 0 }
+@media(max-width:800px) {
+  .stat { padding:12px; gap:8px }
+  .stat strong { font-size:24px }
+  .tools { gap:12px } input { width:100% }
+  .grid { gap:8px; padding:12px 8px }
+}
+@media(max-width:650px) {
+  .stats { grid-template-columns:1fr 1fr }
+  .stat:nth-child(even) { border-right:0 }
+  .stat:nth-child(-n+2) { border-bottom:1px solid var(--line) }
+  .filters { width:100%; justify-content:space-between; gap:0 }
+  .filters button { padding:10px 4px; font-size:13px }
+  .head { display:none }
+  .entry button { grid-template-columns:1fr 1fr 16px; padding:16px 8px }
+  .identity { grid-area:1/1 } .marker { grid-area:1/3 }
+  .entry .field { grid-column:1/-1 }
+  .entry button .value:before { content:attr(data-label); color:var(--muted); display:block; font-size:12px }
+  .details { padding:8px }
+  .details .grid { grid-template-columns:1fr 1fr }
+  .details .grid :first-child { grid-column:1/-1; color:var(--muted) }
+  .local { font-size:10px; letter-spacing:1px }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M12 12 7 8 5 3M11 16 5 14 2 10M11 20 5 22 3 28M13 23 10 27 10 31M20 12 25 8 27 3M21 16 27 14 30 10M21 20 27 22 29 28M19 23 22 27 22 31"/>
+      <ellipse cx="16" cy="18" rx="5" ry="7" fill="currentColor"/><circle cx="16" cy="8" r="3" fill="currentColor"/>
+    </svg>Crawlingo
+  </div>
+  <span class="local">LOCAL REPORT</span>
+</header>
+<main>
+  <div class="title">
+    <div><h1>Dataset changes</h1><p id="context"></p></div>
+    <button id="download">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M8 1v9M4 6l4 4 4-4M2 10v4h12v-4"/>
+      </svg>Export visible JSONL
+    </button>
+  </div>
+  <section class="stats" aria-label="Full dataset totals"></section>
+  <p id="note" hidden></p>
+  <div class="tools">
+    <div class="filters" role="group" aria-label="Filter changes"></div>
+    <input type="search" aria-label="Search records" placeholder="Search records">
+  </div>
+  <div class="head grid" aria-hidden="true"><span>Status</span><span>Record</span><span>Field</span><span>Before</span><span>After</span></div>
+  <div id="rows"></div>
+  <p id="empty" hidden></p>
+  <footer><span id="count" role="status"></span><span>Expand a record to see every field</span></footer>
+  <noscript>Enable JavaScript to explore this report or open changes.jsonl.</noscript>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+const find = selector => document.querySelector(selector);
+const data = JSON.parse(find('#data').textContent);
+const symbols = {added:'+', changed:'↔', removed:'−', unchanged:'='};
+const total = data.added + data.changed + data.removed;
+const label = word => word[0].toUpperCase() + word.slice(1);
+const number = n => n.toLocaleString('en-US');
+const el = (tag, text, className='') => {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
+};
+const shared = data.changed + data.unchanged;
+find('#context').append(number(shared + data.removed) + ' records before  →  ' +
+  number(shared + data.added) + ' after   ·   Matched by ', el('code', data.key));
+for (const [kind, symbol] of Object.entries(symbols)) {
+  const stat = el('div', '', 'stat');
+  const count = el('div', '');
+  count.append(el('strong', number(data[kind])), el('div', label(kind), 'label'));
+  stat.append(el('span', symbol, 'symbol ' + kind), count);
+  find('.stats').append(stat);
+}
+if (total > data.events.length) {
+  find('#note').hidden = false;
+  find('#note').textContent = 'Preview of ' + number(data.events.length) + ' changes. Open changes.jsonl for all ' + number(total) + '.';
+}
+function record(event) {
+  const {type, before, after, fields, id} = event;
+  const row = after || before;
+  const title = row.name || row.title || id;
+  const field = fields ? fields[0] : Object.keys(row).find(k => k !== data.key && k !== 'name' && k !== 'title') || data.key;
+  const format = (record, name) => record ? record[name] || '""' : '—';
+  const entry = el('div', '', 'entry');
+  const button = el('button', '', 'grid');
+  const identity = el('span', title, 'identity');
+  if (title !== id) identity.append(el('small', id));
+  button.append(el('span', symbols[type] + '  ' + label(type), 'kind ' + type), identity,
+    el('span', field + (fields?.length > 1 ? ' +' + (fields.length-1) : ''), 'field label'));
+  for (const [name, item] of [['Before',before], ['After',after]]) {
+    const value = el('span', format(item, field), 'value');
+    value.dataset.label = name;
+    value.setAttribute('aria-label', name + ' ' + value.textContent);
+    button.append(value);
+  }
+  button.append(el('span', '›', 'marker'));
+  const details = el('div', '', 'details');
+  details.hidden = true;
+  button.setAttribute('aria-expanded', 'false');
+  button.onclick = () => {
+    if (!details.childElementCount) {
+      for (const name of Object.keys(row)) {
+        const line = el('div', '', 'grid');
+        line.append(el('span', name, fields?.includes(name) ? 'changed' : ''),
+          el('span', format(before,name), 'value'), el('span', format(after,name), 'value'));
+        details.append(line);
+      }
+    }
+    details.hidden = !details.hidden;
+    button.setAttribute('aria-expanded', String(!details.hidden));
+  };
+  entry.append(button, details);
+  return entry;
+}
+let filter = 'all', visible = [];
+function render() {
+  const term = find('input').value.toLowerCase().trim();
+  visible = data.events.filter(e => (filter === 'all' || e.type === filter) &&
+    (!term || [e.before, e.after].some(row => row && JSON.stringify(row).toLowerCase().includes(term))));
+  find('#rows').replaceChildren(...visible.map(record));
+  find('#count').textContent = number(visible.length) + ' of ' + number(total) + ' changes';
+  find('#empty').hidden = visible.length > 0;
+  find('#empty').textContent = !total ? 'No records changed.' : !data.events.length ?
+    'Open changes.jsonl to inspect large records.' : 'No matches. Try another filter or search.';
+  find('#download').disabled = !visible.length;
+  for (const button of find('.filters').children) button.setAttribute('aria-pressed', String(button.value === filter));
+}
+for (const kind of ['all','added','changed','removed']) {
+  const button = el('button', label(kind));
+  button.value = kind;
+  button.onclick = () => { filter = kind; render(); };
+  find('.filters').append(button);
+}
+find('input').oninput = render;
+find('#download').onclick = () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(visible.map(e => JSON.stringify(e)+'\n'), {type:'application/x-ndjson'}));
+  link.download = 'visible-changes.jsonl';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+render();
+</script>
+</body>
+</html>

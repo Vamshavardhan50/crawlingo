@@ -17,8 +17,9 @@ separate synthetic load, live-site extraction and native idle memory.
    not automatically faster and consumes more memory.
 3. HTTP bodies are read with a byte ceiling. Known-length responses reserve at
    most 64 KiB initially to reduce buffer growth without trusting arbitrary large
-   Content-Length declarations. The job's own response limit is also checked
-   after transport; it is not a replacement for the transport's streaming ceiling.
+   Content-Length declarations. For successful responses the built-in
+   HTTP reader also enforces the job limit during download. Rendered and
+   custom responses are checked after fetching, before parsing.
 4. CSS queries share compiled selectors. The global cache retains at most 4,096
    entries and excludes selector strings over 4,096 bytes. Additional selectors
    still execute but are parsed without retention. Public get_or_compile preserves

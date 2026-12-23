@@ -10,7 +10,7 @@ Node text/html properties return arrays. Python text() concatenates text, while 
 
 Node indices are zero-based. first()/at() return null when no element exists; Python first()/last()/nth() return None.
 
-Python filter/map run application callbacks in Python. Known issue: iteration over a materialized filtered collection currently exits without yielding its stored items; use texts() or explicit nth() access until corrected.
+Python filter/map run application callbacks in Python. Filtered elements retain their document order during iteration and map().
 
 - [Node.js API index](../node.md)
 - [Implementation status and known gaps](../implementation-status.md)
@@ -19,7 +19,7 @@ Python filter/map run application callbacks in Python. Known issue: iteration ov
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Package export. Declared in source; this is not a runtime test result.
+Source snapshot: 1.0.0-alpha.3. Package export. Declared in source; this is not a runtime test result.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 

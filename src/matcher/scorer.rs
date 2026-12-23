@@ -141,7 +141,21 @@ pub fn composite_score(
         .unwrap_or_default();
     let class_score = class_similarity(&class_list, &fingerprint.class_list);
 
-    let attribute_score = attribute_similarity(&node.attrs, &fingerprint.attributes);
+    // Class tokens already have their own weight. A class rename shouldn't also
+    // count as losing every other attribute on an otherwise unchanged element.
+    let attributes = &fingerprint.attributes;
+    let count = |map: &HashMap<String, String>| map.len() - usize::from(map.contains_key("class"));
+    let common = node
+        .attrs
+        .iter()
+        .filter(|(key, value)| key.as_str() != "class" && attributes.get(*key) == Some(*value))
+        .count();
+    let union = count(attributes) + count(&node.attrs) - common;
+    let attribute_score = if union == 0 {
+        1.0
+    } else {
+        common as f64 / union as f64
+    };
 
     // Build temporary ancestor path for current node to compare with fingerprint path
     let mut current_ancestor_path = Vec::new();
@@ -208,6 +222,26 @@ pub fn composite_score(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn class_changes_are_scored_only_once() {
+        let tree =
+            crate::parser::streaming::parse_html(b"<span class='price' data-id='5'>10</span>")
+                .unwrap();
+        let index = crate::selector::css::query(&tree, ".price")[0];
+        let mut fp =
+            DomFingerprint::generate(&tree, index, "https://example.org", ".price").unwrap();
+        fp.attributes.insert("class".into(), "amount".into());
+        fp.class_list = vec!["amount".into()];
+        let score = composite_score(&tree, index, &fp, None);
+        assert_eq!(score.class_score, 0.0);
+        assert_eq!(score.attribute_score, 1.0);
+        fp.attributes.insert("data-id".into(), "6".into());
+        assert_eq!(
+            composite_score(&tree, index, &fp, None).attribute_score,
+            0.0
+        );
+    }
 
     #[test]
     fn test_similarities() {

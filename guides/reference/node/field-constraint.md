@@ -17,7 +17,7 @@ DatasetSchema.addField/add_field accepts these three values directly; it does no
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Package export. Declared in source; this is not a runtime test result.
+Source snapshot: 1.0.0-alpha.3. Package export. Declared in source; this is not a runtime test result.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 

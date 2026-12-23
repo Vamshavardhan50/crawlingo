@@ -1,0 +1,10 @@
+{
+  "name": "crawlingo-developer-pack",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node run.cjs",
+    "demo": "python demo.py --node"
+  },
+  "dependencies": { "crawlingo": "1.0.0-alpha.3" }
+}

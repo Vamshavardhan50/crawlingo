@@ -142,13 +142,21 @@ struct MetricsTransport {
 
 impl Transport for MetricsTransport {
     fn fetch<'a>(&'a self, request: &'a FetchRequest) -> BoxFuture<'a, Result<NormalizedResponse>> {
+        self.fetch_with_options(request, Default::default())
+    }
+
+    fn fetch_with_options<'a>(
+        &'a self,
+        request: &'a FetchRequest,
+        options: crate::engine::fetcher::FetchOptions<'a>,
+    ) -> BoxFuture<'a, Result<NormalizedResponse>> {
         Box::pin(async move {
             let host = url::Url::parse(&request.url)
                 .ok()
                 .and_then(|u| u.host_str().map(String::from))
                 .unwrap_or_default();
             let start = Instant::now();
-            let result = self.inner.fetch(request).await;
+            let result = self.inner.fetch_with_options(request, options).await;
             let elapsed = start.elapsed();
             match &result {
                 Ok(resp) => {

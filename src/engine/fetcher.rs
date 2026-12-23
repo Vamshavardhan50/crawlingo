@@ -152,6 +152,13 @@ pub struct NormalizedResponse {
     pub timings: ResponseTimings,
 }
 
+/// Per-dispatch job settings. Direct requests use the transport defaults.
+#[derive(Clone, Copy, Default)]
+pub struct FetchOptions<'a> {
+    pub max_response_bytes: Option<usize>,
+    pub wait_for_rows: Option<(&'a str, Duration)>,
+}
+
 /// The unified, object-safe interface that all fetching transports must implement.
 ///
 /// Returning a [`BoxFuture`] (rather than an `impl Future` via RPITIT) keeps the trait
@@ -161,6 +168,15 @@ pub struct NormalizedResponse {
 pub trait Transport: Send + Sync {
     /// Executes the fetch operation for a single request, returning a normalized response.
     fn fetch<'a>(&'a self, request: &'a FetchRequest) -> BoxFuture<'a, Result<NormalizedResponse>>;
+
+    /// Custom transports may opt into streaming limits. Jobs still check returned bodies.
+    fn fetch_with_options<'a>(
+        &'a self,
+        request: &'a FetchRequest,
+        _options: FetchOptions<'a>,
+    ) -> BoxFuture<'a, Result<NormalizedResponse>> {
+        self.fetch(request)
+    }
 }
 
 /// Strategy for executing fetches via standard HTTP client pooling and emulation.
@@ -258,7 +274,11 @@ impl HttpFetcher {
 impl HttpFetcher {
     /// Performs the actual network fetch. Kept as an inherent `async fn` for ergonomics;
     /// the object-safe [`Transport`] impl simply boxes this future.
-    async fn execute(&self, request: &FetchRequest) -> Result<NormalizedResponse> {
+    async fn execute(
+        &self,
+        request: &FetchRequest,
+        options: FetchOptions<'_>,
+    ) -> Result<NormalizedResponse> {
         // Reuse a pooled client for this transport configuration. The per-request timeout is
         // applied on the request builder (below) rather than the client, so a single client can
         // serve requests with differing timeouts without defeating reuse.
@@ -328,34 +348,30 @@ impl HttpFetcher {
             "utf-8".to_string()
         };
 
-        if resp
-            .content_length()
-            .is_some_and(|length| length > self.max_response_bytes as u64)
-        {
-            return Err(CrawlingoError::FetchError(
-                "response exceeds byte limit".into(),
-            ));
-        }
-        use futures::StreamExt;
-        // Avoid repeated buffer growth for ordinary known-length responses without
-        // trusting an untrusted Content-Length to reserve the entire body up front.
-        let initial_capacity = resp
-            .content_length()
-            .unwrap_or(0)
-            .min(self.max_response_bytes as u64)
-            .min(64 * 1024) as usize;
-        let mut stream = resp.bytes_stream();
-        let mut body = bytes::BytesMut::with_capacity(initial_capacity);
-        while let Some(chunk) = stream.next().await {
-            let chunk = chunk.map_err(|e| transport_error(e, request.timeout))?;
-            if chunk.len() > self.max_response_bytes.saturating_sub(body.len()) {
-                return Err(CrawlingoError::FetchError(
-                    "response exceeds byte limit".into(),
-                ));
+        // Jobs consume only the status and headers on failure. Dropping the error
+        // body preserves retry and fallback decisions even for huge error pages.
+        let body = if options.max_response_bytes.is_some() && !(200..300).contains(&status) {
+            Bytes::new()
+        } else {
+            let limit = self
+                .max_response_bytes
+                .min(options.max_response_bytes.unwrap_or(usize::MAX));
+            let length = resp.content_length().unwrap_or(0);
+            if length > limit as u64 {
+                return Err(CrawlingoError::ResponseTooLarge { limit });
             }
-            body.extend_from_slice(&chunk);
-        }
-        let body = body.freeze();
+            use futures::StreamExt;
+            let mut stream = resp.bytes_stream();
+            let mut body = bytes::BytesMut::with_capacity(length.min(64 * 1024) as usize);
+            while let Some(chunk) = stream.next().await {
+                let chunk = chunk.map_err(|e| transport_error(e, request.timeout))?;
+                if chunk.len() > limit.saturating_sub(body.len()) {
+                    return Err(CrawlingoError::ResponseTooLarge { limit });
+                }
+                body.extend_from_slice(&chunk);
+            }
+            body.freeze()
+        };
         let timings = ResponseTimings {
             total_duration: start_time.elapsed(),
             ..ResponseTimings::default()
@@ -376,7 +392,15 @@ impl HttpFetcher {
 
 impl Transport for HttpFetcher {
     fn fetch<'a>(&'a self, request: &'a FetchRequest) -> BoxFuture<'a, Result<NormalizedResponse>> {
-        Box::pin(self.execute(request))
+        self.fetch_with_options(request, FetchOptions::default())
+    }
+
+    fn fetch_with_options<'a>(
+        &'a self,
+        request: &'a FetchRequest,
+        options: FetchOptions<'a>,
+    ) -> BoxFuture<'a, Result<NormalizedResponse>> {
+        Box::pin(self.execute(request, options))
     }
 }
 
@@ -419,6 +443,14 @@ impl BrowserFetcher {
 #[cfg(feature = "browser")]
 impl Transport for BrowserFetcher {
     fn fetch<'a>(&'a self, request: &'a FetchRequest) -> BoxFuture<'a, Result<NormalizedResponse>> {
+        self.fetch_with_options(request, FetchOptions::default())
+    }
+
+    fn fetch_with_options<'a>(
+        &'a self,
+        request: &'a FetchRequest,
+        options: FetchOptions<'a>,
+    ) -> BoxFuture<'a, Result<NormalizedResponse>> {
         Box::pin(async move {
             let manager = self
                 .manager
@@ -426,7 +458,9 @@ impl Transport for BrowserFetcher {
                     super::browser::BrowserManager::new(super::browser::BrowserConfig::from_env())
                 })
                 .await?;
-            manager.fetch_page(request).await
+            manager
+                .fetch_page_with_wait(request, options.wait_for_rows)
+                .await
         })
     }
 }
@@ -580,6 +614,15 @@ impl FetchManager {
     /// the transport's perspective). A `Retry-After` response header takes precedence over the
     /// computed exponential backoff when present.
     pub async fn dispatch(&self, request: FetchRequest) -> Result<NormalizedResponse> {
+        self.dispatch_with_options(request, FetchOptions::default())
+            .await
+    }
+
+    pub async fn dispatch_with_options(
+        &self,
+        request: FetchRequest,
+        options: FetchOptions<'_>,
+    ) -> Result<NormalizedResponse> {
         let parsed_url = crate::util::url::UrlValidator::default().validate(&request.url)?;
         let host = parsed_url.host_str().unwrap_or("");
 
@@ -609,9 +652,15 @@ impl FetchManager {
             self.rate_limiter.wait(host, rps).await;
             let fetch = async {
                 match request.tier {
-                    FetcherTier::Browser => self.browser_strategy.fetch(&request).await,
+                    FetcherTier::Browser => {
+                        self.browser_strategy
+                            .fetch_with_options(&request, options)
+                            .await
+                    }
                     FetcherTier::Standard | FetcherTier::Stealthy => {
-                        self.http_strategy.fetch(&request).await
+                        self.http_strategy
+                            .fetch_with_options(&request, options)
+                            .await
                     }
                 }
             };

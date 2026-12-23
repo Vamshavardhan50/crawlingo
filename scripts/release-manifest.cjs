@@ -10,6 +10,7 @@ const pythonVersion = fs.readFileSync(path.join(root, 'sdk/python/pyproject.toml
 const targets = ['x86_64-unknown-linux-gnu', 'x86_64-apple-darwin', 'aarch64-apple-darwin', 'x86_64-pc-windows-msvc'];
 const files = fs.readdirSync(directory).filter(name => !['release-manifest.json', 'SHA256SUMS'].includes(name)).sort();
 const required = [
+  'crawlingo-developer-pack.zip',
   `crawlingo-${version}.tgz`, `crawlingo-${version}.crate`,
   `crawlingo-${pythonVersion}.tar.gz`,
   `crawlingo-${version}-rustdoc.tar.gz`,

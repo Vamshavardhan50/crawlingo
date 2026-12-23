@@ -37,10 +37,12 @@ checkouts produce the same provenance. Rust binding inputs are included.
 
 The generator extracts declarations, not runtime test results. Review the
 authored behavior, examples and known-issue notes when changing implementation.
-The current audit records Python Crawl depth/webhook/schedule binding gaps, a
-Crawl result-shape mismatch, ineffective `Page.before_parse` replacement and
-materialized `ElementCollection` iteration. Node scheduled crawls also lack a
-public cancellation/join handle. Do not advertise those paths as production-ready.
+The development bindings support Python crawl depth, webhooks, scheduled
+cancellation and page replacement before parsing. Python collections iterate
+over the filtered selection. Both SDKs expose cancellation for scheduled crawls.
+Keep the process alive for background work. Neither SDK offers a durable queue
+or join handle. See the [current limitations](reference/implementation-status.md#issues)
+before relying on webhook delivery or scheduling.
 
 ## Build and export the book
 

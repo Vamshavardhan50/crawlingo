@@ -4,6 +4,7 @@
 //!
 //! | Command  | Description |
 //! |----------|-------------|
+//! | `dataset` | Validate, export or resume a JSON dataset job. |
 //! | `fetch`  | Fetch a single URL and print the page HTML or markdown. |
 //! | `crawl`  | Multi-page crawl: follow links, extract fields, output JSON/CSV. |
 //! | `sitemap`| Parse and list all URLs in a sitemap (or sitemap index). |
@@ -92,16 +93,16 @@ fn main() {
             concurrency: usize,
 
             /// Politeness delay between requests, in seconds.
-            #[arg(long, default_value = "0")]
+            #[arg(long, default_value = "0", value_parser = parse_delay)]
             delay: f64,
 
             /// Field definitions as `name:css_selector` pairs (repeatable).
             /// E.g. `--field title:h1 --field price:.price`
-            #[arg(long = "field", value_name = "NAME:SELECTOR")]
-            fields: Vec<String>,
+            #[arg(long = "field", value_name = "NAME:SELECTOR", value_parser = parse_field)]
+            fields: Vec<(String, String)>,
 
             /// Output format: `json` (default) or `csv`.
-            #[arg(long, default_value = "json")]
+            #[arg(long, default_value = "json", value_parser = ["json", "csv"])]
             output: String,
 
             /// Persist crawl state to this path for resumable crawling.
@@ -182,10 +183,7 @@ fn main() {
     match cli.command {
         Commands::Dataset { job } => {
             let result = (|| -> crawlingo::error::Result<_> {
-                let config: crawlingo::dataset::JobConfig =
-                    serde_json::from_reader(std::fs::File::open(job)?).map_err(|e| {
-                        crawlingo::error::CrawlingoError::ConfigError(e.to_string())
-                    })?;
+                let config = read_job(&job)?;
                 let job = crawlingo::dataset::DatasetJob::new(config, session)?;
                 crawlingo::TOKIO_RUNTIME.block_on(async {
                     let cancel = job.cancellation.clone();
@@ -287,22 +285,23 @@ fn main() {
             output,
             resume,
         } => {
-            // Parse field definitions: "name:selector"
+            let mut names = std::collections::HashSet::new();
+            for (name, _) in &fields {
+                if !names.insert(name) {
+                    eprintln!("Duplicate --field name '{name}'");
+                    std::process::exit(2);
+                }
+            }
             let dataset_fields: Vec<DatasetField> = fields
-                .iter()
-                .filter_map(|f| {
-                    let mut parts = f.splitn(2, ':');
-                    let name = parts.next()?.trim().to_string();
-                    let selector = parts.next()?.trim().to_string();
-                    Some(DatasetField {
-                        name,
-                        selector,
-                        selector_type: "css".to_string(),
-                        #[cfg(feature = "python")]
-                        transform: None,
-                        default: None,
-                        extract_type: Default::default(),
-                    })
+                .into_iter()
+                .map(|(name, selector)| DatasetField {
+                    name,
+                    selector,
+                    selector_type: "css".to_string(),
+                    #[cfg(feature = "python")]
+                    transform: None,
+                    default: None,
+                    extract_type: Default::default(),
                 })
                 .collect();
 
@@ -340,7 +339,14 @@ fn main() {
                             h.extend(results[0].fields.keys().cloned());
                             h
                         };
-                        println!("{}", headers.join(","));
+                        println!(
+                            "{}",
+                            headers
+                                .iter()
+                                .map(|h| csv_escape(h))
+                                .collect::<Vec<_>>()
+                                .join(",")
+                        );
                         for r in &results.results {
                             let mut row =
                                 vec![csv_escape(&r.url), csv_escape(&r.timestamp.to_rfc3339())];
@@ -489,13 +495,76 @@ fn main() {
     }
 }
 
+#[cfg(feature = "cli")]
+fn read_job(path: &std::path::Path) -> crawlingo::error::Result<crawlingo::dataset::JobConfig> {
+    use crawlingo::error::CrawlingoError::ConfigError;
+    let data = std::fs::read_to_string(path)
+        .map_err(|e| ConfigError(format!("Cannot read job '{}': {e}", path.display())))?;
+    serde_json::from_str(data.trim_start_matches('\u{feff}'))
+        .map_err(|e| ConfigError(format!("Invalid job '{}': {e}", path.display())))
+}
+
+#[cfg(feature = "cli")]
+fn parse_field(raw: &str) -> Result<(String, String), &'static str> {
+    let (name, selector) = raw.split_once(':').unwrap_or_default();
+    let (name, selector) = (name.trim(), selector.trim());
+    if name.is_empty() || selector.is_empty() {
+        return Err("expected NAME:SELECTOR, for example title:h1");
+    }
+    Ok((name.into(), selector.into()))
+}
+
+#[cfg(feature = "cli")]
+fn parse_delay(raw: &str) -> Result<f64, &'static str> {
+    raw.parse::<f64>()
+        .ok()
+        .filter(|value| std::time::Duration::try_from_secs_f64(*value).is_ok())
+        .ok_or("expected a finite, nonnegative duration in seconds")
+}
+
 /// Minimal CSV cell escaping: wrap in quotes and double any internal quotes.
 #[cfg(feature = "cli")]
 fn csv_escape(s: &str) -> String {
-    if s.contains(',') || s.contains('"') || s.contains('\n') {
+    if s.contains([',', '"', '\n', '\r']) {
         format!("\"{}\"", s.replace('"', "\"\""))
     } else {
         s.to_string()
+    }
+}
+
+#[cfg(all(test, feature = "cli"))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn validates_fields_delays_and_csv_without_network_access() {
+        for invalid in ["title", " :h1", "price: "] {
+            assert!(parse_field(invalid).is_err());
+        }
+        assert_eq!(
+            parse_field(" title: td:nth-child(2)").unwrap().1,
+            "td:nth-child(2)"
+        );
+        for invalid in ["-1", "inf", "NaN", "1e30"] {
+            assert!(parse_delay(invalid).is_err());
+        }
+        assert_eq!(csv_escape("name,price"), "\"name,price\"");
+        assert_eq!(csv_escape("A\rB"), "\"A\rB\"");
+    }
+
+    #[test]
+    fn job_reader_handles_bom_and_reports_missing_paths() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("local.job.json");
+        assert!(read_job(&path)
+            .unwrap_err()
+            .to_string()
+            .contains("local.job.json"));
+        std::fs::write(&path, "\u{feff}{\"urls_file\":\"urls.txt\"}").unwrap();
+        assert_eq!(
+            read_job(&path).unwrap().urls_file,
+            std::path::Path::new("urls.txt")
+        );
     }
 }
 

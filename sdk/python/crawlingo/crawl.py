@@ -107,7 +107,7 @@ class Crawl:
     def depth(self, max_depth: int) -> "Crawl":
         """Set maximum links hops/crawling depth level."""
         try:
-            self._core_crawl.depth(max_depth)
+            self._core_crawl.max_depth(max_depth)
         except Exception as e:
             raise handle_core_exception(e)
         return self
@@ -202,7 +202,9 @@ class Crawl:
         return self
 
     def schedule(self, interval_seconds: int):
-        """Schedule crawling loop to execute periodically in the background."""
+        """Run immediately and repeat after each interval until cancel() is called."""
+        if type(interval_seconds) is not int or not 1 <= interval_seconds <= 4294967295:
+            raise ValueError("interval_seconds must be a positive 32-bit integer")
         try:
             self._core_crawl.schedule(interval_seconds)
         except Exception as e:

@@ -5,6 +5,9 @@ pub enum CrawlingoError {
     #[error("Fetch failed: {0}")]
     FetchError(String),
 
+    #[error("response exceeds byte limit ({limit} bytes)")]
+    ResponseTooLarge { limit: usize },
+
     #[error("Parse failed: {0}")]
     ParseError(String),
 

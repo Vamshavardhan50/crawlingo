@@ -1,6 +1,16 @@
 import { JsSession } from './native.js';
 import { callNative } from './errors';
 
+export interface SessionMetrics {
+  requests: number;
+  successes: number;
+  failures: number;
+  bytes_in: number;
+  avg_latency_ms: number;
+  status_counts: Record<string, number>;
+  per_host: Record<string, { requests: number; successes: number; failures: number }>;
+}
+
 export class Session {
   public readonly inner: JsSession;
 
@@ -67,12 +77,47 @@ export class Session {
     return this;
   }
 
+  public metrics(): SessionMetrics {
+    return callNative(() => this.inner.metrics()) as SessionMetrics;
+  }
+
+  public enableResponseCache(maxEntries = 1024, ttlSeconds = 300): this {
+    if (![maxEntries, ttlSeconds].every(n => Number.isInteger(n) && n >= 0 && n <= 0xffffffff) || !maxEntries) {
+      throw new RangeError('Cache capacity must be positive and TTL nonnegative, both 32-bit integers');
+    }
+    callNative(() => this.inner.enableResponseCache(maxEntries, ttlSeconds));
+    return this;
+  }
+
+  public basicAuth(username: string, password: string): this {
+    callNative(() => this.inner.setAuth('basic', username, password));
+    return this;
+  }
+
+  public bearerAuth(token: string): this {
+    callNative(() => this.inner.setAuth('bearer', '', token));
+    return this;
+  }
+
+  public headerAuth(name: string, value: string): this {
+    callNative(() => this.inner.setAuth('header', name, value));
+    return this;
+  }
+
+  public apiKeyAuth(name: string, value: string): this {
+    callNative(() => this.inner.setAuth('query', name, value));
+    return this;
+  }
+
   public proxy(proxyUrl: string): this {
     callNative(() => this.inner.proxy(proxyUrl));
     return this;
   }
 
   public rateLimit(requestsPerSecond: number): this {
+    if (!Number.isFinite(requestsPerSecond) || requestsPerSecond < 0) {
+      throw new RangeError('rateLimit must be finite and nonnegative (0 disables pacing)');
+    }
     callNative(() => this.inner.rateLimit(requestsPerSecond));
     return this;
   }
@@ -83,6 +128,9 @@ export class Session {
   }
 
   public timeout(seconds: number): this {
+    if (!Number.isInteger(seconds) || seconds < 1 || seconds > 86400) {
+      throw new RangeError('timeout must be an integer between 1 and 86400 seconds');
+    }
     callNative(() => this.inner.timeout(seconds));
     return this;
   }
@@ -92,7 +140,7 @@ export class Session {
     return this;
   }
 
-  public fetcherTier(tier: 'standard' | 'stealthy'): this {
+  public fetcherTier(tier: 'standard' | 'stealthy' | 'browser'): this {
     callNative(() => this.inner.fetcherTier(tier));
     return this;
   }

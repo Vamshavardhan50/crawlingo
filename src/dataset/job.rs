@@ -1,6 +1,9 @@
 //! Bounded, resumable URL-file → dataset jobs. Output shards are committed before
 //! their checkpoint, so an interrupted batch is replayed without publishing it twice.
-use crate::engine::{fetcher::FetchRequest, session::Session};
+use crate::engine::{
+    fetcher::{FetchRequest, FetcherTier, NormalizedResponse},
+    session::Session,
+};
 use crate::error::{CrawlingoError, Result};
 use crate::extraction::{ExtractionEngine, ExtractionType};
 use crate::parser::{document::Page, streaming::HtmlParser};
@@ -55,6 +58,16 @@ impl Default for JobField {
     }
 }
 
+fn disabled(value: &bool) -> bool {
+    !value
+}
+fn no_wait(ms: &u64) -> bool {
+    *ms == 0
+}
+fn default_browser_limit(value: &usize) -> bool {
+    *value == 2
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct JobConfig {
@@ -76,6 +89,17 @@ pub struct JobConfig {
     /// Empty means all extracted fields. Metadata such as source URL is excluded.
     pub dedup_fields: Vec<String>,
     pub respect_robots: bool,
+    /// Retry HTTP 403/503 or an absent row selector once with Chromium.
+    #[serde(skip_serializing_if = "disabled")]
+    pub browser_fallback: bool,
+    /// Use Chromium on the first request, including for pages with placeholder rows.
+    #[serde(skip_serializing_if = "disabled")]
+    pub browser_render: bool,
+    /// Maximum time for rendered rows to appear and finish finite animations.
+    #[serde(skip_serializing_if = "no_wait")]
+    pub browser_wait_ms: u64,
+    #[serde(skip_serializing_if = "default_browser_limit")]
+    pub browser_concurrency: usize,
     /// jsonl or csv. Each shard has a fixed schema and its own header for CSV.
     pub format: String,
 }
@@ -95,6 +119,10 @@ impl Default for JobConfig {
             deduplicate: true,
             dedup_fields: Vec::new(),
             respect_robots: true,
+            browser_fallback: false,
+            browser_render: false,
+            browser_wait_ms: 0,
+            browser_concurrency: 2,
             format: "jsonl".into(),
         }
     }
@@ -195,6 +223,13 @@ impl DatasetJob {
         // One immutable configuration per run, shared by extraction workers.
         let shared_config = Arc::new(self.config.clone());
         let cfg = shared_config.as_ref();
+        // A typo in the input path should not leave an empty job or a state lock.
+        let mut source = BufReader::new(File::open(&cfg.urls_file).map_err(|e| {
+            error(format!(
+                "Cannot open URL file '{}': {e}",
+                cfg.urls_file.display()
+            ))
+        })?);
         std::fs::create_dir_all(&cfg.output_dir)?;
         // Sled's exclusive lock prevents concurrent writers to this job directory.
         let db = sled::Config::new()
@@ -207,7 +242,6 @@ impl DatasetJob {
                     .clamp(32 << 20, 128 << 20),
             )
             .open()?;
-        let mut source = BufReader::new(File::open(&cfg.urls_file)?);
         let input = file_integrity(&cfg.urls_file)?;
         // Storage v2 binds the input to SHA-256 and requires committed shard integrity data.
         let signature = json(&(2u32, env!("CARGO_PKG_VERSION"), cfg, &input))?;
@@ -258,6 +292,14 @@ impl DatasetJob {
                 .map_or(1, usize::from)
                 .min(cfg.concurrency),
         ));
+        // Opening a second tab can suspend animation frames in the first.
+        // Queue animation-sensitive pages before the request timeout starts.
+        // Ordinary browser loads and the HTTP stage retain their concurrency.
+        let browser_slots = Arc::new(tokio::sync::Semaphore::new(if cfg.browser_wait_ms > 0 {
+            1
+        } else {
+            cfg.browser_concurrency
+        }));
         checkpoint.report.cancelled = false;
         loop {
             if self.cancellation.is_cancelled() {
@@ -276,8 +318,13 @@ impl DatasetJob {
                 if n > 8192 {
                     return Err(error("URL-file line exceeds 8192 bytes"));
                 }
+                let raw = if offset == 0 {
+                    line.trim_start_matches('\u{feff}')
+                } else {
+                    &line
+                };
                 offset += n as u64;
-                inputs.push(line.trim().to_string());
+                inputs.push(raw.trim().to_string());
             }
             if inputs.is_empty() {
                 checkpoint.report.complete = true;
@@ -326,8 +373,11 @@ impl DatasetJob {
                 let robots = robots.clone();
                 let config = shared_config.clone();
                 let parse_slots = parse_slots.clone();
+                let browser_slots = browser_slots.clone();
                 async move {
-                    let result = self.fetch_records(&url, &robots, config, parse_slots).await;
+                    let result = self
+                        .fetch_records(&url, &robots, config, parse_slots, browser_slots)
+                        .await;
                     (url, result)
                 }
             }))
@@ -473,6 +523,7 @@ impl DatasetJob {
         robots: &crate::crawl::robots::RobotsCache,
         cfg: Arc<JobConfig>,
         parse_slots: Arc<tokio::sync::Semaphore>,
+        browser_slots: Arc<tokio::sync::Semaphore>,
     ) -> Result<Vec<Result<BTreeMap<String, String>>>> {
         let mut headers = self.session.read_headers();
         let agent = headers
@@ -495,9 +546,13 @@ impl DatasetJob {
             }
             robots.wait_delay(url, &rules, &agent).await;
         }
-        let request = FetchRequest {
+        let mut request = FetchRequest {
             url: url.to_string(),
-            tier: *self.session.fetcher_tier.read().unwrap(),
+            tier: if cfg.browser_render {
+                FetcherTier::Browser
+            } else {
+                *self.session.fetcher_tier.read().unwrap()
+            },
             browser_profile: self.session.browser_profile.read().unwrap().clone(),
             headers,
             cookies: self.session.read_cookies(),
@@ -505,28 +560,88 @@ impl DatasetJob {
             timeout: Duration::from_secs(*self.session.timeout_seconds.read().unwrap()),
             retries: self.session.retries.read().unwrap().unwrap_or(3) as usize,
         };
-        let response = self.session.fetch_manager().dispatch(request).await?;
-        if !(200..300).contains(&response.status) {
-            return Err(error(format!("HTTP {}", response.status)));
+        let manager = self.session.fetch_manager();
+        loop {
+            let _browser_permit = if request.tier == FetcherTier::Browser {
+                Some(
+                    browser_slots
+                        .clone()
+                        .acquire_owned()
+                        .await
+                        .map_err(|e| error(e.to_string()))?,
+                )
+            } else {
+                None
+            };
+            let options = crate::engine::fetcher::FetchOptions {
+                max_response_bytes: Some(cfg.max_response_bytes),
+                wait_for_rows: cfg
+                    .row_selector
+                    .as_deref()
+                    .filter(|_| cfg.browser_wait_ms > 0 && request.tier == FetcherTier::Browser)
+                    .map(|selector| (selector, Duration::from_millis(cfg.browser_wait_ms))),
+            };
+            let response = manager
+                .dispatch_with_options(request.clone(), options)
+                .await?;
+            let blocked = matches!(response.status, 403 | 503);
+            let result = parse_job_response(response, cfg.clone(), parse_slots.clone()).await;
+            let missing_rows = matches!(&result, Err(CrawlingoError::DatasetError(message)) if message == "row selector matched no records");
+            if cfg.browser_fallback
+                && request.tier != FetcherTier::Browser
+                && (blocked || missing_rows)
+            {
+                tracing::warn!(url, "Retrying dataset page once with browser rendering");
+                request.tier = FetcherTier::Browser;
+                request.retries = 0;
+                continue;
+            }
+            return result;
         }
-        if response.body.len() > cfg.max_response_bytes {
-            return Err(error("response exceeds job byte limit"));
-        }
-        let permit = parse_slots
-            .acquire_owned()
-            .await
-            .map_err(|e| error(e.to_string()))?;
-        tokio::task::spawn_blocking(move || {
-            let _permit = permit;
-            let page = HtmlParser::parse(response)?;
-            extract_records(&page, &cfg)
-        })
-        .await
-        .map_err(|e| error(format!("extraction worker failed: {e}")))?
     }
 }
 
+async fn parse_job_response(
+    response: NormalizedResponse,
+    cfg: Arc<JobConfig>,
+    parse_slots: Arc<tokio::sync::Semaphore>,
+) -> Result<Vec<Result<BTreeMap<String, String>>>> {
+    if !(200..300).contains(&response.status) {
+        return Err(error(format!("HTTP {}", response.status)));
+    }
+    if response.body.len() > cfg.max_response_bytes {
+        return Err(error("response exceeds job byte limit"));
+    }
+    let permit = parse_slots
+        .acquire_owned()
+        .await
+        .map_err(|e| error(e.to_string()))?;
+    tokio::task::spawn_blocking(move || {
+        let _permit = permit;
+        let page = HtmlParser::parse(response)?;
+        extract_records(&page, &cfg)
+    })
+    .await
+    .map_err(|e| error(format!("extraction worker failed: {e}")))?
+}
+
 fn validate_config(cfg: &JobConfig) -> Result<()> {
+    if cfg.browser_render && cfg.browser_fallback {
+        return Err(error("choose either browser_render or browser_fallback"));
+    }
+    if cfg.browser_wait_ms > 30_000
+        || (cfg.browser_wait_ms > 0
+            && (cfg.row_selector.is_none() || !(cfg.browser_render || cfg.browser_fallback)))
+    {
+        return Err(error("browser_wait_ms must be 0..30000; waiting requires row_selector and browser_render or browser_fallback"));
+    }
+    if !(1..=16).contains(&cfg.browser_concurrency)
+        || (cfg.browser_fallback && cfg.row_selector.is_none())
+    {
+        return Err(error(
+            "browser_concurrency must be 1..16; browser_fallback requires row_selector",
+        ));
+    }
     if cfg.urls_file.as_os_str().is_empty() || cfg.output_dir.as_os_str().is_empty() {
         return Err(error("urls_file and output_dir are required"));
     }
@@ -545,29 +660,44 @@ fn validate_config(cfg: &JobConfig) -> Result<()> {
     if !["jsonl", "csv"].contains(&cfg.format.as_str()) {
         return Err(error("job format must be jsonl or csv"));
     }
+    if cfg
+        .row_selector
+        .as_deref()
+        .is_some_and(|s| s.trim().is_empty())
+    {
+        return Err(error(
+            "row_selector cannot be blank; omit it for one record per page",
+        ));
+    }
     if cfg.fields.is_empty() {
         return Err(error("at least one extraction field is required"));
     }
     let mut names = HashSet::new();
     for field in &cfg.fields {
-        if field.name.is_empty() || field.name.starts_with('_') || !names.insert(field.name.clone())
+        if field.name.trim().is_empty()
+            || field.name.starts_with('_')
+            || !names.insert(field.name.clone())
         {
             return Err(error(
                 "field names must be unique, nonempty, and must not start with '_'",
             ));
         }
-        if field.selector.is_empty() {
-            return Err(error("field selector cannot be empty"));
+        if field.selector.trim().is_empty() {
+            return Err(error(format!("field '{}' needs a selector", field.name)));
         }
         if !["css", "xpath", "regex", "text", "after_text", "before_text"]
             .contains(&field.selector_type.as_str())
         {
             return Err(error("unknown selector type"));
         }
+        let attribute = field.extract_type.strip_prefix("attr:").unwrap_or_default();
         if !["text", "price", "datetime", "url"].contains(&field.extract_type.as_str())
-            && !field.extract_type.starts_with("attr:")
+            && attribute.trim().is_empty()
         {
-            return Err(error("unknown extraction type"));
+            return Err(error(format!(
+                "invalid extract_type for field '{}'; use text, price, datetime, url or attr:name",
+                field.name
+            )));
         }
         if !["string", "integer", "float", "boolean"].contains(&field.data_type.as_str()) {
             return Err(error("unknown field data_type"));
@@ -676,6 +806,12 @@ pub fn extract_records(
                 let value = fields.get_mut(&field.name).unwrap();
                 if field.required && value.trim().is_empty() {
                     return Err(error(format!("missing required field '{}'", field.name)));
+                }
+                if cfg.deduplicate
+                    && value.trim().is_empty()
+                    && cfg.dedup_fields.contains(&field.name)
+                {
+                    return Err(error(format!("missing deduplication key '{}'", field.name)));
                 }
                 if field.min_length > 0
                     && value.chars().take(field.min_length).count() < field.min_length

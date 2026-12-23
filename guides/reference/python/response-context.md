@@ -15,7 +15,7 @@ class declaration and members.
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Reachable result/callback type; not a top-level package export. Declared in source; this is not a runtime test result.
+Source snapshot: 1.0.0-alpha.3. Reachable result/callback type; not a top-level package export. Declared in source; this is not a runtime test result.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 
@@ -25,7 +25,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class ResponseContext
 ```
 
-- [sdk/python/crawlingo/page.py:93](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L93)
+- [sdk/python/crawlingo/page.py:77](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L77)
 
 <a id="members"></a>
 
@@ -57,7 +57,7 @@ def __init__(self, status)
 | --- | --- | --- | --- |
 | status | Not annotated | Required | HTTP response status code. |
 
-- [Source · sdk/python/crawlingo/page.py:94](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L94)
+- [Source · sdk/python/crawlingo/page.py:78](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L78)
 
 <a id="status"></a>
 
@@ -73,7 +73,7 @@ Returns / value: Not annotated.
 status: Not annotated
 ```
 
-- [Source · sdk/python/crawlingo/page.py:95](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L95)
+- [Source · sdk/python/crawlingo/page.py:79](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L79)
 
 <a id="errors"></a>
 

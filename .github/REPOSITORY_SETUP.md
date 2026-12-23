@@ -8,7 +8,7 @@
 - Primary workflow: URL file → explicit schema → validation → deduplication →
   resumable JSONL/CSV shards.
 
-Use the reviewed description in `repository.json` and topics in `topics.json`.
+Use the proposed description in `repository.json` and topics in `topics.json`.
 The current engine source supports Rust, Python and Node.js; do not advertise Go
 or a hosted REST API. Keep package and website claims aligned with released artifacts.
 
@@ -44,10 +44,10 @@ gh api --method PUT repos/Vamshavardhan50/crawlingo/topics --input .github/topic
 
 The first command updates only the description and homepage. The second replaces
 the repository's topic list with the reviewed list. Neither changes visibility.
-The description, homepage and topics were applied through the GitHub API on
-2026-10-19 using the existing repository authentication. The commands above remain
-available for future updates. Repository protection and release environments are
-separate settings and are not implied by this metadata update.
+The previous metadata was applied on 2026-10-19. The developer pack description
+and topics above are pending. The [social preview](../assets/crawlingo-social.png)
+and [launch drafts](../releases/developer-pack.md) are ready for review.
+Repository protection and release environments are separate settings.
 
 ## Review and merge settings
 

@@ -18,6 +18,8 @@ Source inventory, signatures and behavior. Presence in source is not a runtime t
 
 - [Session · Node.js](reference/node/session.md)
 
+- [SessionMetrics · Node.js](reference/node/session-metrics.md)
+
 - [CrawlingoError · Node.js](reference/node/crawlingo-error.md)
 
 - [FetchError · Node.js](reference/node/fetch-error.md)

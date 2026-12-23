@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "version": "1.0.0-alpha.3",
-  "sourceCommit": "10bbfb9f9d04005786590d518915fa48cb1f3657",
-  "sourceModified": false,
+  "sourceCommit": "2400f4248e87b3b209fad82aa4ed3abae5f55d6f",
+  "sourceModified": true,
   "sourceHashFormat": "utf8-lf",
-  "sourceDigest": "c6a8188489c20e01602e981aedfc58ee2639985baaa1d8274e8dcf3a5be15b50",
+  "sourceDigest": "d3fe7d7acbb61ddf3a3598d392b83f042daedbd096b1834d3c47b2e6efccba73",
   "sourceFiles": [
     {
       "file": "sdk/nodejs/native/src/lib.rs",
-      "sha256": "c24bca4b98ef59320bc25f400b138ce654c4faf96d27e01535f59d9f70038a28"
+      "sha256": "6010f6ec2bdbc1bdbae48845b23129931c4cec34a658be976984520ca2263b89"
     },
     {
       "file": "sdk/nodejs/package.json",
@@ -16,11 +16,11 @@
     },
     {
       "file": "sdk/nodejs/src/crawl.ts",
-      "sha256": "cc503893de7d479fd91c8b4ad6fa27148542913c125678e5611de2fbd640c49d"
+      "sha256": "bd6cd59ba28249d041feaf6df3c38ea87c8404f0a9db79919ac72695a09ca498"
     },
     {
       "file": "sdk/nodejs/src/dataset-job.ts",
-      "sha256": "919ba3c182f8d4385fc5d4942ae43bb957cb255ba2385dec7a05e4f1d01ba230"
+      "sha256": "3e8cdb8076ffa578d8bc905cbcc525893a7b069ddf2a9b3d754bd9c6b892fdce"
     },
     {
       "file": "sdk/nodejs/src/dataset.ts",
@@ -40,7 +40,7 @@
     },
     {
       "file": "sdk/nodejs/src/index.ts",
-      "sha256": "34690c972d64fb23a75ba8da54cf59816a202666c5982a5f4ebf0252a40a2216"
+      "sha256": "59bedf3cad215a917bc5bfadc5b34cd4fbabd36bcf405fd7995f5d9418804430"
     },
     {
       "file": "sdk/nodejs/src/page.ts",
@@ -56,7 +56,7 @@
     },
     {
       "file": "sdk/nodejs/src/session.ts",
-      "sha256": "54595fc1935630e211226bea210202f33aa475019c922c7ae44f96b88ac965e3"
+      "sha256": "a2ad232ef15d4e23cbc2f9ae00ccb4c48157708bdebed8b20c84501b0f4b24cd"
     },
     {
       "file": "sdk/nodejs/src/sitemap.ts",
@@ -76,7 +76,7 @@
     },
     {
       "file": "sdk/python/crawlingo/crawl.py",
-      "sha256": "3785736e95e4d262e698f7ff57fd2f2e765fb8437f1e085833ed852f1564a91b"
+      "sha256": "61c531aaba1eb2febd7dd6f55aaef10edba50a480b5de32637414723a3acc7da"
     },
     {
       "file": "sdk/python/crawlingo/dataset.py",
@@ -92,7 +92,7 @@
     },
     {
       "file": "sdk/python/crawlingo/element.py",
-      "sha256": "14a95676e6c918d0748e1cfacf65f85c5614f8f65ae09b5a4546429551f588ef"
+      "sha256": "73a2de9adfa14b55458e9eb871fe302f63a5edb62de0bb14e6252642a10f64fe"
     },
     {
       "file": "sdk/python/crawlingo/exceptions.py",
@@ -104,7 +104,7 @@
     },
     {
       "file": "sdk/python/crawlingo/page.py",
-      "sha256": "ab1a026561e20bfc7bf0c7e36d5fb75e3994c63f7c27d4b560ed88b446dbe4fd"
+      "sha256": "6ac2895208b5d1cbd1e2b729488cc4951278ad45b277b8fea03d63b2714e4aa5"
     },
     {
       "file": "sdk/python/crawlingo/pagination.py",
@@ -116,7 +116,7 @@
     },
     {
       "file": "sdk/python/crawlingo/session.py",
-      "sha256": "072ed0942305186daf8240b6be2a88112e3b1b48b76038c932ad16e497e67fcf"
+      "sha256": "9db38e04fa9be3ca96dba13e0d1707f83a34fd2a251cc7fa8999f1dd64bd03b9"
     },
     {
       "file": "sdk/python/crawlingo/sitemap.py",
@@ -128,7 +128,7 @@
     },
     {
       "file": "src/bin/crawlingo.rs",
-      "sha256": "911bee15ca63f48a78e8cfb63f277ccce02babafafeb1e81a9306a6c81be5514"
+      "sha256": "23aa98d60b821a3c875216548785eef4e8e9495b43a20ae7fa66153a41e8791c"
     },
     {
       "file": "src/change/detector.rs",
@@ -144,7 +144,7 @@
     },
     {
       "file": "src/crawl/crawler.rs",
-      "sha256": "2e1837e455b4a4da3fc65c4ed5c0f01f8482a26bc75515758d3eef3eae8def37"
+      "sha256": "05506efa409008455fe3b73419214f3e8aaf27eb49648c39bb5b284835807122"
     },
     {
       "file": "src/crawl/frontier.rs",
@@ -172,7 +172,7 @@
     },
     {
       "file": "src/dataset/builder.rs",
-      "sha256": "4778e6067d7f7bb704bbb0b0fc3b8b7631cd5e72aabbfcdd62e456067e229715"
+      "sha256": "921a8a0616b4c0a033e022cc1f0a69bc0b61c7f40d9e1c3f4326a44861074748"
     },
     {
       "file": "src/dataset/export.rs",
@@ -180,11 +180,15 @@
     },
     {
       "file": "src/dataset/job.rs",
-      "sha256": "f626981b59d82bbc880828014ed1390498f20b700ba7a882bdb5c8d54d64b238"
+      "sha256": "9c7f4682a315e647d0625a29e45e1ae2ecf25a45e11be39f3aeeeb5aae2cb541"
     },
     {
       "file": "src/dataset/mod.rs",
-      "sha256": "bd7bcdf17776eaafda306e6ebf8945b840767a93835c859da446064ecbec198a"
+      "sha256": "efab1f2bf3442dd18dc08d34b4eb5aec24c6d5b2413d136b29b3253f9ec811b0"
+    },
+    {
+      "file": "src/dataset/ranked_feed.rs",
+      "sha256": "03f6dcf5b68cbef42ee3a68b693317e2c43edf4ccd04968f03e03298a5ba8fca"
     },
     {
       "file": "src/dataset/schema.rs",
@@ -196,15 +200,15 @@
     },
     {
       "file": "src/engine/auth.rs",
-      "sha256": "2d9b21aa676f34d40e40935e8ef8131cbf20b0e343d6019f6092d72856efda66"
+      "sha256": "e202c85d4cada30ab760d8b1774b4707b955cee54457f49268c4cec9f2f8091e"
     },
     {
       "file": "src/engine/browser.rs",
-      "sha256": "df4efe9c783ac7e92a23c496a62dfd727e9a317ebc9f074d659db925e9b0ab1c"
+      "sha256": "ea779193554471ef40e66d60d522c80f63727a85d1c1cf31d86e4c3efe3640f4"
     },
     {
       "file": "src/engine/cache.rs",
-      "sha256": "ccd832e5bd22a284f32b6be1605c342bc4227ddb966c5067dd4fff8371d444c6"
+      "sha256": "2f87888529b7cb44d7ac065b8aac1fb18bf8eb9bf3da0bdd91f63d0c72efb49c"
     },
     {
       "file": "src/engine/download.rs",
@@ -212,7 +216,7 @@
     },
     {
       "file": "src/engine/fetcher.rs",
-      "sha256": "c55e80f2c1fd26b1141977dce2ed645e71855eaaa9690e094d8e95d4648da645"
+      "sha256": "a911669347547d0622dbb776f229d1a89b721b1832d98a9dcab2d70c00b3d0e9"
     },
     {
       "file": "src/engine/middleware.rs",
@@ -232,15 +236,15 @@
     },
     {
       "file": "src/engine/retry.rs",
-      "sha256": "d4a5d3cb6eeeb9831b6e625f5acb58355fdd50d2ecec7033256ed2404667911a"
+      "sha256": "f20c981ed83c14b7c8bfcd4dd2bad759b9444ee04625a679a033c055af106eea"
     },
     {
       "file": "src/engine/session.rs",
-      "sha256": "76931a6713ecb71ab65d9c621037a0237a222ca819d32e0a063c747fcac1b726"
+      "sha256": "ccf4d4990cb1da9004963860e94993f302ac14578012029f222c0f2c958b59fd"
     },
     {
       "file": "src/error.rs",
-      "sha256": "0c4dffca0ba06018111433e4e494cf5da2ee7395235e9b4361fe70484800f530"
+      "sha256": "54131db28b95e7e538934e40ffc52ab3f548762f15685c226ac78d42e4eedb35"
     },
     {
       "file": "src/extraction/mod.rs",
@@ -260,11 +264,11 @@
     },
     {
       "file": "src/lib.rs",
-      "sha256": "478e7b0e956268a951d38f039c7847797cc2a68d96c1936e7870cf47d25a7691"
+      "sha256": "a8335a5312d629214d31b9267808019537a3eb0240255d70ab44da609f9072b7"
     },
     {
       "file": "src/matcher/auto_matcher.rs",
-      "sha256": "616b0d16637c1f9cfa27c3f4481176cba73c2c48052ce43d9fce20912e2db5e9"
+      "sha256": "e78893a859281e99601dfdb8d3889dd8daa904b248af3d382c43db4ca3c08a21"
     },
     {
       "file": "src/matcher/mod.rs",
@@ -272,11 +276,11 @@
     },
     {
       "file": "src/matcher/scorer.rs",
-      "sha256": "617e1712d94e7431477b7ec85955ddad0233956048aa1c212bbe57702490c2ce"
+      "sha256": "c0911dffb013df3846ecc654a41b82c12d1b7005ee709dbba61fcd65b4f1ea55"
     },
     {
       "file": "src/metrics/mod.rs",
-      "sha256": "aba8c63fe8c7328322016419f13382a3e71eb74cd941e59357f1738bd9212427"
+      "sha256": "5855970decd893cdf6c4329b756f49aeb612df6c704ee21c9a1f91e0411ebbad"
     },
     {
       "file": "src/parser/document.rs",
@@ -320,7 +324,7 @@
     },
     {
       "file": "src/util/price.rs",
-      "sha256": "db8a6a0dcebab53ce1a359bf375977103d1f64843b4b050b21e1dd3e67b3caff"
+      "sha256": "5b17ba3fc2a3c9ae2dedab8ea1b1cef3c72c039fae08ad45cb889b7896da9624"
     },
     {
       "file": "src/util/url.rs",
@@ -341,6 +345,7 @@
       "Element",
       "ElementCollection",
       "Session",
+      "SessionMetrics",
       "CrawlingoError",
       "FetchError",
       "ParseError",
@@ -794,7 +799,7 @@
             "parameters": [],
             "returns": "JsSession",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 5
+            "line": 15
           },
           {
             "name": "constructor",
@@ -812,7 +817,7 @@
             ],
             "returns": "Session",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 7
+            "line": 17
           },
           {
             "name": "fromConfig",
@@ -830,7 +835,7 @@
             ],
             "returns": "Session",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 12
+            "line": 22
           },
           {
             "name": "headers",
@@ -848,7 +853,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 16
+            "line": 26
           },
           {
             "name": "cookies",
@@ -866,7 +871,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 21
+            "line": 31
           },
           {
             "name": "getCookies",
@@ -877,7 +882,7 @@
             "parameters": [],
             "returns": "Record<string, string>",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 27
+            "line": 37
           },
           {
             "name": "deleteCookie",
@@ -895,7 +900,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 32
+            "line": 42
           },
           {
             "name": "clearCookies",
@@ -906,7 +911,7 @@
             "parameters": [],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 38
+            "line": 48
           },
           {
             "name": "retries",
@@ -924,7 +929,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 44
+            "line": 54
           },
           {
             "name": "retryBackoff",
@@ -942,7 +947,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 53
+            "line": 63
           },
           {
             "name": "retryDelay",
@@ -960,7 +965,132 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 62
+            "line": 72
+          },
+          {
+            "name": "metrics",
+            "kind": "method",
+            "signature": "metrics(): SessionMetrics",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "SessionMetrics",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 80
+          },
+          {
+            "name": "enableResponseCache",
+            "kind": "method",
+            "signature": "enableResponseCache(maxEntries?: number, ttlSeconds?: number): this",
+            "description": "",
+            "static": false,
+            "parameters": [
+              {
+                "name": "maxEntries",
+                "type": "number",
+                "optional": true,
+                "default": "1024"
+              },
+              {
+                "name": "ttlSeconds",
+                "type": "number",
+                "optional": true,
+                "default": "300"
+              }
+            ],
+            "returns": "this",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 84
+          },
+          {
+            "name": "basicAuth",
+            "kind": "method",
+            "signature": "basicAuth(username: string, password: string): this",
+            "description": "",
+            "static": false,
+            "parameters": [
+              {
+                "name": "username",
+                "type": "string",
+                "optional": false,
+                "default": null
+              },
+              {
+                "name": "password",
+                "type": "string",
+                "optional": false,
+                "default": null
+              }
+            ],
+            "returns": "this",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 92
+          },
+          {
+            "name": "bearerAuth",
+            "kind": "method",
+            "signature": "bearerAuth(token: string): this",
+            "description": "",
+            "static": false,
+            "parameters": [
+              {
+                "name": "token",
+                "type": "string",
+                "optional": false,
+                "default": null
+              }
+            ],
+            "returns": "this",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 97
+          },
+          {
+            "name": "headerAuth",
+            "kind": "method",
+            "signature": "headerAuth(name: string, value: string): this",
+            "description": "",
+            "static": false,
+            "parameters": [
+              {
+                "name": "name",
+                "type": "string",
+                "optional": false,
+                "default": null
+              },
+              {
+                "name": "value",
+                "type": "string",
+                "optional": false,
+                "default": null
+              }
+            ],
+            "returns": "this",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 102
+          },
+          {
+            "name": "apiKeyAuth",
+            "kind": "method",
+            "signature": "apiKeyAuth(name: string, value: string): this",
+            "description": "",
+            "static": false,
+            "parameters": [
+              {
+                "name": "name",
+                "type": "string",
+                "optional": false,
+                "default": null
+              },
+              {
+                "name": "value",
+                "type": "string",
+                "optional": false,
+                "default": null
+              }
+            ],
+            "returns": "this",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 107
           },
           {
             "name": "proxy",
@@ -978,7 +1108,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 70
+            "line": 112
           },
           {
             "name": "rateLimit",
@@ -996,7 +1126,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 75
+            "line": 117
           },
           {
             "name": "autoMatch",
@@ -1014,7 +1144,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 80
+            "line": 125
           },
           {
             "name": "timeout",
@@ -1032,7 +1162,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 85
+            "line": 130
           },
           {
             "name": "fingerprintPath",
@@ -1050,25 +1180,25 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 90
+            "line": 138
           },
           {
             "name": "fetcherTier",
             "kind": "method",
-            "signature": "fetcherTier(tier: \"standard\" | \"stealthy\"): this",
+            "signature": "fetcherTier(tier: \"standard\" | \"stealthy\" | \"browser\"): this",
             "description": "",
             "static": false,
             "parameters": [
               {
                 "name": "tier",
-                "type": "\"standard\" | \"stealthy\"",
+                "type": "\"standard\" | \"stealthy\" | \"browser\"",
                 "optional": false,
                 "default": null
               }
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 95
+            "line": 143
           },
           {
             "name": "browserProfile",
@@ -1086,7 +1216,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 100
+            "line": 148
           },
           {
             "name": "autoMatchWeights",
@@ -1104,7 +1234,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 105
+            "line": 153
           },
           {
             "name": "proxyPool",
@@ -1122,7 +1252,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 110
+            "line": 158
           },
           {
             "name": "proxyProvider",
@@ -1140,7 +1270,7 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 115
+            "line": 163
           },
           {
             "name": "clone",
@@ -1151,7 +1281,7 @@
             "parameters": [],
             "returns": "Session",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 120
+            "line": 168
           },
           {
             "name": "destroy",
@@ -1162,7 +1292,95 @@
             "parameters": [],
             "returns": "void",
             "file": "sdk/nodejs/src/session.ts",
-            "line": 124
+            "line": 172
+          }
+        ],
+        "file": "sdk/nodejs/src/session.ts",
+        "line": 14
+      },
+      {
+        "name": "SessionMetrics",
+        "kind": "interface",
+        "exported": true,
+        "signature": "export interface SessionMetrics {\n  requests: number;\n  successes: number;\n  failures: number;\n  bytes_in: number;\n  avg_latency_ms: number;\n  status_counts: Record<string, number>;\n  per_host: Record<string, { requests: number; successes: number; failures: number }>;\n}",
+        "description": "",
+        "members": [
+          {
+            "name": "requests",
+            "kind": "property",
+            "signature": "requests: number;",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "number",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 5
+          },
+          {
+            "name": "successes",
+            "kind": "property",
+            "signature": "successes: number;",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "number",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 6
+          },
+          {
+            "name": "failures",
+            "kind": "property",
+            "signature": "failures: number;",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "number",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 7
+          },
+          {
+            "name": "bytes_in",
+            "kind": "property",
+            "signature": "bytes_in: number;",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "number",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 8
+          },
+          {
+            "name": "avg_latency_ms",
+            "kind": "property",
+            "signature": "avg_latency_ms: number;",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "number",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 9
+          },
+          {
+            "name": "status_counts",
+            "kind": "property",
+            "signature": "status_counts: Record<string, number>;",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "Record<string, number>",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 10
+          },
+          {
+            "name": "per_host",
+            "kind": "property",
+            "signature": "per_host: Record<string,",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "Record<string, { requests: number; successes: number; failures: number; }>",
+            "file": "sdk/nodejs/src/session.ts",
+            "line": 11
           }
         ],
         "file": "sdk/nodejs/src/session.ts",
@@ -1947,7 +2165,7 @@
             ],
             "returns": "DatasetJob",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 50
+            "line": 54
           },
           {
             "name": "run",
@@ -1958,7 +2176,7 @@
             "parameters": [],
             "returns": "Promise<JobReport>",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 53
+            "line": 57
           },
           {
             "name": "cancel",
@@ -1969,17 +2187,17 @@
             "parameters": [],
             "returns": "void",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 54
+            "line": 58
           }
         ],
         "file": "sdk/nodejs/src/dataset-job.ts",
-        "line": 48
+        "line": 52
       },
       {
         "name": "JobConfig",
         "kind": "interface",
         "exported": true,
-        "signature": "export interface JobConfig {\n  urls_file: string;\n  output_dir: string;\n  fields: JobField[];\n  row_selector?: string;\n  concurrency?: number;\n  checkpoint_pages?: number;\n  checkpoint_bytes?: number;\n  max_response_bytes?: number;\n  max_records_per_page?: number;\n  max_record_bytes?: number;\n  deduplicate?: boolean;\n  dedup_fields?: string[];\n  respect_robots?: boolean;\n  format?: 'jsonl' | 'csv';\n}",
+        "signature": "export interface JobConfig {\n  urls_file: string;\n  output_dir: string;\n  fields: JobField[];\n  row_selector?: string;\n  concurrency?: number;\n  checkpoint_pages?: number;\n  checkpoint_bytes?: number;\n  max_response_bytes?: number;\n  max_records_per_page?: number;\n  max_record_bytes?: number;\n  deduplicate?: boolean;\n  dedup_fields?: string[];\n  respect_robots?: boolean;\n  browser_fallback?: boolean;\n  browser_render?: boolean;\n  browser_wait_ms?: number;\n  browser_concurrency?: number;\n  format?: 'jsonl' | 'csv';\n}",
         "description": "",
         "members": [
           {
@@ -2126,6 +2344,50 @@
             "line": 30
           },
           {
+            "name": "browser_fallback",
+            "kind": "property",
+            "signature": "browser_fallback?: boolean;",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "boolean | undefined",
+            "file": "sdk/nodejs/src/dataset-job.ts",
+            "line": 31
+          },
+          {
+            "name": "browser_render",
+            "kind": "property",
+            "signature": "browser_render?: boolean;",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "boolean | undefined",
+            "file": "sdk/nodejs/src/dataset-job.ts",
+            "line": 32
+          },
+          {
+            "name": "browser_wait_ms",
+            "kind": "property",
+            "signature": "browser_wait_ms?: number;",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "number | undefined",
+            "file": "sdk/nodejs/src/dataset-job.ts",
+            "line": 33
+          },
+          {
+            "name": "browser_concurrency",
+            "kind": "property",
+            "signature": "browser_concurrency?: number;",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "number | undefined",
+            "file": "sdk/nodejs/src/dataset-job.ts",
+            "line": 34
+          },
+          {
             "name": "format",
             "kind": "property",
             "signature": "format?: 'jsonl' | 'csv';",
@@ -2134,7 +2396,7 @@
             "parameters": [],
             "returns": "\"jsonl\" | \"csv\" | undefined",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 31
+            "line": 35
           }
         ],
         "file": "sdk/nodejs/src/dataset-job.ts",
@@ -2266,7 +2528,7 @@
             "parameters": [],
             "returns": "number",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 34
+            "line": 38
           },
           {
             "name": "pages_fetched",
@@ -2277,7 +2539,7 @@
             "parameters": [],
             "returns": "number",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 35
+            "line": 39
           },
           {
             "name": "pages_failed",
@@ -2288,7 +2550,7 @@
             "parameters": [],
             "returns": "number",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 36
+            "line": 40
           },
           {
             "name": "duplicate_urls",
@@ -2299,7 +2561,7 @@
             "parameters": [],
             "returns": "number",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 37
+            "line": 41
           },
           {
             "name": "records_written",
@@ -2310,7 +2572,7 @@
             "parameters": [],
             "returns": "number",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 38
+            "line": 42
           },
           {
             "name": "records_rejected",
@@ -2321,7 +2583,7 @@
             "parameters": [],
             "returns": "number",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 39
+            "line": 43
           },
           {
             "name": "duplicate_records",
@@ -2332,7 +2594,7 @@
             "parameters": [],
             "returns": "number",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 40
+            "line": 44
           },
           {
             "name": "shards",
@@ -2343,7 +2605,7 @@
             "parameters": [],
             "returns": "number",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 41
+            "line": 45
           },
           {
             "name": "complete",
@@ -2354,7 +2616,7 @@
             "parameters": [],
             "returns": "boolean",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 42
+            "line": 46
           },
           {
             "name": "cancelled",
@@ -2365,7 +2627,7 @@
             "parameters": [],
             "returns": "boolean",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 43
+            "line": 47
           },
           {
             "name": "elapsed_ms",
@@ -2376,11 +2638,11 @@
             "parameters": [],
             "returns": "number",
             "file": "sdk/nodejs/src/dataset-job.ts",
-            "line": 44
+            "line": 48
           }
         ],
         "file": "sdk/nodejs/src/dataset-job.ts",
-        "line": 33
+        "line": 37
       },
       {
         "name": "Crawl",
@@ -2578,7 +2840,7 @@
           {
             "name": "field",
             "kind": "method",
-            "signature": "field(name: string, selector: string, options?: { selectorType?: \"css\" | \"xpath\"; defaultVal?: string; }): this",
+            "signature": "field(name: string, selector: string, options?: { selectorType?: \"css\" | \"xpath\"; defaultVal?: string; extractType?: string; }): this",
             "description": "",
             "static": false,
             "parameters": [
@@ -2596,7 +2858,7 @@
               },
               {
                 "name": "options",
-                "type": "{ selectorType?: \"css\" | \"xpath\"; defaultVal?: string; } | undefined",
+                "type": "{ selectorType?: \"css\" | \"xpath\"; defaultVal?: string; extractType?: string; } | undefined",
                 "optional": true,
                 "default": null
               }
@@ -2621,7 +2883,36 @@
             ],
             "returns": "this",
             "file": "sdk/nodejs/src/crawl.ts",
-            "line": 69
+            "line": 70
+          },
+          {
+            "name": "respectRobots",
+            "kind": "method",
+            "signature": "respectRobots(enabled: boolean): this",
+            "description": "",
+            "static": false,
+            "parameters": [
+              {
+                "name": "enabled",
+                "type": "boolean",
+                "optional": false,
+                "default": null
+              }
+            ],
+            "returns": "this",
+            "file": "sdk/nodejs/src/crawl.ts",
+            "line": 75
+          },
+          {
+            "name": "cancel",
+            "kind": "method",
+            "signature": "cancel(): void",
+            "description": "",
+            "static": false,
+            "parameters": [],
+            "returns": "void",
+            "file": "sdk/nodejs/src/crawl.ts",
+            "line": 80
           },
           {
             "name": "schedule",
@@ -2639,7 +2930,7 @@
             ],
             "returns": "void",
             "file": "sdk/nodejs/src/crawl.ts",
-            "line": 74
+            "line": 84
           },
           {
             "name": "run",
@@ -2650,7 +2941,7 @@
             "parameters": [],
             "returns": "Promise<DatasetResult[]>",
             "file": "sdk/nodejs/src/crawl.ts",
-            "line": 78
+            "line": 91
           }
         ],
         "file": "sdk/nodejs/src/crawl.ts",
@@ -3958,9 +4249,7 @@
             "static": false,
             "file": "sdk/python/crawlingo/crawl.py",
             "line": 107,
-            "bindingIssues": [
-              "depth"
-            ]
+            "bindingIssues": []
           },
           {
             "name": "field",
@@ -4129,15 +4418,13 @@
             "static": false,
             "file": "sdk/python/crawlingo/crawl.py",
             "line": 196,
-            "bindingIssues": [
-              "webhook"
-            ]
+            "bindingIssues": []
           },
           {
             "name": "schedule",
             "kind": "method",
             "signature": "def schedule(self, interval_seconds: int)",
-            "description": "Schedule crawling loop to execute periodically in the background.",
+            "description": "Run immediately and repeat after each interval until cancel() is called.",
             "parameters": [
               {
                 "name": "interval_seconds",
@@ -4150,9 +4437,7 @@
             "static": false,
             "file": "sdk/python/crawlingo/crawl.py",
             "line": 204,
-            "bindingIssues": [
-              "schedule"
-            ]
+            "bindingIssues": []
           },
           {
             "name": "build",
@@ -4163,7 +4448,7 @@
             "returns": "CrawlResults",
             "static": false,
             "file": "sdk/python/crawlingo/crawl.py",
-            "line": 211,
+            "line": 213,
             "bindingIssues": []
           }
         ],
@@ -5185,7 +5470,7 @@
             "returns": "int",
             "static": false,
             "file": "sdk/python/crawlingo/element.py",
-            "line": 133,
+            "line": 134,
             "bindingIssues": []
           },
           {
@@ -5204,7 +5489,7 @@
             "returns": "'ElementCollection'",
             "static": false,
             "file": "sdk/python/crawlingo/element.py",
-            "line": 138,
+            "line": 139,
             "bindingIssues": []
           },
           {
@@ -5223,7 +5508,7 @@
             "returns": "list",
             "static": false,
             "file": "sdk/python/crawlingo/element.py",
-            "line": 143,
+            "line": 144,
             "bindingIssues": []
           },
           {
@@ -5235,7 +5520,7 @@
             "returns": "str",
             "static": false,
             "file": "sdk/python/crawlingo/element.py",
-            "line": 147,
+            "line": 148,
             "bindingIssues": []
           }
         ],
@@ -5557,7 +5842,7 @@
           {
             "name": "create",
             "kind": "method",
-            "signature": "def create(cls, url: str, auto_match: bool=False, timeout: int=30, retries: int=3, headers: dict=None, cookies: dict=None, proxy: str=None, session: Optional['Session']=None) -> 'Page'",
+            "signature": "def create(cls, url: str, auto_match: bool=False, timeout: Optional[int]=None, retries: Optional[int]=None, headers: dict=None, cookies: dict=None, proxy: str=None, session: Optional['Session']=None) -> 'Page'",
             "description": "",
             "parameters": [
               {
@@ -5574,15 +5859,15 @@
               },
               {
                 "name": "timeout",
-                "type": "int",
+                "type": "Optional[int]",
                 "optional": true,
-                "default": "30"
+                "default": "None"
               },
               {
                 "name": "retries",
-                "type": "int",
+                "type": "Optional[int]",
                 "optional": true,
-                "default": "3"
+                "default": "None"
               },
               {
                 "name": "headers",
@@ -5618,7 +5903,7 @@
           {
             "name": "__init__",
             "kind": "method",
-            "signature": "def __init__(self, url: str, auto_match: bool=False, timeout: int=30, retries: int=3, headers: dict=None, cookies: dict=None, proxy: str=None, session: Optional['Session']=None)",
+            "signature": "def __init__(self, url: str, auto_match: bool=False, timeout: Optional[int]=None, retries: Optional[int]=None, headers: dict=None, cookies: dict=None, proxy: str=None, session: Optional['Session']=None)",
             "description": "",
             "parameters": [
               {
@@ -5635,15 +5920,15 @@
               },
               {
                 "name": "timeout",
-                "type": "int",
+                "type": "Optional[int]",
                 "optional": true,
-                "default": "30"
+                "default": "None"
               },
               {
                 "name": "retries",
-                "type": "int",
+                "type": "Optional[int]",
                 "optional": true,
-                "default": "3"
+                "default": "None"
               },
               {
                 "name": "headers",
@@ -5685,7 +5970,7 @@
             "returns": "str",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 107,
+            "line": 112,
             "bindingIssues": []
           },
           {
@@ -5697,7 +5982,7 @@
             "returns": "int",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 111,
+            "line": 116,
             "bindingIssues": []
           },
           {
@@ -5709,7 +5994,7 @@
             "returns": "str",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 115,
+            "line": 120,
             "bindingIssues": []
           },
           {
@@ -5721,7 +6006,7 @@
             "returns": "str",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 119,
+            "line": 124,
             "bindingIssues": []
           },
           {
@@ -5740,7 +6025,7 @@
             "returns": "ElementCollection",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 123,
+            "line": 128,
             "bindingIssues": []
           },
           {
@@ -5759,7 +6044,7 @@
             "returns": "ElementCollection",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 127,
+            "line": 132,
             "bindingIssues": []
           },
           {
@@ -5778,7 +6063,7 @@
             "returns": "ElementCollection",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 131,
+            "line": 136,
             "bindingIssues": []
           },
           {
@@ -5797,7 +6082,7 @@
             "returns": "ElementCollection",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 135,
+            "line": 140,
             "bindingIssues": []
           },
           {
@@ -5816,7 +6101,7 @@
             "returns": "ElementCollection",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 139,
+            "line": 144,
             "bindingIssues": []
           },
           {
@@ -5835,7 +6120,7 @@
             "returns": "ElementCollection",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 143,
+            "line": 148,
             "bindingIssues": []
           },
           {
@@ -5854,7 +6139,7 @@
             "returns": "'Page'",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 151,
+            "line": 156,
             "bindingIssues": []
           },
           {
@@ -5873,14 +6158,14 @@
             "returns": "'Page'",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 155,
+            "line": 160,
             "bindingIssues": []
           },
           {
             "name": "before_parse",
             "kind": "method",
             "signature": "def before_parse(self, fn) -> 'Page'",
-            "description": "",
+            "description": "Transform fetched HTML before parsing. Return a string or None to keep it.",
             "parameters": [
               {
                 "name": "fn",
@@ -5892,7 +6177,7 @@
             "returns": "'Page'",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 159,
+            "line": 164,
             "bindingIssues": []
           },
           {
@@ -5911,7 +6196,7 @@
             "returns": "'Page'",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 163,
+            "line": 169,
             "bindingIssues": []
           }
         ],
@@ -5997,7 +6282,7 @@
             "returns": "Not annotated; see behavior notes",
             "static": false,
             "file": "sdk/python/crawlingo/page.py",
-            "line": 94,
+            "line": 78,
             "bindingIssues": []
           },
           {
@@ -6008,11 +6293,11 @@
             "parameters": [],
             "returns": "Not annotated",
             "file": "sdk/python/crawlingo/page.py",
-            "line": 95
+            "line": 79
           }
         ],
         "file": "sdk/python/crawlingo/page.py",
-        "line": 93
+        "line": 77
       },
       {
         "name": "PaginationConfig",
@@ -6508,7 +6793,7 @@
             "name": "rate_limit",
             "kind": "method",
             "signature": "def rate_limit(self, requests_per_second: float) -> 'Session'",
-            "description": "Configure per-host rate limiter.",
+            "description": "Set a finite per-host rate. Zero disables pacing.",
             "parameters": [
               {
                 "name": "requests_per_second",
@@ -6539,14 +6824,14 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 80,
+            "line": 88,
             "bindingIssues": []
           },
           {
             "name": "timeout",
             "kind": "method",
             "signature": "def timeout(self, seconds: int) -> 'Session'",
-            "description": "Set request timeouts.",
+            "description": "Set a request timeout in whole seconds from 1 to 86400.",
             "parameters": [
               {
                 "name": "seconds",
@@ -6558,7 +6843,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 85,
+            "line": 93,
             "bindingIssues": []
           },
           {
@@ -6577,7 +6862,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 90,
+            "line": 100,
             "bindingIssues": []
           },
           {
@@ -6596,7 +6881,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 95,
+            "line": 105,
             "bindingIssues": []
           },
           {
@@ -6615,7 +6900,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 100,
+            "line": 110,
             "bindingIssues": []
           },
           {
@@ -6634,7 +6919,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 105,
+            "line": 115,
             "bindingIssues": []
           },
           {
@@ -6653,7 +6938,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 110,
+            "line": 120,
             "bindingIssues": []
           },
           {
@@ -6672,7 +6957,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 115,
+            "line": 125,
             "bindingIssues": []
           },
           {
@@ -6697,7 +6982,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 120,
+            "line": 130,
             "bindingIssues": []
           },
           {
@@ -6722,7 +7007,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 127,
+            "line": 137,
             "bindingIssues": []
           },
           {
@@ -6741,7 +7026,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 132,
+            "line": 142,
             "bindingIssues": []
           },
           {
@@ -6766,7 +7051,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 138,
+            "line": 148,
             "bindingIssues": []
           },
           {
@@ -6791,7 +7076,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 144,
+            "line": 154,
             "bindingIssues": []
           },
           {
@@ -6810,7 +7095,7 @@
             "returns": "'Session'",
             "static": true,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 151,
+            "line": 161,
             "bindingIssues": []
           },
           {
@@ -6822,7 +7107,7 @@
             "returns": "dict",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 159,
+            "line": 169,
             "bindingIssues": []
           },
           {
@@ -6841,7 +7126,7 @@
             "returns": "'Page'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 163,
+            "line": 173,
             "bindingIssues": []
           },
           {
@@ -6860,7 +7145,7 @@
             "returns": "'Dataset'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 168,
+            "line": 178,
             "bindingIssues": []
           },
           {
@@ -6879,7 +7164,7 @@
             "returns": "'Watch'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 173,
+            "line": 183,
             "bindingIssues": []
           },
           {
@@ -6898,7 +7183,7 @@
             "returns": "'Crawl'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 178,
+            "line": 188,
             "bindingIssues": []
           },
           {
@@ -6910,7 +7195,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 183,
+            "line": 193,
             "bindingIssues": []
           },
           {
@@ -6922,7 +7207,7 @@
             "returns": "None",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 189,
+            "line": 199,
             "bindingIssues": []
           },
           {
@@ -6934,7 +7219,7 @@
             "returns": "'Session'",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 193,
+            "line": 203,
             "bindingIssues": []
           },
           {
@@ -6965,7 +7250,7 @@
             "returns": "Not annotated; see behavior notes",
             "static": false,
             "file": "sdk/python/crawlingo/session.py",
-            "line": 196,
+            "line": 206,
             "bindingIssues": []
           }
         ],

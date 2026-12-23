@@ -1,4 +1,4 @@
 {
-  "description": "Generate validated datasets from web pages with a Rust engine, Python and Node.js SDKs, exact deduplication, and resumable JSONL/CSV exports.",
+  "description": "Turn web pages into validated datasets and see what changed between crawls. Rust engine, Python and Node.js SDKs, resumable JSONL/CSV exports and offline reports.",
   "homepage": "https://crawlingo-docs.vercel.app"
 }

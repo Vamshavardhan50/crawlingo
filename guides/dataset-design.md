@@ -115,7 +115,7 @@ Keep checkpoint batches smaller for long documents and large keys. The engine pr
 | Session rate_limit_rps | Request pacing per host in one session | Coordination across workers or machines |
 | checkpoint_pages | Pages represented in a checkpoint batch | A fixed number of records when pages have different row counts |
 | checkpoint_bytes | Pending exact-dedup key budget | A total RSS cap; exceeding it is a fatal job error |
-| max_response_bytes | Job acceptance of a fetched response body | A job-specific streaming download cap; this check is after fetch |
+| max_response_bytes | Job acceptance of a fetched response body | A total memory cap for browser rendering, DOM construction or custom transports |
 | max_records_per_page / max_record_bytes | Extraction and serialization acceptance limits | Automatic truncation into a valid smaller document |
 
 <a id="publish"></a>

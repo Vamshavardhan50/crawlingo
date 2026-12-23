@@ -26,6 +26,26 @@ const versions = {
   lockRoot: JSON.parse(read('sdk/nodejs/package-lock.json')).packages[''].version,
 };
 if (new Set(Object.values(versions)).size !== 1) throw new Error(`Version mismatch: ${JSON.stringify(versions)}`);
+// The starter intentionally uses published SDKs while the source can be ahead.
+// All starter entry points must agree on one exact, installable version.
+const pack = JSON.parse(read('developer-pack/package.json'));
+const packLock = JSON.parse(read('developer-pack/package-lock.json')).packages;
+const pythonPin = file => {
+  const match = read(file).match(/^# dependencies = \["crawlingo==([^"]+)"\]$/m);
+  if (!match) throw new Error('Missing developer pack Python pin in ' + file);
+  return normalize(match[1]);
+};
+const starterVersions = [
+  pack.dependencies.crawlingo,
+  packLock[''].dependencies.crawlingo,
+  packLock['node_modules/crawlingo'].version,
+  pythonPin('developer-pack/demo.py'),
+  pythonPin('developer-pack/run.py'),
+];
+if (new Set(starterVersions).size !== 1) {
+  throw new Error('Developer pack SDK pins disagree: ' + starterVersions.join(', '));
+}
+console.log('Developer pack SDK pins aligned: ' + starterVersions[0]);
 const tag = process.argv[2];
 if (tag && tag !== `v${versions.rust}`) throw new Error(`Release tag must be v${versions.rust}, received ${tag}`);
 if (tag && process.env.RELEASE_PRERELEASE !== undefined) {

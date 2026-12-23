@@ -126,7 +126,8 @@ class ElementCollection:
 
     def __iter__(self) -> Iterator[Element]:
         if self._items is not None:
-            return iter(self._items)
+            yield from self._items
+            return
         for i in range(len(self)):
             yield self.nth(i)
 

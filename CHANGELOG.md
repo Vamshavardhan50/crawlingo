@@ -2,6 +2,17 @@
 
 See [release status](guides/RELEASE_STATUS.md) for registry and platform details.
 
+## Unreleased
+
+- Reject blank components of an explicit deduplication key and record the field in the error shard. Previously unrelated rows could collapse under a blank key.
+- Parse decimal-comma prices and grouped amounts. Start a fresh output directory for affected jobs. [Parsing rules](guides/schema.md).
+- Add `dataset` to the Python CLI, report lazy extraction errors without a traceback, and validate session pacing and timeouts in both SDKs.
+- Reject malformed fields, invalid delays and unknown output formats in the Rust crawl command. Quote CSV headers containing delimiters.
+- Refresh both Rust lockfiles and check the optional Node browser dependency graph. See the [CI audit reproduction and remaining maintenance warnings](guides/audit-130.md).
+- Keep Windows GNU builds without Python below the DLL export limit by disabling automatic symbol exports for the shared library. Python and MSVC builds keep their existing linker settings.
+- Add a portable [developer pack](developer-pack) with a local catalog, Python and Node.js runners, editor schema and a resume check.
+- Compare completed JSONL and CSV snapshots by key, export a change log, browse an offline report and optionally signal changes to CI. These tools live in the repository and work with the alpha.3 SDKs.
+
 ## 1.0.0-alpha.3
 
 Python uses `1.0.0a3`.

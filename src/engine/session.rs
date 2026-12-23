@@ -339,6 +339,9 @@ impl Session {
     /// - **Independent Proxy Rotation**: `proxy_index` is reset to 0.
     /// - **Unshared State**: `fingerprint_store`, `metrics`, and `middleware` are **not shared**.
     pub fn clone_session(&self) -> Self {
+        let metrics = Arc::new(crate::metrics::Metrics::new());
+        let middleware = MiddlewareStack::new()
+            .with_layer(Arc::new(crate::metrics::MetricsLayer::new(metrics.clone())));
         Self {
             headers: RwLock::new(self.headers.read().unwrap().clone()),
             cookies: RwLock::new(self.cookies.read().unwrap().clone()),
@@ -360,8 +363,8 @@ impl Session {
             fetch_manager: RwLock::new(None),
             pool_config: self.pool_config.clone(),
             retry_policy: self.retry_policy.clone(),
-            metrics: Arc::new(crate::metrics::Metrics::new()),
-            middleware: RwLock::new(MiddlewareStack::new()),
+            metrics,
+            middleware: RwLock::new(middleware),
             retry_backoff: Arc::new(RwLock::new(*self.retry_backoff.read().unwrap())),
             retry_delay: Arc::new(RwLock::new(*self.retry_delay.read().unwrap())),
         }

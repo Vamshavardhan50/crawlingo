@@ -1,6 +1,16 @@
 # Developer handbook
 
-The current handbook is organized into focused guides:
+Start with the [developer pack](../developer-pack). Run `uv run developer-pack/demo.py`
+from the repository root to compare two local crawls. To distribute the starter,
+run `python scripts/build-developer-pack.py` from a clean checkout. It packages
+the listed starter files and license into `work/crawlingo-developer-pack.zip`.
+CI tests an extracted copy and uploads the ZIP as a workflow artifact.
+The release workflow includes the same starter in the checksummed release files.
+The starter pins published SDK versions independently of development source.
+When refreshing those pins, update the uv metadata, npm lockfile, starter schema
+and installation instructions together, then verify a clean extraction.
+
+## Guides
 
 - [Product definition and workflow](../guides/PRODUCT.md)
 - [Workspace and source layout](../guides/WORKSPACE.md)

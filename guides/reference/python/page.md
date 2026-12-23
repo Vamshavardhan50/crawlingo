@@ -19,7 +19,7 @@ HTTP statuses such as 404, 429 and 500 are returned through status, including af
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Package export. 1 member(s) have a known limitation; see the marked entries below.
+Source snapshot: 1.0.0-alpha.3. Package export. Declared in source; this is not a runtime test result.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 
@@ -67,7 +67,7 @@ print(page.css("h1").texts())
 | regex | method | ElementCollection | Present in source |
 | before_fetch | method | 'Page' | Present in source |
 | after_fetch | method | 'Page' | Present in source |
-| before_parse | method | 'Page' | Known limitation — read entry |
+| before_parse | method | 'Page' | Present in source |
 | after_extract | method | 'Page' | Present in source |
 
 - [create](page.md#create)
@@ -91,22 +91,22 @@ print(page.css("h1").texts())
 
 ## create()
 
-Fetch and parse the URL. Node request headers/cookies merge over the session defaults; explicit timeout, proxy and profile take precedence. Python passes its Page defaults to native code, including 30 seconds and 3 retries.
+Fetch and parse the URL. Node request headers/cookies merge over the session defaults; explicit timeout, proxy and profile take precedence. Python inherits timeout and retries from the session unless supplied on Page.
 
 Returns / value: 'Page'.
 
 ### Signature
 
 ```python
-def create(cls, url: str, auto_match: bool=False, timeout: int=30, retries: int=3, headers: dict=None, cookies: dict=None, proxy: str=None, session: Optional['Session']=None) -> 'Page'
+def create(cls, url: str, auto_match: bool=False, timeout: Optional[int]=None, retries: Optional[int]=None, headers: dict=None, cookies: dict=None, proxy: str=None, session: Optional['Session']=None) -> 'Page'
 ```
 
 | Parameter | Type | Required / default | Meaning |
 | --- | --- | --- | --- |
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 | auto_match | bool | Default: False | Heuristic recovery option; read Page and Dataset behavior because their native paths differ. |
-| timeout | int | Default: 30 | Per-attempt timeout in whole seconds; retries and pacing add elapsed time. |
-| retries | int | Default: 3 | Additional request attempts after the initial one. |
+| timeout | Optional[int] | Default: None | Per-attempt timeout in whole seconds; retries and pacing add elapsed time. |
+| retries | Optional[int] | Default: None | Additional request attempts after the initial one. |
 | headers | dict | Default: None | Header names and values; avoid sharing credentials across unrelated sites. |
 | cookies | dict | Default: None | Explicit cookie-name/value defaults. |
 | proxy | str | Default: None | Per-request proxy URL; overrides the relevant session default. |
@@ -125,15 +125,15 @@ Returns / value: Not annotated; see behavior notes.
 ### Signature
 
 ```python
-def __init__(self, url: str, auto_match: bool=False, timeout: int=30, retries: int=3, headers: dict=None, cookies: dict=None, proxy: str=None, session: Optional['Session']=None)
+def __init__(self, url: str, auto_match: bool=False, timeout: Optional[int]=None, retries: Optional[int]=None, headers: dict=None, cookies: dict=None, proxy: str=None, session: Optional['Session']=None)
 ```
 
 | Parameter | Type | Required / default | Meaning |
 | --- | --- | --- | --- |
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 | auto_match | bool | Default: False | Heuristic recovery option; read Page and Dataset behavior because their native paths differ. |
-| timeout | int | Default: 30 | Per-attempt timeout in whole seconds; retries and pacing add elapsed time. |
-| retries | int | Default: 3 | Additional request attempts after the initial one. |
+| timeout | Optional[int] | Default: None | Per-attempt timeout in whole seconds; retries and pacing add elapsed time. |
+| retries | Optional[int] | Default: None | Additional request attempts after the initial one. |
 | headers | dict | Default: None | Header names and values; avoid sharing credentials across unrelated sites. |
 | cookies | dict | Default: None | Explicit cookie-name/value defaults. |
 | proxy | str | Default: None | Per-request proxy URL; overrides the relevant session default. |
@@ -155,7 +155,7 @@ Returns / value: str.
 def url(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/page.py:107](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L107)
+- [Source · sdk/python/crawlingo/page.py:112](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L112)
 
 <a id="status"></a>
 
@@ -171,7 +171,7 @@ Returns / value: int.
 def status(self) -> int
 ```
 
-- [Source · sdk/python/crawlingo/page.py:111](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L111)
+- [Source · sdk/python/crawlingo/page.py:116](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L116)
 
 <a id="html"></a>
 
@@ -187,7 +187,7 @@ Returns / value: str.
 def html(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/page.py:115](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L115)
+- [Source · sdk/python/crawlingo/page.py:120](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L120)
 
 <a id="title"></a>
 
@@ -203,7 +203,7 @@ Returns / value: str.
 def title(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/page.py:119](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L119)
+- [Source · sdk/python/crawlingo/page.py:124](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L124)
 
 <a id="css"></a>
 
@@ -223,7 +223,7 @@ def css(self, selector: str) -> ElementCollection
 | --- | --- | --- | --- |
 | selector | str | Required | Selector evaluated against the fetched DOM. |
 
-- [Source · sdk/python/crawlingo/page.py:123](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L123)
+- [Source · sdk/python/crawlingo/page.py:128](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L128)
 
 <a id="xpath"></a>
 
@@ -243,7 +243,7 @@ def xpath(self, query: str) -> ElementCollection
 | --- | --- | --- | --- |
 | query | str | Required | Supported XPath expression. |
 
-- [Source · sdk/python/crawlingo/page.py:127](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L127)
+- [Source · sdk/python/crawlingo/page.py:132](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L132)
 
 <a id="find-text"></a>
 
@@ -263,7 +263,7 @@ def find_text(self, text: str) -> ElementCollection
 | --- | --- | --- | --- |
 | text | str | Required | Text anchor used for matching. |
 
-- [Source · sdk/python/crawlingo/page.py:131](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L131)
+- [Source · sdk/python/crawlingo/page.py:136](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L136)
 
 <a id="after-text"></a>
 
@@ -283,7 +283,7 @@ def after_text(self, text: str) -> ElementCollection
 | --- | --- | --- | --- |
 | text | str | Required | Text anchor used for matching. |
 
-- [Source · sdk/python/crawlingo/page.py:135](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L135)
+- [Source · sdk/python/crawlingo/page.py:140](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L140)
 
 <a id="before-text"></a>
 
@@ -303,7 +303,7 @@ def before_text(self, text: str) -> ElementCollection
 | --- | --- | --- | --- |
 | text | str | Required | Text anchor used for matching. |
 
-- [Source · sdk/python/crawlingo/page.py:139](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L139)
+- [Source · sdk/python/crawlingo/page.py:144](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L144)
 
 <a id="regex"></a>
 
@@ -323,13 +323,13 @@ def regex(self, pattern: str) -> ElementCollection
 | --- | --- | --- | --- |
 | pattern | str | Required | Rust regular expression. |
 
-- [Source · sdk/python/crawlingo/page.py:143](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L143)
+- [Source · sdk/python/crawlingo/page.py:148](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L148)
 
 <a id="before-fetch"></a>
 
 ## before_fetch()
 
-Register a Python hook before lazy loading. Mutating the shared headers dictionary affects request headers; assigning a new context URL does not change the Page URL used to fetch.
+Register a Python hook before lazy loading. Change the URL or headers on the request context before dispatch.
 
 Returns / value: 'Page'.
 
@@ -343,13 +343,13 @@ def before_fetch(self, fn) -> 'Page'
 | --- | --- | --- | --- |
 | fn | Not annotated | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/page.py:151](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L151)
+- [Source · sdk/python/crawlingo/page.py:156](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L156)
 
 <a id="after-fetch"></a>
 
 ## after_fetch()
 
-Register a Python callback receiving a response context with status. It runs after the native fetch and parse have completed.
+Register a Python callback receiving a response context with status. It runs after the fetch and before HTML transformation.
 
 Returns / value: 'Page'.
 
@@ -363,15 +363,13 @@ def after_fetch(self, fn) -> 'Page'
 | --- | --- | --- | --- |
 | fn | Not annotated | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/page.py:155](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L155)
+- [Source · sdk/python/crawlingo/page.py:160](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L160)
 
 <a id="before-parse"></a>
 
 ## before_parse()
 
-Known limitation: The callback runs after native parsing and its returned HTML is discarded. It does not modify the DOM.
-
-Known limitation: this hook runs after the native DOM has already been parsed. Returned replacement HTML is not fed back into the parser; it cannot transform the parsed DOM.
+Transform HTML before the native parser runs. Return a string to replace it, including an empty string, or None to keep the previous value.
 
 Returns / value: 'Page'.
 
@@ -385,7 +383,7 @@ def before_parse(self, fn) -> 'Page'
 | --- | --- | --- | --- |
 | fn | Not annotated | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/page.py:159](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L159)
+- [Source · sdk/python/crawlingo/page.py:164](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L164)
 
 <a id="after-extract"></a>
 
@@ -405,7 +403,7 @@ def after_extract(self, fn) -> 'Page'
 | --- | --- | --- | --- |
 | fn | Not annotated | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/page.py:163](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L163)
+- [Source · sdk/python/crawlingo/page.py:169](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L169)
 
 <a id="errors"></a>
 

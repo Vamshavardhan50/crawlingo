@@ -1,0 +1,8 @@
+work/
+node_modules/
+__pycache__/
+.venv/
+.env
+!.vscode/
+.vscode/*
+!.vscode/settings.json

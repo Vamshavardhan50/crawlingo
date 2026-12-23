@@ -154,7 +154,19 @@ impl CachingTransport {
 
 impl Transport for CachingTransport {
     fn fetch<'a>(&'a self, request: &'a FetchRequest) -> BoxFuture<'a, Result<NormalizedResponse>> {
+        self.fetch_with_options(request, Default::default())
+    }
+
+    fn fetch_with_options<'a>(
+        &'a self,
+        request: &'a FetchRequest,
+        options: crate::engine::fetcher::FetchOptions<'a>,
+    ) -> BoxFuture<'a, Result<NormalizedResponse>> {
         Box::pin(async move {
+            // A cached HTTP shell cannot satisfy a rendered request for the same URL.
+            if request.tier == crate::engine::fetcher::FetcherTier::Browser {
+                return self.inner.fetch_with_options(request, options).await;
+            }
             if let Some(entry) = self.cache.get(&request.url).await {
                 if entry.is_fresh() {
                     return Ok(entry.response.clone());
@@ -173,7 +185,11 @@ impl Transport for CachingTransport {
                             .insert("If-Modified-Since".to_string(), last_modified.clone());
                     }
 
-                    return match self.inner.fetch(&revalidate_req).await {
+                    return match self
+                        .inner
+                        .fetch_with_options(&revalidate_req, options)
+                        .await
+                    {
                         Ok(resp) if resp.status == 304 => {
                             // Not Modified — refresh the freshness clock and serve the body we
                             // already had; a 304 has no body of its own to replace it with.
@@ -193,7 +209,7 @@ impl Transport for CachingTransport {
                 // Stale with no validator to revalidate against — fall through to a normal fetch.
             }
 
-            let result = self.inner.fetch(request).await;
+            let result = self.inner.fetch_with_options(request, options).await;
             if let Ok(ref resp) = result {
                 self.maybe_store(&request.url, resp).await;
             }

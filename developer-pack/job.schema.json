@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Crawlingo dataset job · alpha.3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["urls_file", "output_dir", "fields"],
+  "properties": {
+    "urls_file": { "type": "string", "minLength": 1, "description": "One HTTP(S) URL per line, UTF-8." },
+    "output_dir": { "type": "string", "minLength": 1, "description": "Reuse to resume. Choose a fresh directory to recrawl." },
+    "row_selector": { "type": ["string", "null"], "description": "CSS container for each record. Omit for one record per page." },
+    "fields": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["name", "selector"], "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[^_]", "description": "Unique output column. Names starting with _ are reserved." },
+          "selector": { "type": "string", "minLength": 1 },
+          "selector_type": { "enum": ["css", "xpath", "regex", "text", "after_text", "before_text"], "default": "css" },
+          "extract_type": { "type": "string", "anyOf": [{ "enum": ["text", "price", "datetime", "url"] }, { "pattern": "^attr:.+" }], "default": "text" },
+          "data_type": { "enum": ["string", "integer", "float", "boolean"], "default": "string", "description": "Validate and normalize the value. The output is still a string." },
+          "default": { "type": ["string", "null"] },
+          "required": { "type": "boolean", "default": false },
+          "normalize_whitespace": { "type": "boolean", "default": true },
+          "min_length": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "format": { "enum": ["jsonl", "csv"], "default": "jsonl" },
+    "deduplicate": { "type": "boolean", "default": true },
+    "dedup_fields": { "type": "array", "items": { "type": "string" }, "description": "Use declared field names. An empty list compares all fields." },
+    "respect_robots": { "type": "boolean", "default": true },
+    "concurrency": { "type": "integer", "minimum": 1, "maximum": 1024, "default": 16 },
+    "checkpoint_pages": { "type": "integer", "minimum": 1, "maximum": 10000, "default": 256 },
+    "checkpoint_bytes": { "type": "integer", "minimum": 1 },
+    "max_response_bytes": { "type": "integer", "minimum": 1 },
+    "max_record_bytes": { "type": "integer", "minimum": 1 },
+    "max_records_per_page": { "type": "integer", "minimum": 1 }
+  }
+}

@@ -1,124 +1,62 @@
-# Crawlingo Selector Studio
+# Crawlingo Studio
 
-Selector Studio opens a URL in a temporary Playwright Chromium window. A large,
-transparent-background spider stays fixed at the center of the screen; clicking
-an element highlights it and produces a CSS selector. Use the inspector to
-preview fields and export a Crawlingo dataset job.
+Use the local demo to preview six records in Chrome. For a repeatable scrape,
+choose the fields you want and export a Crawlingo job.
 
-This is an **optional local development tool** in the repository, not a hosted
-service or a feature included in the published SDK packages.
+![Crawlingo Studio launcher with the sample library](../../assets/studio-launcher.png)
 
-## Start
+## Start here
 
-For a local interactive demonstration with six clearly labeled synthetic records,
-run `npm run demo` after installing the dependencies and Chromium below. It opens
-the browser and starts collection automatically. Click **Watch spider collect**
-to replay, or **Stop** to take control. Results go to `exports/demo`.
+From the repository root, with **Node.js 22+** installed, run the following once.
 
-Install Node.js 22 or newer, clone this repository, then run:
-
-```powershell
-cd D:\Scraper\tools\selector-studio  # Use your own checkout path.
+```sh
+cd tools/selector-studio
 npm ci
 npx playwright install chromium
 npm start
 ```
 
-Enter a URL on the Studio start screen and choose **Open in Studio**. Then click
-**Watch spider collect**, or expand the manual selector controls. You can also
-skip the start screen with `npm start -- https://peps.python.org/numerical/`.
-Use the browser Back button to return to the start screen.
+Choose **Explore the local demo → Scan page → Watch spider collect**.
+Open **Collected records** and search for `Climate`. You should see one match
+among six collected records. The terminal prints the folder with your files.
 
-The browser opens in a new,
-temporary context; close it to stop the tool. Add `--output <directory>` after
-the URL to change the export parent directory (default: `./exports`).
+| Goal | Where to go |
+| --- | --- |
+| See the sample run automatically | Run `npm run demo` from this directory. Files go under `exports/demo/`. |
+| Try another page | Run `npm start`, enter a permitted HTTP(S) URL and choose **Open in Studio**. |
+| Inspect the data | Open `exports/preview-…/records.json` for metadata and records, or `records.jsonl` for one object per line. |
+| Build a reusable job | Expand **Choose fields & export a job** and follow the [two-field walkthrough](../../guides/tools/selector-studio.md#pick). |
+| Scrape JavaScript or animated rows | [Choose a rendering mode](../../guides/tools/selector-studio.md#render) and use the browser-enabled CLI. |
+| Resolve an error | Check [common problems](../../guides/tools/selector-studio.md#limits) and [job reports](../../guides/report-reference.md). |
 
-## Pick a dataset
+![Sample library and inspector after collecting six records](../../assets/studio-inspector.png)
 
-### Watch the spider collect automatically
+## What gets saved
 
-Click **Watch spider collect**. The browser finds a likely group of repeated
-records, scrolls to each one, and animates the spider grabbing it. The panel
-shows the collected titles. After the pass it saves `records.json` in a new
-`preview-<id>` folder under the export directory; the terminal prints its path.
-Each record contains a guessed title, visible text, and the first HTTP(S) link.
-The body remains centered while the leg nearest the selected record extends,
-grips, and retracts. The other seven legs keep their resting animation. Choose Gentle, Normal, or Quick animation speed. The compact
-bottom panel shows progress; expand **Collected records** to review and save,
-or **Choose selectors & configure a dataset job** for manual controls.
-**Hide spider** temporarily clears the mascot without stopping collection.
+A preview reads up to 30 records from the current page. **Stop** keeps a
+partial result in memory. Open **Collected records → Save files** before
+starting another pass. The search box only filters what you see.
 
-This is a heuristic preview of up to **30 records already on the current page**.
-It does not follow links, paginate, exhaust infinite scrolling, or infer a
-complete domain-specific schema. Review the data. If it selects the wrong group,
-set a row selector manually and run it again. **Stop** interrupts the pass;
-**Save collected JSON** saves a partial result. Manual selection remains available.
+**Export files** writes `job.json` and `urls.txt` in a new `selection-…`
+folder. Run the [CLI in that folder](../../guides/tools/selector-studio.md#run)
+to produce validated JSONL or CSV. Keep Studio open while testing the demo
+URL. Closing it also closes the local server. The CLI starts a separate session.
 
-### Choose the fields yourself
+Studio ships in this source tree. It uses a temporary browser context.
+Review exported URLs and page contents for sensitive data before sharing.
+On Windows Studio can use installed Chrome if Playwright Chromium is absent.
+Set `CRAWLINGO_CHROME_PATH` to specify a browser executable.
 
-1. In **Pick element** mode, hover over the page and click a field. The spider
-   catches it and the selector appears in the panel. Scroll the page normally;
-   the highlight follows its element.
-2. For repeated records, click an element inside a record, use **Select parent**
-   until the complete record is selected, and click **Use as rows**. Check the
-   row count. You can also type a row selector and select **Apply rows**.
-3. Click a field within a record. Choose text or an attribute, enter a field
-   name, review the sample values, and click **Add field**. Repeat for each
-   column. Use **Preview matches** after editing a selector.
-4. Click **Export files**. The terminal prints the new folder containing
-   `job.json` and `urls.txt`. **Copy selector** and **Copy job JSON** are also
-   available when the page permits clipboard access.
-5. Choose **Browse page** or press Escape to follow links and use page controls;
-   press Escape again to resume picking. The panel can be collapsed using `−`.
+## Verify Studio
 
-Selections reset when the URL changes. Remove saved fields before changing the
-row selector, because each field is defined relative to its record scope.
-
-## Run the exported job
-
-First build the CLI from the repository root:
+Run `npm test` here for the local browser suite. To exercise the exported
+jobs too, build Crawlingo first and set the absolute CLI path. With a default
+release build, use the following in PowerShell from this directory.
 
 ```powershell
-cargo build --locked --release --features cli
-```
-
-Then change into the export folder shown in the terminal and run the CLI. For a
-default export inside this checkout on Windows, the command is:
-
-```powershell
-cd tools\selector-studio\exports\selection-<id>
-..\..\..\..\target\release\crawlingo.exe dataset job.json
-```
-
-Use the actual folder name in place of `selection-<id>`. Relative paths inside
-the job are resolved from the current working directory. The output is written
-to `datasets/selected` in that export folder. Read the job report and output
-before using the dataset; use a new output directory when changing the input.
-
-The inspector previews the **rendered browser DOM**. The dataset job fetches HTML
-through Crawlingo's HTTP engine; it does not reuse the browser DOM, browser login,
-cookies, or JavaScript rendering. A preview can therefore differ from actual
-job results. Test on a small permitted sample before scaling. The initial export
-contains only the current URL, uses JSONL, two workers, and respects robots.txt.
-Edit and review the generated job and URL file for your workload.
-
-The picker supports tags, classes, IDs, descendant spaces, and positive
-`:nth-child(N)` selectors. It inspects the top-level document only; iframe and
-shadow-root contents are not selectable. Some sites may prevent inspection or
-load different content in the HTTP engine. Nested row containers can also lead
-to different grouping in the preview and engine, so prefer non-overlapping rows.
-
-## Tests
-
-```powershell
+$env:CRAWLINGO_CLI = (Resolve-Path ../../target/release/crawlingo.exe).Path
 npm test
 ```
 
-To also run the generated job against an already-built local CLI on Windows:
-
-```powershell
-$env:CRAWLINGO_CLI = 'D:\Scraper\target\release\crawlingo.exe'
-npm test
-```
-
-The browser tests use a local fixture; they do not measure real-site throughput.
+The tests save desktop and mobile screenshots under `test-results/`.
+See the [feature audit](../../guides/FEATURE_AUDIT.md) for the coverage and limits.

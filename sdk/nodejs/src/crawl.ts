@@ -60,9 +60,10 @@ export class Crawl {
     options?: {
       selectorType?: 'css' | 'xpath';
       defaultVal?: string;
+      extractType?: string;
     }
   ): this {
-    this.inner.field(name, selector, options?.selectorType ?? 'css', options?.defaultVal);
+    this.inner.field(name, selector, options?.selectorType ?? 'css', options?.defaultVal, options?.extractType);
     return this;
   }
 
@@ -71,8 +72,20 @@ export class Crawl {
     return this;
   }
 
+  public respectRobots(enabled: boolean): this {
+    this.inner.respectRobots(enabled);
+    return this;
+  }
+
+  public cancel(): void {
+    this.inner.cancel();
+  }
+
   public schedule(intervalSeconds: number): void {
-    this.inner.schedule(intervalSeconds);
+    if (!Number.isInteger(intervalSeconds) || intervalSeconds < 1 || intervalSeconds > 0xffffffff) {
+      throw new RangeError('intervalSeconds must be a positive 32-bit integer');
+    }
+    callNative(() => this.inner.schedule(intervalSeconds));
   }
 
   public async run(): Promise<DatasetResult[]> {

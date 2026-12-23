@@ -4,9 +4,24 @@ Generate validated datasets with a Rust engine and Python and Node.js bindings.
 
 [API reference](api-reference.md) · [Implementation status](reference/implementation-status.md)
 
+## Start here
+
+| Goal | Guide |
+| --- | --- |
+| See a visual preview with no Rust setup | [Start Studio](../tools/selector-studio/README.md) |
+| Learn how to export a job | [Studio walkthrough](tools/selector-studio.md) |
+| Run a local dataset | [First CLI run](first-run.md) |
+| Choose a browser mode | [Animated pages and wait settings](tools/selector-studio.md#render) |
+| Investigate errors | [Read a report](report-reference.md) |
+| Review development coverage | [Feature audit](FEATURE_AUDIT.md) |
+
+## Guides and references
+
 - [Research and directory datasets](research-datasets.md)
 
 - [Design and validate a dataset](dataset-design.md)
+
+- [Core mechanics and correctness](CORE_MECHANICS.md)
 
 - [Public website results](real-world-results.md)
 
@@ -111,6 +126,8 @@ Generate validated datasets with a Rust engine and Python and Node.js bindings.
 - [ElementCollection · Node.js](reference/node/element-collection.md)
 
 - [Session · Node.js](reference/node/session.md)
+
+- [SessionMetrics · Node.js](reference/node/session-metrics.md)
 
 - [CrawlingoError · Node.js](reference/node/crawlingo-error.md)
 
@@ -261,3 +278,13 @@ Generate validated datasets with a Rust engine and Python and Node.js bindings.
 - [CLI reference](reference/cli.md)
 
 - [Documentation release](reference/docs-release.md)
+
+- [A research job, line by line](research-job-walkthrough.md)
+
+- [Research collection field manual](field-manual/research.md)
+
+- [Dataset quality and validation](field-manual/quality.md)
+
+- [Consume JSONL and CSV safely](field-manual/consume.md)
+
+- [Operate and recover dataset jobs](field-manual/operations.md)

@@ -257,16 +257,20 @@ impl Dataset {
                 } else {
                     Some(&*weights)
                 };
-                if let Ok(recovered_idx) = auto_matcher::auto_match(
+                match auto_matcher::auto_match(
                     page.dom_tree(),
                     page.url(),
                     &f.selector,
                     store_ref,
                     weights_opt,
                 ) {
-                    if matches.is_empty() {
-                        matches = vec![recovered_idx];
+                    Ok(recovered_idx) => {
+                        if matches.is_empty() {
+                            matches = vec![recovered_idx];
+                        }
                     }
+                    Err(crate::error::CrawlingoError::AutoMatchFailed) => {}
+                    Err(error) => return Err(error),
                 }
             }
 

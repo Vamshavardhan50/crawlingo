@@ -1,12 +1,23 @@
 # Release status and next SDK release
 
+## Local changes after alpha.3
+
+The updated source lockfiles and [dependency review](audit-130.md) postdate
+the last published binaries. The [developer pack](../developer-pack) still
+uses the published alpha.3 SDKs. Rebuild from source to test the new engine,
+including the missing-key and price parsing changes. Use a fresh output directory
+when comparing behavior across builds.
+
+## Published artifacts
+
 Last checked **2026-11-06**. Release `v1.0.0-alpha.3` passed the full SDK build matrix and is published on GitHub. PyPI `1.0.0a3` and crates.io `1.0.0-alpha.3` are published. npm `1.0.0-alpha.3` is published with provenance and the next tag. npm latest remains `1.0.0-alpha.2`.
 
-## What users can install today
+## Registry observations from November 6
 
 The November 6 RustSec database also reported a newer advisory against the old
-Parquet dependency on Thrift. The engine now uses Arrow/Parquet 60.1. Both
-engine and Node native lockfiles passed the updated vulnerability audit.
+Parquet dependency on Thrift. Alpha.3 used Arrow/Parquet 60.1. Both
+lockfiles passed the audit at that time. The development lockfiles now use
+60.2.0. See the [December audit](audit-130.md) for the later findings.
 
 | Channel | Observed version | What was verified |
 | --- | --- | --- |

@@ -1,6 +1,7 @@
 export { Page } from './page';
 export { Element, ElementCollection } from './element';
 export { Session } from './session';
+export type { SessionMetrics } from './session';
 export {
   CrawlingoError, FetchError, ParseError, SelectorError, AutoMatchFailed,
   TimeoutError, RateLimitError, ChangeDetectionError, ExportError, DnsError,

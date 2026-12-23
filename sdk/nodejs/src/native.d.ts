@@ -57,6 +57,9 @@ export declare class JsSession {
   retries(count: number): void
   retryBackoff(factor: number): void
   retryDelay(seconds: number): void
+  metrics(): unknown
+  enableResponseCache(maxEntries: number, ttlSeconds: number): void
+  setAuth(kind: string, name: string, value: string): void
   proxy(proxyUrl: string): void
   rateLimit(requestsPerSecond: number): void
   autoMatch(enabled: boolean): void
@@ -130,6 +133,8 @@ export declare class JsCrawl {
   field(name: string, selector: string, selectorType?: string | undefined | null, defaultVal?: string | undefined | null, extractType?: string | undefined | null): void
   webhook(url: string): void
   schedule(intervalSeconds: number): void
+  cancel(): void
+  respectRobots(enabled: boolean): void
   run(): Promise<Array<JsDatasetResult>>
 }
 export declare class JsWatch {

@@ -22,6 +22,28 @@ use chromiumoxide::cdp::browser_protocol::network::{
     CookieParam, EnableParams as NetworkEnableParams, SetExtraHttpHeadersParams,
 };
 use chromiumoxide::page::Page;
+
+// Closing remains scheduled if the manager's outer timeout drops a fetch future.
+struct TabCleanup(Option<Page>);
+impl TabCleanup {
+    async fn close(&mut self) {
+        if let Some(page) = self.0.take() {
+            let _ = page.close().await;
+        }
+    }
+}
+impl Drop for TabCleanup {
+    fn drop(&mut self) {
+        if let Some(page) = self.0.take() {
+            if let Ok(runtime) = tokio::runtime::Handle::try_current() {
+                runtime.spawn(async move {
+                    let _ = page.close().await;
+                });
+            }
+        }
+    }
+}
+
 use futures::StreamExt;
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -87,7 +109,6 @@ impl BrowserConfig {
                 r"C:\Program Files\Google\Chrome\Application\chrome.exe",
                 r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
                 r"C:\Program Files\Chromium\Application\chrome.exe",
-                r"C:\Users\Lenovo\AppData\Local\Google\Chrome\Application\chrome.exe",
             ]
         } else if cfg!(target_os = "macos") {
             &[
@@ -106,8 +127,15 @@ impl BrowserConfig {
 
         for candidate in candidates {
             let p = PathBuf::from(candidate);
-            if p.exists() {
+            if p.is_file() {
                 return Ok(p);
+            }
+        }
+        #[cfg(windows)]
+        if let Some(root) = std::env::var_os("LOCALAPPDATA") {
+            let path = PathBuf::from(root).join(r"Google\Chrome\Application\chrome.exe");
+            if path.is_file() {
+                return Ok(path);
             }
         }
 
@@ -197,37 +225,82 @@ impl BrowserManager {
     /// Injects cookies and headers from `request` before navigation.
     /// Returns [`CrawlingoError::BrowserError`] on failure — never falls back to HTTP.
     pub async fn fetch_page(&self, request: &FetchRequest) -> Result<NormalizedResponse> {
+        self.fetch_page_with_wait(request, None).await
+    }
+
+    pub(crate) async fn fetch_page_with_wait(
+        &self,
+        request: &FetchRequest,
+        wait_for_rows: Option<(&str, Duration)>,
+    ) -> Result<NormalizedResponse> {
+        if request.proxy.is_some() {
+            return Err(CrawlingoError::NotSupported(
+                "Per-request browser proxies are unsupported; refusing to navigate without the requested proxy".into(),
+            ));
+        }
         // Acquire semaphore slot — blocks if max_concurrent_pages are in-flight.
         let _permit =
             self.semaphore.acquire().await.map_err(|_| {
                 CrawlingoError::BrowserError("Browser semaphore closed".to_string())
             })?;
 
+        let started = std::time::Instant::now();
         let page = self.open_page(request).await?;
+        let mut cleanup = TabCleanup(Some(page.clone()));
 
         // Wait for navigation to complete, with timeout.
-        let wait_result =
-            tokio::time::timeout(self.config.page_timeout, page.wait_for_navigation()).await;
+        let wait_result = tokio::time::timeout(
+            self.config.page_timeout.min(request.timeout),
+            page.wait_for_navigation_response(),
+        )
+        .await;
 
-        match wait_result {
+        let status = match wait_result {
             Err(_elapsed) => {
-                tracing::warn!(url = %request.url, "Browser navigation timed out; using partial content");
+                cleanup.close().await;
+                return Err(CrawlingoError::TimeoutError {
+                    seconds: self.config.page_timeout.min(request.timeout).as_secs(),
+                });
             }
             Ok(Err(e)) => {
                 // Close the page before returning to avoid leaking the tab.
-                let _ = page.close().await;
+                cleanup.close().await;
                 return Err(CrawlingoError::BrowserError(format!(
                     "Navigation error for '{}': {e}",
                     request.url
                 )));
             }
-            Ok(Ok(_)) => {}
+            Ok(Ok(navigation)) => match navigation.as_ref().and_then(|n| n.response.as_ref()) {
+                Some(response) => response.status as u16,
+                None if request.url.starts_with("data:") => 200,
+                None => {
+                    cleanup.close().await;
+                    return Err(CrawlingoError::BrowserError(
+                        "Navigation did not provide an HTTP response status".into(),
+                    ));
+                }
+            },
+        };
+
+        if (200..300).contains(&status) {
+            if let Some((selector, budget)) = wait_for_rows {
+                if let Err(error) = wait_for_rendered_rows(&page, selector, budget).await {
+                    cleanup.close().await;
+                    return Err(error);
+                }
+            }
         }
 
         // Get fully-rendered HTML (post-JS execution).
-        let html = page.content().await.map_err(|e| {
-            CrawlingoError::BrowserError(format!("Failed to get page content: {e}"))
-        })?;
+        let html = match page.content().await {
+            Ok(html) => html,
+            Err(e) => {
+                cleanup.close().await;
+                return Err(CrawlingoError::BrowserError(format!(
+                    "Failed to get page content: {e}"
+                )));
+            }
+        };
 
         // Collect cookies set by the page.
         let cookies = self.collect_page_cookies(&page).await;
@@ -241,20 +314,21 @@ impl BrowserManager {
             .unwrap_or_else(|| request.url.clone());
 
         // Close tab — releases its resources in the browser process.
-        let _ = page.close().await;
+        cleanup.close().await;
         // Semaphore permit auto-released via `_permit` drop.
 
         Ok(NormalizedResponse {
             url: final_url,
-            // CDP's `Page.navigate` doesn't cleanly surface the HTTP status to Rust post-load.
-            // 200 is the correct assumption for a successfully loaded page.
-            status: 200,
+            status,
             headers: HashMap::new(),
             cookies,
             body: Bytes::from(html.into_bytes()),
             content_type: "text/html; charset=utf-8".to_string(),
             encoding: "utf-8".to_string(),
-            timings: ResponseTimings::default(),
+            timings: ResponseTimings {
+                total_duration: started.elapsed(),
+                ..Default::default()
+            },
         })
     }
 
@@ -265,74 +339,85 @@ impl BrowserManager {
             CrawlingoError::BrowserError("BrowserManager has been shut down".to_string())
         })?;
 
-        // Open a blank tab — using `about:blank` avoids any initial network activity.
+        // Open a blank tab before attaching request headers and cookies.
         let page = browser
             .new_page("about:blank")
             .await
             .map_err(|e| CrawlingoError::BrowserError(format!("Failed to open tab: {e}")))?;
+        drop(guard);
+        let mut cleanup = TabCleanup(Some(page.clone()));
 
-        // Enable network domain for cookie/header operations.
-        page.execute(NetworkEnableParams::default())
-            .await
-            .map_err(|e| CrawlingoError::BrowserError(format!("Network.enable failed: {e}")))?;
+        let setup = async {
+            // Enable network domain for cookie/header operations.
+            page.execute(NetworkEnableParams::default())
+                .await
+                .map_err(|e| CrawlingoError::BrowserError(format!("Network.enable failed: {e}")))?;
 
-        // Inject request cookies via CDP Network.setCookies.
-        if !request.cookies.is_empty() {
-            let parsed = url::Url::parse(&request.url).map_err(|e| {
-                CrawlingoError::BrowserError(format!("Invalid URL '{}': {e}", request.url))
+            // Inject request cookies via CDP Network.setCookies.
+            if !request.cookies.is_empty() {
+                let parsed = url::Url::parse(&request.url).map_err(|e| {
+                    CrawlingoError::BrowserError(format!("Invalid URL '{}': {e}", request.url))
+                })?;
+                let domain = parsed.host_str().unwrap_or("").to_string();
+
+                let cookie_params: Vec<CookieParam> = request
+                    .cookies
+                    .iter()
+                    .map(|(k, v)| CookieParam {
+                        name: k.clone(),
+                        value: v.clone(),
+                        url: None,
+                        domain: Some(domain.clone()),
+                        path: Some("/".to_string()),
+                        secure: None,
+                        http_only: None,
+                        same_site: None,
+                        expires: None,
+                        priority: None,
+                        same_party: None,
+                        source_scheme: None,
+                        source_port: None,
+                        partition_key: None,
+                    })
+                    .collect();
+
+                page.set_cookies(cookie_params).await.map_err(|e| {
+                    CrawlingoError::BrowserError(format!("Network.setCookies failed: {e}"))
+                })?;
+            }
+
+            // Inject extra request headers via CDP Network.setExtraHTTPHeaders.
+            if !request.headers.is_empty() {
+                let headers_obj: serde_json::Map<String, serde_json::Value> = request
+                    .headers
+                    .iter()
+                    .map(|(k, v)| (k.clone(), serde_json::Value::String(v.clone())))
+                    .collect();
+
+                page.execute(SetExtraHttpHeadersParams::new(
+                    chromiumoxide::cdp::browser_protocol::network::Headers::new(
+                        serde_json::Value::Object(headers_obj),
+                    ),
+                ))
+                .await
+                .map_err(|e| {
+                    CrawlingoError::BrowserError(format!("Network.setExtraHTTPHeaders failed: {e}"))
+                })?;
+            }
+
+            // Navigate to target URL.
+            page.goto(request.url.clone()).await.map_err(|e| {
+                CrawlingoError::BrowserError(format!("Navigation to '{}' failed: {e}", request.url))
             })?;
-            let domain = parsed.host_str().unwrap_or("").to_string();
 
-            let cookie_params: Vec<CookieParam> = request
-                .cookies
-                .iter()
-                .map(|(k, v)| CookieParam {
-                    name: k.clone(),
-                    value: v.clone(),
-                    url: None,
-                    domain: Some(domain.clone()),
-                    path: Some("/".to_string()),
-                    secure: None,
-                    http_only: None,
-                    same_site: None,
-                    expires: None,
-                    priority: None,
-                    same_party: None,
-                    source_scheme: None,
-                    source_port: None,
-                    partition_key: None,
-                })
-                .collect();
-
-            page.set_cookies(cookie_params).await.map_err(|e| {
-                CrawlingoError::BrowserError(format!("Network.setCookies failed: {e}"))
-            })?;
+            Ok::<(), CrawlingoError>(())
         }
-
-        // Inject extra request headers via CDP Network.setExtraHTTPHeaders.
-        if !request.headers.is_empty() {
-            let headers_obj: serde_json::Map<String, serde_json::Value> = request
-                .headers
-                .iter()
-                .map(|(k, v)| (k.clone(), serde_json::Value::String(v.clone())))
-                .collect();
-
-            page.execute(SetExtraHttpHeadersParams::new(
-                chromiumoxide::cdp::browser_protocol::network::Headers::new(
-                    serde_json::Value::Object(headers_obj),
-                ),
-            ))
-            .await
-            .map_err(|e| {
-                CrawlingoError::BrowserError(format!("Network.setExtraHTTPHeaders failed: {e}"))
-            })?;
+        .await;
+        if let Err(error) = setup {
+            cleanup.close().await;
+            return Err(error);
         }
-
-        // Navigate to target URL.
-        page.goto(request.url.clone()).await.map_err(|e| {
-            CrawlingoError::BrowserError(format!("Navigation to '{}' failed: {e}", request.url))
-        })?;
-
+        cleanup.0 = None;
         Ok(page)
     }
 
@@ -356,6 +441,50 @@ impl BrowserManager {
             let _ = browser.wait().await;
         }
     }
+}
+
+/// Query the live DOM without interpolating raw selector syntax into JavaScript.
+/// Ignore paused or indefinitely repeating decorations. Require two ready samples
+/// to let animationend handlers update the row before capturing the document.
+async fn wait_for_rendered_rows(page: &Page, selector: &str, budget: Duration) -> Result<()> {
+    let selector = serde_json::to_string(selector)
+        .map_err(|e| CrawlingoError::SelectorError(e.to_string()))?;
+    let check = format!(
+        r#"(() => {{
+        const rows = document.querySelectorAll({selector});
+        for (const row of rows) {{
+            for (const animation of row.getAnimations({{subtree:true}})) {{
+                if (animation.playState === 'running' &&
+                    Number.isFinite(animation.effect?.getComputedTiming().endTime)) return false;
+            }}
+        }}
+        return rows.length > 0;
+    }})()"#
+    );
+    tokio::time::timeout(budget, async {
+        let mut previous = false;
+        loop {
+            let ready = page
+                .evaluate_expression(check.clone())
+                .await
+                .and_then(|result| Ok(result.into_value::<bool>()?))
+                .map_err(|e| {
+                    CrawlingoError::BrowserError(format!("Cannot check rendered rows: {e}"))
+                })?;
+            if ready && previous {
+                return Ok(());
+            }
+            previous = ready;
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+    })
+    .await
+    .map_err(|_| {
+        CrawlingoError::BrowserError(format!(
+            "Rendered rows did not appear and settle within {} ms",
+            budget.as_millis()
+        ))
+    })?
 }
 
 impl Drop for BrowserManager {

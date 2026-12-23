@@ -12,8 +12,8 @@ class Page:
         cls,
         url: str,
         auto_match: bool = False,
-        timeout: int = 30,
-        retries: int = 3,
+        timeout: Optional[int] = None,
+        retries: Optional[int] = None,
         headers: dict = None,
         cookies: dict = None,
         proxy: str = None,
@@ -36,8 +36,8 @@ class Page:
         self,
         url: str,
         auto_match: bool = False,
-        timeout: int = 30,
-        retries: int = 3,
+        timeout: Optional[int] = None,
+        retries: Optional[int] = None,
         headers: dict = None,
         cookies: dict = None,
         proxy: str = None,
@@ -74,34 +74,39 @@ class Page:
         for hook in self._before_fetch_hooks:
             hook(req_ctx)
 
-        # 2. Fetch via Rust Core (session provides default headers, cookies, proxy, timeout, retries)
-        try:
-            self._core_page = _CorePage(
-                self._url,
-                session=core_session,
-                auto_match=self._auto_match,
-                timeout=self._timeout,
-                retries=self._retries,
-                headers=self._headers or None,
-                cookies=self._cookies or None,
-                proxy=self._proxy,
-            )
-        except Exception as e:
-            raise handle_core_exception(e)
-
-        # 3. Trigger after_fetch hooks
         class ResponseContext:
             def __init__(self, status):
                 self.status = status
 
-        res_ctx = ResponseContext(self._core_page.status)
-        for hook in self._after_fetch_hooks:
-            hook(res_ctx)
+        def prepare_html(status, html):
+            response = ResponseContext(status)
+            for hook in self._after_fetch_hooks:
+                hook(response)
+            changed = False
+            for hook in self._before_parse_hooks:
+                result = hook(html)
+                if result is not None:
+                    if not isinstance(result, str):
+                        raise TypeError("before_parse must return str or None")
+                    html = result
+                    changed = True
+            return html if changed else None
 
-        # 4. Trigger before_parse hooks
-        html_content = self._core_page.html()
-        for hook in self._before_parse_hooks:
-            html_content = hook(html_content) or html_content
+        try:
+            self._core_page = _CorePage(
+                req_ctx.url,
+                session=core_session,
+                auto_match=self._auto_match,
+                timeout=self._timeout,
+                retries=self._retries,
+                headers=req_ctx.headers or None,
+                cookies=self._cookies or None,
+                proxy=self._proxy,
+                before_parse=prepare_html if self._before_parse_hooks or self._after_fetch_hooks else None,
+            )
+            self._url = req_ctx.url
+        except Exception as e:
+            raise handle_core_exception(e)
 
     @property
     def url(self) -> str:
@@ -157,6 +162,7 @@ class Page:
         return self
 
     def before_parse(self, fn) -> "Page":
+        """Transform fetched HTML before parsing. Return a string or None to keep it."""
         self._before_parse_hooks.append(fn)
         return self
 

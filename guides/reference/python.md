@@ -6,7 +6,7 @@ Browse every package export and its declared methods, fields, parameters, return
 
 ## What this reference covers
 
-30 package exports; 39 documented symbols including reachable types and helpers; 198 explicitly declared members. Inherited standard-library members are not included in this count.
+30 package exports; 39 documented symbols including reachable types and helpers; 204 explicitly declared members. Inherited standard-library members are not included in this count.
 
 These are source inventory counts, not a percentage of working features. Classes with broken or limited wrapper paths are marked in their member entries.
 
@@ -45,7 +45,7 @@ These are source inventory counts, not a percentage of working features. Classes
 | FieldType | 4 | Select string, integer, float or boolean validation. |
 | FieldConstraint | 4 | Describe a field name, its type and whether it is required. |
 | DatasetSchema | 3 | Validate required fields and canonicalize string values in small Dataset results. |
-| Session | 28 | Own shared request defaults, connection pools, per-host pacing and retry settings. |
+| Session | 34 | Own shared request defaults, connection pools, per-host pacing and retry settings. |
 | SitemapEntry | 6 | Sitemap URL metadata. lastmod and priority are source strings, not validated dates or numbers. |
 | Sitemap | 11 | Discover URLs from a sitemap or use them to seed a bounded crawl. |
 | Watch | 12 | Poll selected fields and deliver detected changes to application callbacks. |

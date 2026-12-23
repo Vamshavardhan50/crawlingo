@@ -10,7 +10,7 @@ Node text/html properties return arrays. Python text() concatenates text, while 
 
 Node indices are zero-based. first()/at() return null when no element exists; Python first()/last()/nth() return None.
 
-Python filter/map run application callbacks in Python. Known issue: iteration over a materialized filtered collection currently exits without yielding its stored items; use texts() or explicit nth() access until corrected.
+Python filter/map run application callbacks in Python. Filtered elements retain their document order during iteration and map().
 
 - [Python API index](../python.md)
 - [Implementation status and known gaps](../implementation-status.md)
@@ -19,7 +19,7 @@ Python filter/map run application callbacks in Python. Known issue: iteration ov
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Package export. 1 member(s) have a known limitation; see the marked entries below.
+Source snapshot: 1.0.0-alpha.3. Package export. Declared in source; this is not a runtime test result.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 
@@ -61,7 +61,7 @@ for link in links:
 | last | method | Optional[Element] | Present in source |
 | nth | method | Optional[Element] | Present in source |
 | __getitem__ | method | Optional[Element] | Present in source |
-| __iter__ | method | Iterator[Element] | Known limitation — read entry |
+| __iter__ | method | Iterator[Element] | Present in source |
 | __len__ | method | int | Present in source |
 | filter | method | 'ElementCollection' | Present in source |
 | map | method | list | Present in source |
@@ -100,7 +100,7 @@ def __init__(self, core_collection: _CoreElementCollection=None, after_extract_h
 | --- | --- | --- | --- |
 | core_collection | _CoreElementCollection | Default: None | Native collection of matched DOM elements. |
 | after_extract_hooks | List[Callable] | Default: None | Python string callbacks applied after text extraction. Empty return values retain the previous string. |
-| items | List[Element] | Default: None | Materialized Python Element list. Read the iteration limitation before using it. |
+| items | List[Element] | Default: None | Materialized Python Element list. |
 
 - [Source · sdk/python/crawlingo/element.py:64](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L64)
 
@@ -248,8 +248,6 @@ def __getitem__(self, index: int) -> Optional[Element]
 
 ## __iter__()
 
-Known limitation: For a materialized collection (for example filter() output), this generator returns an iterator instead of yielding from it. Iteration/map can produce no items.
-
 Iterate over matched Element wrappers in collection order. See any known limitation above before using a materialized Python collection.
 
 Returns / value: Iterator[Element].
@@ -276,13 +274,13 @@ Returns / value: int.
 def __len__(self) -> int
 ```
 
-- [Source · sdk/python/crawlingo/element.py:133](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L133)
+- [Source · sdk/python/crawlingo/element.py:134](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L134)
 
 <a id="filter"></a>
 
 ## filter()
 
-Build a materialized Python collection from elements satisfying the predicate. See the iteration limitation above.
+Build a materialized Python collection from elements satisfying the predicate.
 
 Returns / value: 'ElementCollection'.
 
@@ -296,13 +294,13 @@ def filter(self, fn: Callable[[Element], bool]) -> 'ElementCollection'
 | --- | --- | --- | --- |
 | fn | Callable[[Element], bool] | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/element.py:138](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L138)
+- [Source · sdk/python/crawlingo/element.py:139](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L139)
 
 <a id="map"></a>
 
 ## map()
 
-Return a Python list of callback results; see the materialized-collection iteration limitation above.
+Return a Python list of callback results.
 
 Returns / value: list.
 
@@ -316,7 +314,7 @@ def map(self, fn: Callable[[Element], any]) -> list
 | --- | --- | --- | --- |
 | fn | Callable[[Element], any] | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/element.py:143](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L143)
+- [Source · sdk/python/crawlingo/element.py:144](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L144)
 
 <a id="repr"></a>
 
@@ -332,7 +330,7 @@ Returns / value: str.
 def __repr__(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/element.py:147](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L147)
+- [Source · sdk/python/crawlingo/element.py:148](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L148)
 
 <a id="errors"></a>
 

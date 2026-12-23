@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { chromium } from 'playwright';
+import { launchStudio } from './browser.mjs';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { saveSelection, savePreview } from './export.mjs';
 import { installLauncher, validatePageUrl } from './launcher.mjs';
 
@@ -13,7 +13,7 @@ if (args.includes('--help')) {
 const url = args[0] ? validatePageUrl(args[0]) : null;
 if (args.length > 1 && (args[1] !== '--output' || !args[2] || args.length !== 3)) throw new Error('Expected --output DIRECTORY');
 const output = resolve(args[2] || 'exports');
-const browser = await chromium.launch({ headless: false });
+const browser = await launchStudio({ headless: false });
 const context = await browser.newContext({ viewport: null });
 const page = await context.newPage();
 const home = await installLauncher(page);
@@ -32,7 +32,7 @@ await page.exposeBinding('__crawlingoExport', async ({ frame }, payload) => {
   try {
     const directory = await saveSelection(output, payload, frame.url());
     console.log(`Saved job.json and urls.txt to ${directory}`);
-    return 'Saved job.json and urls.txt. See the terminal for the folder.';
+    return 'Saved job.json and urls.txt in ' + basename(directory) + '. See the terminal for the full path.';
   } finally { saving = false; }
 });
 await page.addInitScript({ path: fileURLToPath(new URL('./overlay.js', import.meta.url)) });
@@ -42,7 +42,7 @@ await page.exposeBinding('__crawlingoSavePreview', async ({ frame }, payload) =>
   try {
     const directory = await savePreview(output, payload, frame.url());
     console.log(`Collected preview: ${directory}\\records.json`);
-    return 'Saved records.json. See the terminal for its folder.';
+    return 'Saved JSON and JSONL in ' + basename(directory) + '. See the terminal for the full path.';
   } finally { saving = false; }
 });
 console.log('Crawlingo Selector Studio — rendered-page preview. Escape toggles selection. Close the browser to exit.');

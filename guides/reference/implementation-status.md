@@ -6,16 +6,16 @@ A source audit of available APIs, binding gaps and delivery limits. No fabricate
 
 ## Inventory provenance
 
-Version 1.0.0-alpha.2; base engine commit c76f4bd12844f98afe49a8fe7c50da5e542353e3. The source snapshot includes unpublished working-tree changes.
+Version 1.0.0-alpha.3; base engine commit 2400f4248e87b3b209fad82aa4ed3abae5f55d6f. The source snapshot includes unpublished working-tree changes.
 
-Source digest: dc4274011af056b0a4008555ae7f5f521b4b589da5fad77bcbf63279880555db. The JSON inventory includes individual file SHA-256 hashes. Generate a new snapshot when source changes.
+Source digest: d3fe7d7acbb61ddf3a3598d392b83f042daedbd096b1834d3c47b2e6efccba73. The JSON inventory includes individual file SHA-256 hashes. Generate a new snapshot when source changes.
 
 Node: all exports from src/index.ts are enumerated with the TypeScript compiler. Python: __all__, wrapper definitions, reachable return/callback types and hook helpers are read without loading native binaries. Rust: rustdoc is the authority for modules, structs, traits and implementations.
 
 | Surface | Package exports | Documented symbols | Declared members |
 | --- | --- | --- | --- |
-| node | 34 | 34 | 193 |
-| python | 30 | 39 | 198 |
+| node | 35 | 35 | 212 |
+| python | 30 | 39 | 204 |
 
 - [Node reference](node.md)
 - [Python reference](python.md)
@@ -28,7 +28,7 @@ Node: all exports from src/index.ts are enumerated with the TypeScript compiler.
 These paths exist in source. Consult the recorded workload evidence separately; this inventory did not exercise every runtime path or certify production readiness.
 
 - DatasetJob URL-file processing, scoped records, validation, exact deduplication, JSONL/CSV shards, checkpoint resume, cancellation and reports.
-- Node custom error classes and native conversion; session retry setters and cookie read/delete/clear; shared Page session manager.
+- Node custom error classes and native conversion; Node and Python session retry setters and cookie read/delete/clear; shared Page session manager. Python wrapper additions require a future package release.
 - Page inspection, supported CSS/basic XPath/text/regex selectors, Dataset extraction and small-result JSON/CSV/Parquet exports.
 - Rust HTTP connection reuse, per-host pacing, retry policy, middleware, metrics, sitemap discovery, crawl frontier and optional browser feature.
 
@@ -41,21 +41,13 @@ These paths exist in source. Consult the recorded workload evidence separately; 
 
 | API | Finding |
 | --- | --- |
-| python:Crawl.depth | The wrapper calls native depth(), but PyCrawl exposes max_depth(). This method cannot currently be used through the public wrapper. |
-| python:Crawl.webhook | The wrapper calls webhook(), which is not exported by PyCrawl. The Rust and Node APIs expose a webhook setting. |
-| python:Crawl.schedule | The wrapper calls schedule(), which is not exported by PyCrawl. Use an application scheduler around a supported operation. |
-| python:Crawl.build | PyCrawl.build returns dictionaries, while this wrapper constructs DatasetResult objects expecting native result handles. Their to_dict/export calls can fail. Prefer DatasetJob for production file exports. |
-| python:Page.before_parse | The callback runs after native parsing and its returned HTML is discarded. It does not modify the DOM. |
-| python:ElementCollection.__iter__ | For a materialized collection (for example filter() output), this generator returns an iterator instead of yielding from it. Iteration/map can produce no items. |
-| node:Crawl.schedule | A background native loop is started without a public cancellation/join handle. Use an external scheduler for controlled worker lifecycle. |
+| node:Crawl.schedule | cancel() stops future runs. There is no join handle or durable task queue. |
+| python:Crawl.schedule | cancel() stops future runs. Keep the process alive and use a separate worker for durable scheduling. |
+| python:Crawl.webhook | Delivery runs in the background. The crawl can finish before the webhook arrives. |
 
-- [python:Crawl.depth](python/crawl.md#depth)
-- [python:Crawl.webhook](python/crawl.md#webhook)
-- [python:Crawl.schedule](python/crawl.md#schedule)
-- [python:Crawl.build](python/crawl.md#build)
-- [python:Page.before_parse](python/page.md#before-parse)
-- [python:ElementCollection.__iter__](python/element-collection.md#iter)
 - [node:Crawl.schedule](node/crawl.md#schedule)
+- [python:Crawl.schedule](python/crawl.md#schedule)
+- [python:Crawl.webhook](python/crawl.md#webhook)
 
 <a id="parity"></a>
 
@@ -63,8 +55,7 @@ These paths exist in source. Consult the recorded workload evidence separately; 
 
 | Capability | Current boundary |
 | --- | --- |
-| Python Session retry/cookie-management setters | The native PySession has additional methods, but the public Python Session wrapper does not expose the new Node methods. Do not assume snake_case aliases exist. |
-| Node auth/cache/metrics helpers | The public Node wrapper does not expose Python’s auth middleware helpers, response-cache setter or metrics snapshot. Set headers explicitly where appropriate. |
+| Interactive scheduling | Both SDKs support cancellation. Durable scheduling and join handles remain outside the SDK. |
 | Browser navigation on Page | No Node Page.navigate/reload/back/forward/close API. Use Playwright/Puppeteer and pass discovered URLs or rendered snapshots to a defined integration. |
 | Universal SDK parity | Python traversal and hook APIs differ from Node. Error conversion and crawl return types differ. Read the language-specific contract. |
 | Distributed processing | No multi-host shared checkpoint writer or bundled durable task queue. Use one process per job directory. |

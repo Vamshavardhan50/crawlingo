@@ -22,6 +22,18 @@ def load_session():
 
 
 class SessionWrapperTest(unittest.TestCase):
+    def test_request_controls_reject_invalid_values_before_native_calls(self):
+        session = load_session()()
+        for method, values in [
+            ("rate_limit", [-1, True, None, float("nan"), float("inf"), 10**1000]),
+            ("timeout", [0, -1, 86401, 1.5, True, None]),
+        ]:
+            for value in values:
+                with self.subTest(method=method, value=value), self.assertRaises(ValueError):
+                    getattr(session, method)(value)
+            getattr(session._core_session, method).assert_not_called()
+        self.assertIs(session.rate_limit(0).rate_limit(0.5).timeout(86400), session)
+
     def test_controls_forward_arguments_and_preserve_chaining(self):
         session = load_session()()
         native = session._core_session

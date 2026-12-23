@@ -16,7 +16,7 @@ Shared input, output, schema and resource-limit configuration. Unknown keys are 
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Package export. Declared in source; this is not a runtime test result.
+Source snapshot: 1.0.0-alpha.3. Package export. Declared in source; this is not a runtime test result.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 
@@ -37,6 +37,10 @@ export interface JobConfig {
   deduplicate?: boolean;
   dedup_fields?: string[];
   respect_robots?: boolean;
+  browser_fallback?: boolean;
+  browser_render?: boolean;
+  browser_wait_ms?: number;
+  browser_concurrency?: number;
   format?: 'jsonl' | 'csv';
 }
 ```
@@ -62,6 +66,10 @@ export interface JobConfig {
 | deduplicate | property | boolean \| undefined | Present in source |
 | dedup_fields | property | string[] \| undefined | Present in source |
 | respect_robots | property | boolean \| undefined | Present in source |
+| browser_fallback | property | boolean \| undefined | Present in source |
+| browser_render | property | boolean \| undefined | Present in source |
+| browser_wait_ms | property | number \| undefined | Present in source |
+| browser_concurrency | property | number \| undefined | Present in source |
 | format | property | "jsonl" \| "csv" \| undefined | Present in source |
 
 - [urls_file](job-config.md#urls-file)
@@ -77,6 +85,10 @@ export interface JobConfig {
 - [deduplicate](job-config.md#deduplicate)
 - [dedup_fields](job-config.md#dedup-fields)
 - [respect_robots](job-config.md#respect-robots)
+- [browser_fallback](job-config.md#browser-fallback)
+- [browser_render](job-config.md#browser-render)
+- [browser_wait_ms](job-config.md#browser-wait-ms)
+- [browser_concurrency](job-config.md#browser-concurrency)
 - [format](job-config.md#format)
 
 <a id="urls-file"></a>
@@ -287,6 +299,70 @@ respect_robots?: boolean;
 
 - [Source · sdk/nodejs/src/dataset-job.ts:30](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L30)
 
+<a id="browser-fallback"></a>
+
+## browser_fallback
+
+Try Chromium once after HTTP 403, 503 or no row matches.
+
+Returns / value: boolean | undefined.
+
+### Signature
+
+```typescript
+browser_fallback?: boolean;
+```
+
+- [Source · sdk/nodejs/src/dataset-job.ts:31](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L31)
+
+<a id="browser-render"></a>
+
+## browser_render
+
+Start with Chromium even when HTTP would return placeholder rows.
+
+Returns / value: boolean | undefined.
+
+### Signature
+
+```typescript
+browser_render?: boolean;
+```
+
+- [Source · sdk/nodejs/src/dataset-job.ts:32](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L32)
+
+<a id="browser-wait-ms"></a>
+
+## browser_wait_ms
+
+Wait up to 30000 ms for the selected rows to appear and finish finite animations. Zero disables waiting.
+
+Returns / value: number | undefined.
+
+### Signature
+
+```typescript
+browser_wait_ms?: number;
+```
+
+- [Source · sdk/nodejs/src/dataset-job.ts:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L33)
+
+<a id="browser-concurrency"></a>
+
+## browser_concurrency
+
+Admit 1 to 16 browser attempts per job. Default 2.
+
+Returns / value: number | undefined.
+
+### Signature
+
+```typescript
+browser_concurrency?: number;
+```
+
+- [Source · sdk/nodejs/src/dataset-job.ts:34](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L34)
+
 <a id="format"></a>
 
 ## format
@@ -301,7 +377,7 @@ Returns / value: "jsonl" | "csv" | undefined.
 format?: 'jsonl' | 'csv';
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:31](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L31)
+- [Source · sdk/nodejs/src/dataset-job.ts:35](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L35)
 
 <a id="errors"></a>
 

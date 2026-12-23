@@ -1,3 +1,4 @@
+import { startDemo } from './sample.mjs';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 export function validatePageUrl(value) {
@@ -9,6 +10,14 @@ export function validatePageUrl(value) {
 
 export async function installLauncher(page) {
   const home = pathToFileURL(fileURLToPath(new URL('./studio.html', import.meta.url))).href;
+  let demo;
+  page.once('close', () => { void demo?.then(server => server.close(), () => {}); });
+  await page.exposeBinding('__crawlingoDemo', async ({ frame }) => {
+    if (frame !== page.mainFrame() || frame.url().split('#')[0] !== home) throw new Error('Open the demo from the Studio start screen.');
+    demo ??= startDemo();
+    const server = await demo;
+    await page.goto('http://127.0.0.1:' + server.address().port, { waitUntil: 'domcontentloaded' });
+  });
   await page.exposeBinding('__crawlingoOpenPage', async ({ frame }, value) => {
     if (frame !== page.mainFrame() || frame.url().split('#')[0] !== home) throw new Error('Open pages from the Studio start screen.');
     const url = validatePageUrl(value);

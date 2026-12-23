@@ -43,7 +43,11 @@ These limits apply to separate buffers; their sum is not a total memory guarante
 | concurrency | integer | 16 | 1–1024 concurrent pages; actual active work is also limited by the checkpoint batch size. |
 | checkpoint_pages | integer | 256 | 1–10000 input lines per batch. The unfinished batch can replay after interruption. |
 | checkpoint_bytes | integer | 33554432 (32 MiB) | Positive byte budget for pending exact dedup keys and values. |
-| max_response_bytes | integer | 2097152 (2 MiB) | Positive per-page body limit checked before parsing. |
+| max_response_bytes | integer | 2097152 (2 MiB) | Built-in HTTP stops reading oversized successful bodies. Rendered and custom responses are checked before parsing. |
+| browser_render | boolean | false | Use Chromium from the start. Choose this for server-rendered placeholders. Requires a browser build. |
+| browser_fallback | boolean | false | Try Chromium once after HTTP 403, 503 or no matching rows. Requires row_selector and a browser build. Mutually exclusive with browser_render. |
+| browser_wait_ms | integer | 0 | 0 disables waiting. A positive value up to 30000 requires row_selector and a browser mode. Wait for rows and their finite animations. |
+| browser_concurrency | integer | 2 | 1–16 browser attempts in flight per job. A positive browser_wait_ms limits rendering to one page at a time. |
 | max_records_per_page | integer | 1000 | Positive maximum row containers per page. |
 | max_record_bytes | integer | 262144 (256 KiB) | Positive maximum serialized extracted field bytes per record. |
 
@@ -87,6 +91,10 @@ interface JobConfig {
   deduplicate?: boolean;
   dedup_fields?: string[];
   respect_robots?: boolean;
+  browser_render?: boolean;
+  browser_fallback?: boolean;
+  browser_wait_ms?: number;
+  browser_concurrency?: number;
   format?: 'jsonl' | 'csv';
 }
 ```

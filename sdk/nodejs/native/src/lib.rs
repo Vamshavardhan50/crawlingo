@@ -125,6 +125,39 @@ impl JsSession {
     }
 
     #[napi]
+    pub fn metrics(&self) -> napi::Result<serde_json::Value> {
+        serde_json::to_value(self.inner.metrics()).map_err(|e| napi::Error::from_reason(e.to_string()))
+    }
+
+    #[napi]
+    pub fn enable_response_cache(&self, max_entries: u32, ttl_seconds: u32) -> napi::Result<()> {
+        let manager = self.inner.fetch_manager.read().map_err(|e| napi::Error::from_reason(e.to_string()))?;
+        if manager.is_some() {
+            return Err(napi::Error::from_reason("Configure caching before the first fetch"));
+        }
+        self.inner.enable_response_cache(max_entries.into(), std::time::Duration::from_secs(ttl_seconds.into()));
+        Ok(())
+    }
+
+    #[napi]
+    pub fn set_auth(&self, kind: String, name: String, value: String) -> napi::Result<()> {
+        use crawlingo::engine::auth::AuthScheme;
+        let manager = self.inner.fetch_manager.read().map_err(|e| napi::Error::from_reason(e.to_string()))?;
+        if manager.is_some() {
+            return Err(napi::Error::from_reason("Configure authentication before the first fetch"));
+        }
+        let scheme = match kind.as_str() {
+            "basic" => AuthScheme::Basic { username: name, password: value },
+            "bearer" => AuthScheme::Bearer(value),
+            "header" => AuthScheme::Header { name, value },
+            "query" => AuthScheme::ApiKeyQuery { name, value },
+            _ => return Err(napi::Error::from_reason("Unknown authentication scheme")),
+        };
+        self.inner.set_auth(scheme);
+        Ok(())
+    }
+
+    #[napi]
     pub fn proxy(&self, proxy_url: String) -> napi::Result<()> {
         let mut p = self.inner.proxy.write()
             .map_err(|e| napi::Error::from_reason(e.to_string()))?;
@@ -169,6 +202,8 @@ impl JsSession {
         let tier_enum = match tier.to_lowercase().as_str() {
             "stealthy" => FetcherTier::Stealthy,
             "standard" => FetcherTier::Standard,
+            #[cfg(feature = "browser")]
+            "browser" => FetcherTier::Browser,
             _ => return Err(napi::Error::from_reason("Unsupported fetcher tier: this Node build supports standard or stealthy; use the Playwright adapter for rendered HTML")),
         };
         let mut t = self.inner.fetcher_tier.write()
@@ -409,10 +444,19 @@ pub async fn fetch_page(
         retries: active.retries.read().unwrap().unwrap_or(3) as usize,
     };
 
+    static PAGE_WORKERS: std::sync::OnceLock<Arc<tokio::sync::Semaphore>> = std::sync::OnceLock::new();
+    let slots = PAGE_WORKERS.get_or_init(|| Arc::new(tokio::sync::Semaphore::new(
+        std::thread::available_parallelism().map_or(1, usize::from).min(64),
+    )));
+    let permit = slots.clone().acquire_owned().await
+        .map_err(|e| napi::Error::from_reason(e.to_string()))?;
     let manager = active.fetch_manager();
     let resp = manager.dispatch(req).await
         .map_err(|e| to_napi_error(e, &url, "network"))?;
-    let page = crawlingo::parser::streaming::HtmlParser::parse(resp)
+    let page = tokio::task::spawn_blocking(move || {
+        let _permit = permit;
+        crawlingo::parser::streaming::HtmlParser::parse(resp)
+    }).await.map_err(|e| napi::Error::from_reason(format!("page parser worker failed: {e}")))?
         .map_err(|e| to_napi_error(e, &url, "parser"))?;
 
     Ok(JsPage {
@@ -757,8 +801,22 @@ impl JsCrawl {
     }
 
     #[napi]
-    pub fn schedule(&self, interval_seconds: u32) {
+    pub fn schedule(&self, interval_seconds: u32) -> napi::Result<()> {
+        if interval_seconds == 0 {
+            return Err(napi::Error::from_reason("intervalSeconds must be positive"));
+        }
         self.crawler.run_scheduled(interval_seconds as u64);
+        Ok(())
+    }
+
+    #[napi]
+    pub fn cancel(&self) {
+        self.crawler.cancel();
+    }
+
+    #[napi]
+    pub fn respect_robots(&mut self, enabled: bool) {
+        self.crawler.respect_robots = enabled;
     }
 
     #[napi]

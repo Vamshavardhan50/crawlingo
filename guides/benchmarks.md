@@ -1,5 +1,41 @@
 # Measured scale
 
+## Streaming one million ranked domains
+
+On 9 November 2026, three fresh HTTPS imports of Tranco snapshot `JZPGY`
+on Windows 11 produced the same 41,639,581-byte JSONL file. All three finished
+under 30 seconds. The fastest finished in 4.69 seconds and the median was 5.65.
+
+| Trial | Last input chunk piped | JSONL synced and worker exited | File hash checked and output renamed |
+| --- | ---: | ---: | ---: |
+| 1 | 5.08 s | 5.43 s | 5.65 s |
+| 2 | 4.03 s | 6.97 s | 7.10 s |
+| 3 | 3.98 s | 4.42 s | 4.69 s |
+
+Times are cumulative from just before the HTTPS request. The Python 3.11+
+runner hashes 256 KiB input chunks and feeds them through a pipe to the Rust
+writer. While bytes arrive, the writer reuses a CSV record buffer, checks each
+consecutive rank, retains a case-insensitive set of unique domains and writes
+buffered JSONL. Memory for identities grows with the domain count. After the
+writer syncs the file, the runner reads it back, compares the source and output
+SHA-256 hashes with the independently verified November 6 baseline and renames
+the partial file. Compilation, Python interpreter startup and report generation
+are outside the timer. Each download received a CDN cache hit.
+
+From the repository root with Rust and Python 3.11+ installed:
+
+```shell
+cargo build --locked --release --manifest-path tools/ranked-feed/Cargo.toml
+python scripts/measure-ranked-feed.py tranco-trial-1 --budget 30
+```
+
+Choose a new output directory for each trial. Exit code 2 means verification
+succeeded but the time exceeded or equaled the budget. Set `--budget 4` to
+apply the stricter target. The source is a public bulk CSV with a million rows.
+For separately fetched HTML pages, see the directory and per-URL trials below.
+
+[Three trial reports and checksums](../measurements/2026-11-09-ranked-feed.json)
+
 ## Live public directory — one million unique domains in 7.02 seconds
 
 On November 6, 2026 (India time), the Crawlingo Rust HTTP transport downloaded

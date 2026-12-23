@@ -22,11 +22,21 @@ export function validateSelection(payload, sourceUrl) {
     if (!field || typeof field.name !== 'string' || !/^[a-zA-Z][a-zA-Z0-9_]{0,63}$/.test(field.name) || names.has(field.name)) throw new Error('Field names must be unique identifiers starting with a letter.');
     names.add(field.name);
     if (field.extract_type !== 'text' && !/^attr:[a-zA-Z_][\w:.-]*$/.test(field.extract_type)) throw new Error('Invalid extraction type.');
-    return { name: field.name, selector: selector(field.selector), extract_type: field.extract_type, required: field.required === true };
+    const data_type = field.data_type ?? 'string';
+    if (!['string', 'float', 'integer', 'boolean'].includes(data_type)) throw new Error('Invalid validation type.');
+    return { name: field.name, data_type, selector: selector(field.selector), extract_type: field.extract_type, required: field.required === true };
   });
+  const browser = {};
+  if (payload.browser_render === true || payload.browser_fallback === true) {
+    if (!payload.row_selector || (payload.browser_render === true && payload.browser_fallback === true)) {
+      throw new Error('Browser jobs require a row selector and one rendering mode.');
+    }
+    browser[payload.browser_render === true ? 'browser_render' : 'browser_fallback'] = true;
+    browser.browser_wait_ms = 5000;
+  }
   return {
     url: url.href,
-    config: { urls_file: 'urls.txt', output_dir: 'datasets/selected', ...(payload.row_selector ? { row_selector: selector(payload.row_selector) } : {}), fields, concurrency: 2, respect_robots: true, format: 'jsonl' },
+    config: { ...browser, urls_file: 'urls.txt', output_dir: 'datasets/selected', ...(payload.row_selector ? { row_selector: selector(payload.row_selector) } : {}), fields, concurrency: 2, respect_robots: true, format: payload.format === 'csv' ? 'csv' : 'jsonl' },
   };
 }
 
@@ -54,6 +64,7 @@ export async function savePreview(base, payload, sourceUrl) {
   });
   const directory = resolve(base, 'preview-' + randomUUID());
   await mkdir(directory, { recursive: true });
+  await writeFile(join(directory, 'records.jsonl'), records.map(record => JSON.stringify(record) + '\n').join(''), { flag: 'wx' });
   await writeFile(join(directory, 'records.json'), JSON.stringify({ source_url: url.href, collected_at: new Date().toISOString(), method: 'browser-heuristic-preview', records }, null, 2) + '\n', { flag: 'wx' });
   return directory;
 }

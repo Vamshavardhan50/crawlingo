@@ -8,7 +8,7 @@ Discover linked pages and extract a small in-memory result set.
 
 Use follow, limit, depth and concurrency to bound discovery. For a large output dataset, persist discovered URLs and pass them to DatasetJob.
 
-Node run returns DatasetResult[]. Python build returns a CrawlResults wrapper, but the native result conversion currently has a documented mismatch; review known issues.
+Node run returns DatasetResult[]. Python build returns iterable CrawlResults with one DatasetResult per successful page.
 
 Persistent crawl frontier state and DatasetJob checkpoint state are different formats and APIs.
 
@@ -19,7 +19,7 @@ Persistent crawl frontier state and DatasetJob checkpoint state are different fo
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Package export. 1 member(s) have a known limitation; see the marked entries below.
+Source snapshot: 1.0.0-alpha.3. Package export. 1 member(s) have a known limitation; see the marked entries below.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 
@@ -64,6 +64,8 @@ console.log(results.map(result => result.toDict()));
 | delay | method | this | Present in source |
 | field | method | this | Present in source |
 | webhook | method | this | Present in source |
+| respectRobots | method | this | Present in source |
+| cancel | method | void | Present in source |
 | schedule | method | void | Known limitation — read entry |
 | run | method | Promise<DatasetResult[]> | Present in source |
 
@@ -78,6 +80,8 @@ console.log(results.map(result => result.toDict()));
 - [delay](crawl.md#delay)
 - [field](crawl.md#field)
 - [webhook](crawl.md#webhook)
+- [respectRobots](crawl.md#respect-robots)
+- [cancel](crawl.md#cancel)
 - [schedule](crawl.md#schedule)
 - [run](crawl.md#run)
 
@@ -276,14 +280,14 @@ Returns / value: this.
 ### Signature
 
 ```typescript
-field(name: string, selector: string, options?: { selectorType?: "css" | "xpath"; defaultVal?: string; }): this
+field(name: string, selector: string, options?: { selectorType?: "css" | "xpath"; defaultVal?: string; extractType?: string; }): this
 ```
 
 | Parameter | Type | Required / default | Meaning |
 | --- | --- | --- | --- |
 | name | string | Required | Field, header or attribute name for this operation. |
 | selector | string | Required | Selector evaluated against the fetched DOM. |
-| options | { selectorType?: "css" \| "xpath"; defaultVal?: string; } \| undefined | Optional | Optional settings object. Its inline signature lists the accepted keys and types. |
+| options | { selectorType?: "css" \| "xpath"; defaultVal?: string; extractType?: string; } \| undefined | Optional | Optional settings object. Its inline signature lists the accepted keys and types. |
 
 - [Source · sdk/nodejs/src/crawl.ts:57](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L57)
 
@@ -305,15 +309,51 @@ webhook(url: string): this
 | --- | --- | --- | --- |
 | url | string | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/nodejs/src/crawl.ts:69](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L69)
+- [Source · sdk/nodejs/src/crawl.ts:70](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L70)
+
+<a id="respect-robots"></a>
+
+## respectRobots()
+
+Set whether robots rules are respected; enabled by default.
+
+Returns / value: this.
+
+### Signature
+
+```typescript
+respectRobots(enabled: boolean): this
+```
+
+| Parameter | Type | Required / default | Meaning |
+| --- | --- | --- | --- |
+| enabled | boolean | Required | Enable or disable this behavior. |
+
+- [Source · sdk/nodejs/src/crawl.ts:75](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L75)
+
+<a id="cancel"></a>
+
+## cancel()
+
+Signal cancellation of current and scheduled work. Create a new crawler for a later run.
+
+Returns / value: void.
+
+### Signature
+
+```typescript
+cancel(): void
+```
+
+- [Source · sdk/nodejs/src/crawl.ts:80](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L80)
 
 <a id="schedule"></a>
 
 ## schedule()
 
-Known limitation: A background native loop is started without a public cancellation/join handle. Use an external scheduler for controlled worker lifecycle.
+Known limitation: cancel() stops future runs. There is no join handle or durable task queue.
 
-Start an unmanaged native background thread that repeats the crawl. Node exposes no stop/join handle for it. Prefer a worker scheduler that owns one run at a time.
+Run immediately, then wait the specified positive number of seconds after each run. Keep the process alive and call cancel() to stop. Use a new crawler to restart.
 
 Returns / value: void.
 
@@ -327,7 +367,7 @@ schedule(intervalSeconds: number): void
 | --- | --- | --- | --- |
 | intervalSeconds | number | Required | Repeat interval in seconds. See lifecycle restrictions before scheduling. |
 
-- [Source · sdk/nodejs/src/crawl.ts:74](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L74)
+- [Source · sdk/nodejs/src/crawl.ts:84](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L84)
 
 <a id="run"></a>
 
@@ -343,7 +383,7 @@ Returns / value: Promise<DatasetResult[]>.
 run(): Promise<DatasetResult[]>
 ```
 
-- [Source · sdk/nodejs/src/crawl.ts:78](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L78)
+- [Source · sdk/nodejs/src/crawl.ts:91](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L91)
 
 <a id="errors"></a>
 

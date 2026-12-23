@@ -6,6 +6,9 @@ edition = "2021"
 [lib]
 crate-type = ["cdylib"]
 
+[features]
+browser = ["crawlingo/browser"]
+
 [dependencies]
 napi = { version = "2.16.8", features = ["tokio_rt", "async", "serde-json"] }
 napi-derive = "2.16.2"

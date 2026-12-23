@@ -26,6 +26,16 @@ Job records currently contain string values. Integer, float and boolean types va
 
 Invalid rows are counted in records_rejected and written to error shards. Missing row containers and HTTP failures count as page failures. Empty records are rejected. Unicode symbols are preserved; Unicode NFC normalization is not currently performed.
 
+### Price extraction in development source
+
+Use `extract_type: "price"` for a selector containing a single amount. For
+example, `EUR 12,50` becomes `12.50` and both `1.234,56` and `1,234.56`
+become `1234.56`. With `data_type: "float"`, trailing zeros can disappear.
+A single dot is decimal. A comma followed by three digits denotes grouping.
+Ambiguous currencies, quantities, discounts or ranges need source-specific
+handling. Use `text` to preserve them. An unparseable price produces an
+empty value before defaults and required-field checks.
+
 <a id="identity"></a>
 
 ## Choose the deduplication key
@@ -33,6 +43,14 @@ Invalid rows are counted in records_rejected and written to error shards. Missin
 By default, all extracted fields define record identity; source metadata is excluded. Set dedup_fields to declared keys such as sku for entity deduplication. If only sku defines identity, later price observations with the same sku are duplicates too.
 
 Exact dedup compares canonical content stored on disk, with hash-collision checking. Semantic and near-duplicate detection are not implemented. URLs are deduplicated separately.
+
+In development source, when deduplication is enabled and `dedup_fields` is
+nonempty, every part of the key needs a nonblank value after default handling.
+Missing keys go to the error shard and increment `records_rejected`. To keep
+observations without an identity, omit the key list for whole-record deduplication
+or set `deduplicate` to false. Alpha.3 binaries may merge blank keys, so mark
+all identity fields required on those versions. When switching builds, use
+a fresh output directory to avoid mixing old and new extraction rules.
 
 <a id="review"></a>
 

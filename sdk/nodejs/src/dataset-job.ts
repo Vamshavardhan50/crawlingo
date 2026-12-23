@@ -28,6 +28,10 @@ export interface JobConfig {
   deduplicate?: boolean;
   dedup_fields?: string[];
   respect_robots?: boolean;
+  browser_fallback?: boolean;
+  browser_render?: boolean;
+  browser_wait_ms?: number;
+  browser_concurrency?: number;
   format?: 'jsonl' | 'csv';
 }
 export interface JobReport {

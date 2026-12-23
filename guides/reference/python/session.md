@@ -12,6 +12,8 @@ Set authentication and response-cache middleware before the first fetch. A clone
 
 Cookies are explicitly configured request defaults, not a browser cookie jar. They have no domain, path or expiry attributes and Set-Cookie responses are not automatically persisted.
 
+Use matching source builds for Python retry and cookie controls and Node authentication, caching and metrics.
+
 - [Python API index](../python.md)
 - [Implementation status and known gaps](../implementation-status.md)
 
@@ -19,7 +21,7 @@ Cookies are explicitly configured request defaults, not a browser cookie jar. Th
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Package export. Declared in source; this is not a runtime test result.
+Source snapshot: 1.0.0-alpha.3. Package export. Declared in source; this is not a runtime test result.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 
@@ -29,7 +31,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class Session
 ```
 
-- [sdk/python/crawlingo/session.py:10](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L10)
+- [sdk/python/crawlingo/session.py:11](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L11)
 
 <a id="example"></a>
 
@@ -42,7 +44,12 @@ Use a matching source build. Where a snippet uses page, obtain it with the Page 
 ```python
 from crawlingo import Session, Dataset
 
+# These retry and cookie methods require the development source.
 session = Session().rate_limit(2).timeout(30)
+session.retries(3).retry_delay(1).retry_backoff(2)
+session.cookies({"locale": "en"})
+print(session.get_cookies())
+session.delete_cookie("locale").clear_cookies()
 session.headers({"User-Agent": "ResearchDataset/1.0"})
 result = Dataset("https://example.com/", session=session).field("title", "h1").build()
 print(result.to_dict())
@@ -57,6 +64,12 @@ print(result.to_dict())
 | __init__ | method | Not annotated; see behavior notes | Present in source |
 | headers | method | 'Session' | Present in source |
 | cookies | method | 'Session' | Present in source |
+| get_cookies | method | dict | Present in source |
+| delete_cookie | method | 'Session' | Present in source |
+| clear_cookies | method | 'Session' | Present in source |
+| retries | method | 'Session' | Present in source |
+| retry_backoff | method | 'Session' | Present in source |
+| retry_delay | method | 'Session' | Present in source |
 | proxy | method | 'Session' | Present in source |
 | rate_limit | method | 'Session' | Present in source |
 | auto_match | method | 'Session' | Present in source |
@@ -86,6 +99,12 @@ print(result.to_dict())
 - [__init__](session.md#init)
 - [headers](session.md#headers)
 - [cookies](session.md#cookies)
+- [get_cookies](session.md#get-cookies)
+- [delete_cookie](session.md#delete-cookie)
+- [clear_cookies](session.md#clear-cookies)
+- [retries](session.md#retries)
+- [retry_backoff](session.md#retry-backoff)
+- [retry_delay](session.md#retry-delay)
 - [proxy](session.md#proxy)
 - [rate_limit](session.md#rate-limit)
 - [auto_match](session.md#auto-match)
@@ -126,7 +145,7 @@ Returns / value: Not annotated; see behavior notes.
 def __init__(self)
 ```
 
-- [Source · sdk/python/crawlingo/session.py:15](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L15)
+- [Source · sdk/python/crawlingo/session.py:16](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L16)
 
 <a id="headers"></a>
 
@@ -146,7 +165,7 @@ def headers(self, headers: dict) -> 'Session'
 | --- | --- | --- | --- |
 | headers | dict | Required | Header names and values; avoid sharing credentials across unrelated sites. |
 
-- [Source · sdk/python/crawlingo/session.py:18](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L18)
+- [Source · sdk/python/crawlingo/session.py:19](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L19)
 
 <a id="cookies"></a>
 
@@ -166,7 +185,119 @@ def cookies(self, cookies: dict) -> 'Session'
 | --- | --- | --- | --- |
 | cookies | dict | Required | Explicit cookie-name/value defaults. |
 
-- [Source · sdk/python/crawlingo/session.py:23](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L23)
+- [Source · sdk/python/crawlingo/session.py:24](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L24)
+
+<a id="get-cookies"></a>
+
+## get_cookies()
+
+Return a snapshot of configured cookies. Mutating the returned object does not mutate the session.
+
+Returns / value: dict.
+
+### Signature
+
+```python
+def get_cookies(self) -> dict
+```
+
+- [Source · sdk/python/crawlingo/session.py:29](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L29)
+
+<a id="delete-cookie"></a>
+
+## delete_cookie()
+
+Remove one cookie by its case-sensitive name. Deleting an absent name succeeds without changing anything.
+
+Returns / value: 'Session'.
+
+### Signature
+
+```python
+def delete_cookie(self, name: str) -> 'Session'
+```
+
+| Parameter | Type | Required / default | Meaning |
+| --- | --- | --- | --- |
+| name | str | Required | Field, header or attribute name for this operation. |
+
+- [Source · sdk/python/crawlingo/session.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L33)
+
+<a id="clear-cookies"></a>
+
+## clear_cookies()
+
+Remove all explicit cookie defaults. This does not clear an independently supplied Cookie header.
+
+Returns / value: 'Session'.
+
+### Signature
+
+```python
+def clear_cookies(self) -> 'Session'
+```
+
+- [Source · sdk/python/crawlingo/session.py:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L38)
+
+<a id="retries"></a>
+
+## retries()
+
+Set additional attempts after the initial request. 0 means one attempt. Integers 0–4294967295 are accepted. Default Page/Dataset/Crawl/Job retry count is 3; downloader/sitemap defaults can differ until explicitly set.
+
+Returns / value: 'Session'.
+
+### Signature
+
+```python
+def retries(self, count: int) -> 'Session'
+```
+
+| Parameter | Type | Required / default | Meaning |
+| --- | --- | --- | --- |
+| count | int | Required | Count of additional retries after the initial attempt. |
+
+- [Source · sdk/python/crawlingo/session.py:43](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L43)
+
+<a id="retry-backoff"></a>
+
+## retry_backoff()
+
+Set a finite exponential multiplier >= 1. Delay for retry n starts at base × factor^n, capped by policy. Default factor is 2. In development source, Retry-After in seconds or HTTP-date form takes precedence when enabled; older releases support seconds only. Changes affect subsequent dispatches without rebuilding pools.
+
+Returns / value: 'Session'.
+
+### Signature
+
+```python
+def retry_backoff(self, factor: float) -> 'Session'
+```
+
+| Parameter | Type | Required / default | Meaning |
+| --- | --- | --- | --- |
+| factor | float | Required | Finite multiplier, at least 1. |
+
+- [Source · sdk/python/crawlingo/session.py:50](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L50)
+
+<a id="retry-delay"></a>
+
+## retry_delay()
+
+Set initial backoff in whole seconds, from 0 to 86400. The default policy uses 500 ms; use shared configuration for fractional-second timing. Computed delay is capped at max(configured maximum, initial delay).
+
+Returns / value: 'Session'.
+
+### Signature
+
+```python
+def retry_delay(self, seconds: int) -> 'Session'
+```
+
+| Parameter | Type | Required / default | Meaning |
+| --- | --- | --- | --- |
+| seconds | int | Required | Time in seconds; see the method-specific range and timing semantics. |
+
+- [Source · sdk/python/crawlingo/session.py:63](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L63)
 
 <a id="proxy"></a>
 
@@ -186,7 +317,7 @@ def proxy(self, proxy_url: str) -> 'Session'
 | --- | --- | --- | --- |
 | proxy_url | str | Required | Proxy endpoint URL accepted by the compiled HTTP transport. |
 
-- [Source · sdk/python/crawlingo/session.py:28](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L28)
+- [Source · sdk/python/crawlingo/session.py:70](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L70)
 
 <a id="rate-limit"></a>
 
@@ -206,7 +337,7 @@ def rate_limit(self, requests_per_second: float) -> 'Session'
 | --- | --- | --- | --- |
 | requests_per_second | float | Required | Per-host rate for the shared session. |
 
-- [Source · sdk/python/crawlingo/session.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L33)
+- [Source · sdk/python/crawlingo/session.py:75](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L75)
 
 <a id="auto-match"></a>
 
@@ -226,7 +357,7 @@ def auto_match(self, enabled: bool) -> 'Session'
 | --- | --- | --- | --- |
 | enabled | bool | Required | Enable or disable this behavior. |
 
-- [Source · sdk/python/crawlingo/session.py:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L38)
+- [Source · sdk/python/crawlingo/session.py:88](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L88)
 
 <a id="timeout"></a>
 
@@ -246,7 +377,7 @@ def timeout(self, seconds: int) -> 'Session'
 | --- | --- | --- | --- |
 | seconds | int | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/python/crawlingo/session.py:43](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L43)
+- [Source · sdk/python/crawlingo/session.py:93](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L93)
 
 <a id="fingerprint-path"></a>
 
@@ -266,13 +397,13 @@ def fingerprint_path(self, path: str) -> 'Session'
 | --- | --- | --- | --- |
 | path | str | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/python/crawlingo/session.py:48](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L48)
+- [Source · sdk/python/crawlingo/session.py:100](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L100)
 
 <a id="fetcher-tier"></a>
 
 ## fetcher_tier()
 
-Node exposes standard and stealthy HTTP tiers. Python can request browser only when its native build includes the browser feature and local Chromium is available. Stealth emulation does not guarantee access.
+Use standard or stealthy HTTP. The browser tier requires a matching browser-enabled build and local Chromium. Stealth emulation does not guarantee access.
 
 Returns / value: 'Session'.
 
@@ -286,7 +417,7 @@ def fetcher_tier(self, tier: str) -> 'Session'
 | --- | --- | --- | --- |
 | tier | str | Required | Transport mode supported by this binding and native build. |
 
-- [Source · sdk/python/crawlingo/session.py:53](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L53)
+- [Source · sdk/python/crawlingo/session.py:105](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L105)
 
 <a id="browser-profile"></a>
 
@@ -306,7 +437,7 @@ def browser_profile(self, profile: str) -> 'Session'
 | --- | --- | --- | --- |
 | profile | str | Required | HTTP impersonation profile; this does not launch a browser. |
 
-- [Source · sdk/python/crawlingo/session.py:58](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L58)
+- [Source · sdk/python/crawlingo/session.py:110](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L110)
 
 <a id="auto-match-weights"></a>
 
@@ -326,7 +457,7 @@ def auto_match_weights(self, weights: dict) -> 'Session'
 | --- | --- | --- | --- |
 | weights | dict | Required | Named heuristic matching weights. Review extracted values after changing scores. |
 
-- [Source · sdk/python/crawlingo/session.py:63](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L63)
+- [Source · sdk/python/crawlingo/session.py:115](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L115)
 
 <a id="proxy-pool"></a>
 
@@ -346,7 +477,7 @@ def proxy_pool(self, proxies: list) -> 'Session'
 | --- | --- | --- | --- |
 | proxies | list | Required | Proxy URL list used when no static proxy is configured. |
 
-- [Source · sdk/python/crawlingo/session.py:68](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L68)
+- [Source · sdk/python/crawlingo/session.py:120](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L120)
 
 <a id="proxy-provider"></a>
 
@@ -366,7 +497,7 @@ def proxy_provider(self, url: str) -> 'Session'
 | --- | --- | --- | --- |
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/python/crawlingo/session.py:73](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L73)
+- [Source · sdk/python/crawlingo/session.py:125](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L125)
 
 <a id="enable-response-cache"></a>
 
@@ -387,7 +518,7 @@ def enable_response_cache(self, max_entries: int=1024, default_ttl_seconds: int=
 | max_entries | int | Default: 1024 | Maximum number of cached responses, not a total byte limit. |
 | default_ttl_seconds | int | Default: 300 | Fallback cache lifetime in seconds. |
 
-- [Source · sdk/python/crawlingo/session.py:78](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L78)
+- [Source · sdk/python/crawlingo/session.py:130](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L130)
 
 <a id="basic-auth"></a>
 
@@ -408,7 +539,7 @@ def basic_auth(self, username: str, password: str) -> 'Session'
 | username | str | Required | HTTP Basic username from application configuration. |
 | password | str | Required | HTTP Basic password; obtain it from protected application configuration. |
 
-- [Source · sdk/python/crawlingo/session.py:85](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L85)
+- [Source · sdk/python/crawlingo/session.py:137](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L137)
 
 <a id="bearer-auth"></a>
 
@@ -428,7 +559,7 @@ def bearer_auth(self, token: str) -> 'Session'
 | --- | --- | --- | --- |
 | token | str | Required | Bearer credential managed by the application. |
 
-- [Source · sdk/python/crawlingo/session.py:90](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L90)
+- [Source · sdk/python/crawlingo/session.py:142](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L142)
 
 <a id="header-auth"></a>
 
@@ -449,7 +580,7 @@ def header_auth(self, name: str, value: str) -> 'Session'
 | name | str | Required | Field, header or attribute name for this operation. |
 | value | str | Required | Header or query value for the configured authentication method. |
 
-- [Source · sdk/python/crawlingo/session.py:96](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L96)
+- [Source · sdk/python/crawlingo/session.py:148](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L148)
 
 <a id="api-key-auth"></a>
 
@@ -470,7 +601,7 @@ def api_key_auth(self, name: str, value: str) -> 'Session'
 | name | str | Required | Field, header or attribute name for this operation. |
 | value | str | Required | Header or query value for the configured authentication method. |
 
-- [Source · sdk/python/crawlingo/session.py:102](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L102)
+- [Source · sdk/python/crawlingo/session.py:154](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L154)
 
 <a id="from-config"></a>
 
@@ -490,7 +621,7 @@ def from_config(cls, path: Optional[str]=None) -> 'Session'
 | --- | --- | --- | --- |
 | path | Optional[str] | Default: None | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/python/crawlingo/session.py:109](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L109)
+- [Source · sdk/python/crawlingo/session.py:161](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L161)
 
 <a id="metrics"></a>
 
@@ -506,7 +637,7 @@ Returns / value: dict.
 def metrics(self) -> dict
 ```
 
-- [Source · sdk/python/crawlingo/session.py:117](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L117)
+- [Source · sdk/python/crawlingo/session.py:169](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L169)
 
 <a id="page"></a>
 
@@ -526,7 +657,7 @@ def page(self, url: str) -> 'Page'
 | --- | --- | --- | --- |
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/python/crawlingo/session.py:121](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L121)
+- [Source · sdk/python/crawlingo/session.py:173](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L173)
 
 <a id="dataset"></a>
 
@@ -546,7 +677,7 @@ def dataset(self, url: str) -> 'Dataset'
 | --- | --- | --- | --- |
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/python/crawlingo/session.py:126](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L126)
+- [Source · sdk/python/crawlingo/session.py:178](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L178)
 
 <a id="watch"></a>
 
@@ -566,13 +697,13 @@ def watch(self, url: str) -> 'Watch'
 | --- | --- | --- | --- |
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/python/crawlingo/session.py:131](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L131)
+- [Source · sdk/python/crawlingo/session.py:183](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L183)
 
 <a id="crawl"></a>
 
 ## crawl()
 
-Create a Python Crawl wrapper. Review its documented native-binding gaps before use.
+Create a Python Crawl using this session. Keep the process alive for scheduled runs and background webhook delivery.
 
 Returns / value: 'Crawl'.
 
@@ -586,7 +717,7 @@ def crawl(self, url: str) -> 'Crawl'
 | --- | --- | --- | --- |
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/python/crawlingo/session.py:136](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L136)
+- [Source · sdk/python/crawlingo/session.py:188](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L188)
 
 <a id="clone"></a>
 
@@ -602,7 +733,7 @@ Returns / value: 'Session'.
 def clone(self) -> 'Session'
 ```
 
-- [Source · sdk/python/crawlingo/session.py:141](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L141)
+- [Source · sdk/python/crawlingo/session.py:193](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L193)
 
 <a id="destroy"></a>
 
@@ -618,7 +749,7 @@ Returns / value: None.
 def destroy(self) -> None
 ```
 
-- [Source · sdk/python/crawlingo/session.py:147](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L147)
+- [Source · sdk/python/crawlingo/session.py:199](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L199)
 
 <a id="enter"></a>
 
@@ -634,7 +765,7 @@ Returns / value: 'Session'.
 def __enter__(self) -> 'Session'
 ```
 
-- [Source · sdk/python/crawlingo/session.py:151](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L151)
+- [Source · sdk/python/crawlingo/session.py:203](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L203)
 
 <a id="exit"></a>
 
@@ -656,7 +787,7 @@ def __exit__(self, exc_type, exc_val, exc_tb)
 | exc_val | Not annotated | Required | Exception instance supplied by the Python with statement, or None. |
 | exc_tb | Not annotated | Required | Traceback supplied by the Python with statement, or None. |
 
-- [Source · sdk/python/crawlingo/session.py:154](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L154)
+- [Source · sdk/python/crawlingo/session.py:206](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/session.py#L206)
 
 <a id="errors"></a>
 

@@ -37,8 +37,12 @@ jobs:
         with:
           shared-key: release-audit
       - run: cargo install cargo-audit --locked
-      - run: cargo audit
-      - run: cargo audit --file sdk/nodejs/native/Cargo.lock
+      - name: Audit engine dependencies
+        id: engine-audit
+        run: cargo audit
+      - name: Audit Node native dependencies
+        if: ${{ !cancelled() && steps.engine-audit.outcome != 'skipped' }}
+        run: cargo audit --file sdk/nodejs/native/Cargo.lock
 
   verify-version:
     runs-on: ubuntu-latest
@@ -378,6 +382,12 @@ jobs:
         with:
           name: rust-docs
           path: release-assets
+      - name: Package the developer starter when present on the release tag
+        if: hashFiles('scripts/build-developer-pack.py') != ''
+        run: |
+          python3 scripts/build-developer-pack.py
+          python3 -m zipfile -t work/crawlingo-developer-pack.zip
+          cp work/crawlingo-developer-pack.zip release-assets/
       - name: Verify complete artifact set and write SHA-256 manifest
         run: node scripts/release-manifest.cjs release-assets
       - uses: actions/upload-artifact@v4

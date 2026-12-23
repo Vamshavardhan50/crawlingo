@@ -6,7 +6,7 @@ Python collection of per-page extraction results.
 
 ## Purpose and lifecycle
 
-This is a return type, not a top-level package export. It retains results in memory. Current Crawl.build wraps native dictionaries as DatasetResult handles, so conversion/export through that path needs correction.
+This is a return type, not a top-level package export. It retains results in memory. Each result supports to_dict() and file export.
 
 pandas is required for df(); Parquet export through pandas needs an installed Parquet engine.
 
@@ -17,7 +17,7 @@ pandas is required for df(); Parquet export through pandas needs an installed Pa
 
 ## Definition and availability
 
-Source snapshot: 1.0.0-alpha.2. Reachable result/callback type; not a top-level package export. Declared in source; this is not a runtime test result.
+Source snapshot: 1.0.0-alpha.3. Reachable result/callback type; not a top-level package export. Declared in source; this is not a runtime test result.
 
 Signatures and source locations are generated from the SDK wrappers. Clean snapshots link to the recorded commit. Modified snapshots link to main, which may differ; file hashes identify the local inputs.
 

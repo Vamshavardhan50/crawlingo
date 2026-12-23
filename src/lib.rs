@@ -113,7 +113,7 @@ pub struct PyPage {
 #[pymethods]
 impl PyPage {
     #[new]
-    #[pyo3(signature = (url, session=None, auto_match=false, timeout=None, retries=None, headers=None, cookies=None, proxy=None))]
+    #[pyo3(signature = (url, session=None, auto_match=false, timeout=None, retries=None, headers=None, cookies=None, proxy=None, before_parse=None))]
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         py: Python<'_>,
@@ -125,6 +125,7 @@ impl PyPage {
         headers: Option<HashMap<String, String>>,
         cookies: Option<HashMap<String, String>>,
         proxy: Option<String>,
+        before_parse: Option<Py<PyAny>>,
     ) -> PyResult<Self> {
         let url_str = url.to_string();
 
@@ -161,7 +162,7 @@ impl PyPage {
         let manager = session_arc.fetch_manager();
 
         // 3. Dispatch fetch through shared FetchManager (reuses connection pool & rate limiter)
-        let result: Result<crate::parser::document::Page, CrawlingoError> = py.detach(move || {
+        let mut response = py.detach(move || {
             TOKIO_RUNTIME.block_on(async {
                 let req = FetchRequest {
                     url: url_str,
@@ -173,13 +174,17 @@ impl PyPage {
                     timeout: std::time::Duration::from_secs(effective_timeout_sec),
                     retries: effective_retries,
                 };
-                let resp = manager.dispatch(req).await?;
-                let page = HtmlParser::parse(resp)?;
-                Ok(page)
+                manager.dispatch(req).await
             })
-        });
-
-        let page = result?;
+        })?;
+        if let Some(hook) = before_parse {
+            let html = String::from_utf8_lossy(&response.body);
+            let transformed = hook.call1(py, (response.status, html.as_ref()))?;
+            if !transformed.is_none(py) {
+                response.body = transformed.extract::<String>(py)?.into();
+            }
+        }
+        let page = py.detach(|| HtmlParser::parse(response))?;
 
         Ok(Self {
             url: url.to_string(),
@@ -190,8 +195,8 @@ impl PyPage {
     }
 
     /// Query element using CSS selector.
-    pub fn css(&self, selector: &str) -> PyElementCollection {
-        let indices = css::query(&self.tree, selector);
+    pub fn css(&self, py: Python<'_>, selector: &str) -> PyElementCollection {
+        let indices = py.detach(|| css::query(&self.tree, selector));
         PyElementCollection {
             tree: self.tree.clone(),
             node_indices: indices,
@@ -199,8 +204,8 @@ impl PyPage {
     }
 
     /// Query element using XPath.
-    pub fn xpath(&self, query: &str) -> PyElementCollection {
-        let indices = xpath::query(&self.tree, query);
+    pub fn xpath(&self, py: Python<'_>, query: &str) -> PyElementCollection {
+        let indices = py.detach(|| xpath::query(&self.tree, query));
         PyElementCollection {
             tree: self.tree.clone(),
             node_indices: indices,
@@ -208,8 +213,8 @@ impl PyPage {
     }
 
     /// Query element using fuzzy/exact text content.
-    pub fn find_text(&self, text: &str) -> PyElementCollection {
-        let indices = text_anchor::find(&self.tree, text);
+    pub fn find_text(&self, py: Python<'_>, text: &str) -> PyElementCollection {
+        let indices = py.detach(|| text_anchor::find(&self.tree, text));
         PyElementCollection {
             tree: self.tree.clone(),
             node_indices: indices,
@@ -217,8 +222,8 @@ impl PyPage {
     }
 
     /// Query element following the anchor text.
-    pub fn after_text(&self, text: &str) -> PyElementCollection {
-        let indices = text_anchor::after(&self.tree, text);
+    pub fn after_text(&self, py: Python<'_>, text: &str) -> PyElementCollection {
+        let indices = py.detach(|| text_anchor::after(&self.tree, text));
         PyElementCollection {
             tree: self.tree.clone(),
             node_indices: indices,
@@ -226,8 +231,8 @@ impl PyPage {
     }
 
     /// Query element preceding the anchor text.
-    pub fn before_text(&self, text: &str) -> PyElementCollection {
-        let indices = text_anchor::before(&self.tree, text);
+    pub fn before_text(&self, py: Python<'_>, text: &str) -> PyElementCollection {
+        let indices = py.detach(|| text_anchor::before(&self.tree, text));
         PyElementCollection {
             tree: self.tree.clone(),
             node_indices: indices,

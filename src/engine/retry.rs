@@ -73,6 +73,10 @@ impl RetryPolicy {
         }
 
         match result {
+            Err(
+                crate::error::CrawlingoError::ResponseTooLarge { .. }
+                | crate::error::CrawlingoError::NotSupported(_),
+            ) => RetryDecision::Return,
             Err(_) => RetryDecision::Retry(self.backoff_for(attempt)),
             Ok(response) => {
                 if !self.retryable_statuses.contains(&response.status) {

@@ -39,6 +39,112 @@ fn records(cfg: &JobConfig, shards: u64) -> Vec<serde_json::Value> {
         .collect()
 }
 
+#[test]
+fn job_rejects_blank_selectors_names_and_attributes() {
+    let dir = tempfile::tempdir().unwrap();
+    let cfg = config(dir.path(), "https://fixture.test/");
+    for case in ["row", "selector", "name", "attribute"] {
+        let mut bad = cfg.clone();
+        match case {
+            "row" => bad.row_selector = Some(" ".into()),
+            "selector" => bad.fields[0].selector = "\t".into(),
+            "name" => bad.fields[0].name = " ".into(),
+            _ => bad.fields[0].extract_type = "attr: ".into(),
+        }
+        assert!(
+            DatasetJob::new(bad, Arc::new(Session::new())).is_err(),
+            "{case}"
+        );
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn missing_input_does_not_create_output_and_bom_preserves_resume_offsets() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut cfg = config(dir.path(), "");
+    cfg.urls_file = dir.path().join("input-list.txt");
+    cfg.checkpoint_pages = 1;
+    let session = Arc::new(Session::new());
+    let url = "https://fixture.test/product";
+    session.set_transport(Arc::new(
+        MockTransport::new().with_html(url, "<h1>EUR 12,50</h1>"),
+    ));
+    cfg.fields[0].extract_type = "price".into();
+    cfg.fields[0].data_type = "float".into();
+    let job = DatasetJob::new(cfg.clone(), session).unwrap();
+    let err = job.run().await.unwrap_err().to_string();
+    assert!(err.contains("input-list.txt"));
+    assert!(!cfg.output_dir.exists());
+    std::fs::write(&cfg.urls_file, format!("\u{feff}{url}\r\n{url}\r\n")).unwrap();
+    for _ in 0..2 {
+        let report = job.run().await.unwrap();
+        assert_eq!(
+            (
+                report.pages_failed,
+                report.duplicate_urls,
+                report.records_written
+            ),
+            (0, 1, 1)
+        );
+        assert_eq!(records(&cfg, report.shards)[0]["title"], "12.5");
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn missing_identity_is_rejected_before_dedup_and_valid_rows_resume() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut cfg = config(
+        dir.path(),
+        "https://fixture.test/a\nhttps://fixture.test/b\n",
+    );
+    cfg.checkpoint_pages = 1;
+    cfg.row_selector = Some("article".into());
+    cfg.fields.push(JobField {
+        name: "sku".into(),
+        selector: "i".into(),
+        ..Default::default()
+    });
+    cfg.dedup_fields = vec!["sku".into()];
+    let session = Arc::new(Session::new());
+    session.set_transport(Arc::new(
+        MockTransport::new()
+            .with_html(
+                "https://fixture.test/a",
+                "<article><h1>A</h1></article><article><h1>B</h1><i>7</i></article>",
+            )
+            .with_html(
+                "https://fixture.test/b",
+                "<article><h1>C</h1><i> </i></article><article><h1>D</h1><i>7</i></article>",
+            ),
+    ));
+    for _ in 0..2 {
+        let report = DatasetJob::new(cfg.clone(), session.clone())
+            .unwrap()
+            .run()
+            .await
+            .unwrap();
+        assert_eq!(
+            (
+                report.records_written,
+                report.records_rejected,
+                report.duplicate_records
+            ),
+            (1, 2, 1)
+        );
+        assert_eq!(records(&cfg, report.shards)[0]["title"], "B");
+        for index in 0..2 {
+            let path = cfg.output_dir.join(format!("part-{index:08}.errors.jsonl"));
+            assert!(std::fs::read_to_string(path)
+                .unwrap()
+                .contains("missing deduplication key 'sku'"));
+        }
+    }
+    cfg.deduplicate = false;
+    cfg.output_dir = dir.path().join("all");
+    let report = DatasetJob::new(cfg, session).unwrap().run().await.unwrap();
+    assert_eq!((report.records_written, report.records_rejected), (4, 0));
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn nested_rows_keep_their_own_fields_and_unicode_whitespace() {
     let dir = tempfile::tempdir().unwrap();
@@ -350,4 +456,246 @@ async fn stream_producer_observes_backpressure_and_receiver_drop() {
     stream.recv().await.unwrap().unwrap();
     drop(stream);
     assert!(handle.send(Ok(HashMap::new())).await.is_err());
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn browser_fallback_is_bounded_and_does_not_retry_rate_limits() {
+    use crawlingo::engine::fetcher::FetcherTier;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    struct RenderingTransport {
+        calls: AtomicUsize,
+        active: AtomicUsize,
+        peak: AtomicUsize,
+    }
+    impl Transport for RenderingTransport {
+        fn fetch<'a>(
+            &'a self,
+            request: &'a FetchRequest,
+        ) -> BoxFuture<'a, Result<NormalizedResponse>> {
+            Box::pin(async move {
+                let rendered = request.tier == FetcherTier::Browser;
+                if rendered {
+                    self.calls.fetch_add(1, Ordering::SeqCst);
+                    let active = self.active.fetch_add(1, Ordering::SeqCst) + 1;
+                    self.peak.fetch_max(active, Ordering::SeqCst);
+                    tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+                    self.active.fetch_sub(1, Ordering::SeqCst);
+                }
+                let status = if request.url.ends_with("/limited") {
+                    429
+                } else if !rendered && request.url.ends_with("/blocked") {
+                    403
+                } else {
+                    200
+                };
+                let body = if rendered && !request.url.ends_with("/missing") {
+                    format!("<article><h1>{}</h1></article>", request.url)
+                } else {
+                    "<div>shell</div>".into()
+                };
+                Ok(NormalizedResponse {
+                    url: request.url.clone(),
+                    status,
+                    body: body.into(),
+                    headers: Default::default(),
+                    cookies: Default::default(),
+                    content_type: "text/html".into(),
+                    encoding: "utf-8".into(),
+                    timings: Default::default(),
+                })
+            })
+        }
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let mut cfg = config(dir.path(), "https://fixture.test/shell\nhttps://fixture.test/blocked\nhttps://fixture.test/missing\nhttps://fixture.test/limited\n");
+    cfg.row_selector = Some("article".into());
+    cfg.browser_fallback = true;
+    cfg.browser_concurrency = 1;
+    cfg.concurrency = 4;
+    cfg.checkpoint_pages = 4;
+    let transport = Arc::new(RenderingTransport {
+        calls: AtomicUsize::new(0),
+        active: AtomicUsize::new(0),
+        peak: AtomicUsize::new(0),
+    });
+    let session = Arc::new(Session::new());
+    *session.retries.write().unwrap() = Some(0);
+    session.set_transport(transport.clone());
+    let report = DatasetJob::new(cfg.clone(), session)
+        .unwrap()
+        .run()
+        .await
+        .unwrap();
+    assert_eq!(report.records_written, 2);
+    assert_eq!(report.pages_failed, 2);
+    assert_eq!(transport.calls.load(Ordering::SeqCst), 3);
+    assert_eq!(transport.peak.load(Ordering::SeqCst), 1);
+    assert_eq!(records(&cfg, report.shards).len(), 2);
+}
+
+#[test]
+fn default_browser_settings_preserve_legacy_checkpoint_configuration() {
+    let value = serde_json::to_value(JobConfig::default()).unwrap();
+    assert!(value.get("browser_render").is_none());
+    assert!(value.get("browser_wait_ms").is_none());
+    assert!(value.get("browser_fallback").is_none());
+    assert!(value.get("browser_concurrency").is_none());
+    let cfg: JobConfig = serde_json::from_value(value).unwrap();
+    assert!(!cfg.browser_fallback);
+    assert_eq!(cfg.browser_concurrency, 2);
+}
+
+#[cfg(feature = "browser")]
+#[tokio::test(flavor = "multi_thread")]
+async fn real_browser_fallback_renders_javascript_and_preserves_http_failures() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let server = tokio::spawn(async move {
+        loop {
+            let (mut socket, _) = listener.accept().await.unwrap();
+            tokio::spawn(async move {
+                let mut request = Vec::new();
+                while !request.windows(4).any(|part| part == b"\r\n\r\n") {
+                    if request.len() > 8192 || socket.read_buf(&mut request).await.unwrap_or(0) == 0
+                    {
+                        return;
+                    }
+                }
+                let line = String::from_utf8_lossy(&request);
+                let (status, body) = if line.starts_with("GET /placeholder ") {
+                    (
+                        "200 OK",
+                        r#"<article><h1>Loading</h1></article>
+                        <script>
+                        const title = document.querySelector('h1');
+                        title.animate([{opacity:0},{opacity:1}], 300).onfinish =
+                            () => title.textContent = 'Ready';
+                        title.animate([{color:'blue'},{color:'red'}], 30000).pause();
+                        </script>"#,
+                    )
+                } else if line.starts_with("GET /never-ready ") {
+                    (
+                        "200 OK",
+                        r#"<article><h1>Stale</h1></article>
+                        <script>document.querySelector('h1').animate([{opacity:0},{opacity:1}],30000)</script>"#,
+                    )
+                } else if line.starts_with("GET /blocked ") {
+                    (
+                        "403 Forbidden",
+                        "<article><h1>Blocked content must be rejected</h1></article>",
+                    )
+                } else {
+                    ("200 OK", "<html><body><script>setTimeout(() => {document.body.innerHTML='<article><h1>Pending</h1></article>'; const h=document.querySelector('h1'); h.animate([{opacity:0},{opacity:1}],250).onfinish=()=>h.textContent='Hydrated'; h.animate([{color:'red'},{color:'black'}],{duration:300,iterations:Infinity});},200);</script></body></html>")
+                };
+                let response = format!("HTTP/1.1 {status}\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
+                let _ = socket.write_all(response.as_bytes()).await;
+            });
+        }
+    });
+    let dir = tempfile::tempdir().unwrap();
+    let mut cfg = config(
+        dir.path(),
+        &format!("http://{address}/shell\nhttp://{address}/blocked\n"),
+    );
+    cfg.row_selector = Some("article".into());
+    cfg.browser_fallback = true;
+    cfg.browser_wait_ms = 3000;
+    cfg.browser_concurrency = 1;
+    let session = Arc::new(Session::new());
+    *session.retries.write().unwrap() = Some(0);
+    let result = DatasetJob::new(cfg.clone(), session.clone())
+        .unwrap()
+        .run()
+        .await;
+    let report = result.unwrap();
+    let errors =
+        std::fs::read_to_string(cfg.output_dir.join("part-00000000.errors.jsonl")).unwrap();
+    assert_eq!(report.records_written, 1, "{errors}");
+    assert!(
+        errors.contains("/blocked") && errors.contains("403"),
+        "{errors}"
+    );
+    assert_eq!(report.pages_failed, 1);
+    assert_eq!(records(&cfg, report.shards)[0]["title"], "Hydrated");
+
+    // Existing rows do not trigger fallback. Force rendering to avoid saving
+    // placeholder text and reject pages that never settle within the budget.
+    let rendered = tempfile::tempdir().unwrap();
+    let mut cfg = config(
+        rendered.path(),
+        &format!("http://{address}/placeholder\nhttp://{address}/never-ready\n"),
+    );
+    cfg.row_selector = Some("article".into());
+    cfg.browser_render = true;
+    cfg.browser_wait_ms = 2000;
+    let report = DatasetJob::new(cfg.clone(), session)
+        .unwrap()
+        .run()
+        .await
+        .unwrap();
+    server.abort();
+    let errors =
+        std::fs::read_to_string(cfg.output_dir.join("part-00000000.errors.jsonl")).unwrap();
+    assert_eq!(report.records_written, 1, "{errors}");
+    assert!(
+        errors.contains("never-ready") && errors.contains("settle"),
+        "{errors}"
+    );
+    assert_eq!(report.pages_failed, 1);
+    assert_eq!(records(&cfg, report.shards)[0]["title"], "Ready");
+}
+
+#[test]
+fn browser_wait_requires_a_rendering_mode_and_rows() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut cfg = config(dir.path(), "http://example.test/");
+    cfg.browser_wait_ms = 1000;
+    let valid = |cfg: &JobConfig| DatasetJob::new(cfg.clone(), Arc::new(Session::new())).is_ok();
+    assert!(!valid(&cfg));
+    cfg.browser_render = true;
+    assert!(!valid(&cfg));
+    cfg.row_selector = Some("article".into());
+    assert!(valid(&cfg));
+    cfg.browser_fallback = true;
+    assert!(!valid(&cfg));
+    cfg.browser_render = false;
+    cfg.browser_wait_ms = 30001;
+    assert!(!valid(&cfg));
+}
+
+#[tokio::test]
+async fn oversized_job_bodies_abort_before_eof_without_retries() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    for headers in [
+        "Content-Length: 1000\r\n\r\n",
+        "Transfer-Encoding: chunked\r\n\r\n5\r\n12345\r\n",
+    ] {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move {
+            let (mut socket, _) = listener.accept().await.unwrap();
+            let mut request = [0; 4096];
+            assert!(socket.read(&mut request).await.unwrap() > 0);
+            socket
+                .write_all(format!("HTTP/1.1 200 OK\r\n{headers}").as_bytes())
+                .await
+                .unwrap();
+            // Never finish the response or serve a retry.
+            std::future::pending::<()>().await
+        });
+        let dir = tempfile::tempdir().unwrap();
+        let mut cfg = config(dir.path(), &format!("http://{address}/"));
+        cfg.max_response_bytes = 4;
+        let job = DatasetJob::new(cfg.clone(), Arc::new(Session::new())).unwrap();
+        let report = tokio::time::timeout(std::time::Duration::from_secs(5), job.run())
+            .await
+            .unwrap()
+            .unwrap();
+        server.abort();
+        assert_eq!(report.pages_failed, 1);
+        let errors =
+            std::fs::read_to_string(cfg.output_dir.join("part-00000000.errors.jsonl")).unwrap();
+        assert!(errors.contains("byte limit"), "{errors}");
+    }
 }

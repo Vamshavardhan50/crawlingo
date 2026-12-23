@@ -46,8 +46,16 @@ These setters return the session for chaining. Configure them before the first r
 | --- | --- | --- | --- |
 | headers(headers) | headers(headers) | dict / Record<string, string> | Request headers, including the User-Agent used for robots matching. |
 | cookies(cookies) | cookies(cookies) | dict / Record<string, string> | Request cookies. |
-| timeout(seconds) | timeout(seconds) | int / number | Request timeout in seconds. |
-| rate_limit(requests_per_second) | rateLimit(requestsPerSecond) | float / number | Per-host request pacing. |
+| timeout(seconds) | timeout(seconds) | int / number | Whole seconds from 1 to 86400. |
+| rate_limit(requests_per_second) | rateLimit(requestsPerSecond) | float / number | Finite nonnegative per-host rate. Zero disables pacing. |
+| retries(count) | retries(count) | integer | Additional attempts. Zero disables retries. |
+| retry_delay(seconds) | retryDelay(seconds) | integer | Initial retry delay from 0 to 86400 seconds. |
+| retry_backoff(factor) | retryBackoff(factor) | number | Finite multiplier of at least 1. |
+| basic_auth(user, password) | basicAuth(user, password) | strings | Set Basic authentication before fetching. |
+| bearer_auth(token) | bearerAuth(token) | string | Set a fixed bearer token for this session. |
+| header_auth(name, value) | headerAuth(name, value) | strings | Set a credential header. Keep one source per session. |
+| api_key_auth(name, value) | apiKeyAuth(name, value) | strings | Append a query parameter. URLs may appear in logs. |
+| enable_response_cache() | enableResponseCache() | capacity, TTL seconds | Configure before fetching. Defaults to 1024 entries and 300 seconds. |
 | proxy(proxy_url) | proxy(proxyUrl) | string | Configure an outbound proxy URL. |
 | proxy_pool(proxies) | proxyPool(proxies) | list[str] / string[] | Configure a set of proxy URLs. |
 | proxy_provider(url) | proxyProvider(url) | URL string; Node also accepts null | Configure a proxy-provider URL. |
@@ -60,7 +68,7 @@ A transport profile does not guarantee access to a target site. Configure browse
 
 | Python | Node.js | Values / behavior |
 | --- | --- | --- |
-| fetcher_tier(tier) | fetcherTier(tier) | Node typing supports standard and stealthy. Chromium requires a separate browser-enabled Rust build. |
+| fetcher_tier(tier) | fetcherTier(tier) | Use standard or stealthy for HTTP. The browser tier requires a browser-enabled native build and Chromium. |
 | browser_profile(profile) | browserProfile(profile) | Transport profile: chrome, firefox or safari in the Node type. |
 | auto_match(enabled) | autoMatch(enabled) | Enable selector recovery for supported existing extraction APIs. Not used by DatasetJob row extraction. |
 | fingerprint_path(path) | fingerprintPath(path) | Location for stored selector fingerprints. |
@@ -75,7 +83,7 @@ A transport profile does not guarantee access to a target site. Configure browse
 
 clone() returns another Session wrapper backed by the native clone operation. destroy() invokes native cleanup and returns None / void; avoid destroying a session while its jobs are running.
 
-Both bindings load config: Python Session.from_config(path) and Node Session.fromConfig(path). Python additionally provides basic_auth, bearer_auth, metrics, page and dataset helpers. Node exposes retries, retryDelay, retryBackoff, getCookies, deleteCookie and clearCookies; the public Python wrapper does not yet expose those methods. Read the language-specific signatures.
+Both bindings load config and expose retry and explicit cookie controls. Python uses snake_case names such as retry_delay and get_cookies; Node uses retryDelay and getCookies. The Python wrapper additions are in development source and require a future package release. Node authentication, caching and metrics also require a matching source build. Call metrics() on either SDK to read session counters. A clone starts with independent counters and without the original auth and cache layers.
 
 - [Every Node Session member](reference/node/session.md)
 - [Every Python Session member](reference/python/session.md)

@@ -41,7 +41,7 @@ checks, checkpoint ordering and durability calls are retained.
 | `concurrency` | Default 16; compare 8, 16, 32 and 50 on your fixture | Higher values increase in-flight bodies, parsing work and buffered results |
 | `checkpoint_pages` | Default 256 | Larger batches reduce sync/commit overhead but replay more work after interruption |
 | `checkpoint_bytes` | Default 32 MiB | Caps canonical dedup payload accounted for per batch; not a total-process memory cap |
-| `max_response_bytes` | Default 2 MiB job acceptance limit | Currently checked after transport fetch; transport has its own separate cap |
+| `max_response_bytes` | Default 2 MiB job acceptance limit | Built-in HTTP checks during download. Rendered and custom bodies are checked before parsing. |
 | `max_records_per_page` | Default 1,000 | Limits the row results held for a single page |
 | `max_record_bytes` | Default 256 KiB | Rejects unexpectedly large extracted records |
 | `dedup_fields` | Stable identity fields when appropriate | Changes record identity; choose for correctness before performance |
@@ -74,8 +74,8 @@ throughput. Increase to the million-page workload only after smaller runs are co
 
 ## Next engineering priorities
 
-1. Enforce the job response limit while streaming the response body, including
-   decoded-size handling, rather than only after fetch.
+1. Measure peak memory for compressed responses and rendered pages at different
+   response limits.
 2. Measure fetch, parse/extract, dedup, output and checkpoint costs separately.
 3. Add an explicitly documented completion-order mode only if varied-latency
    workloads demonstrate a useful gain and recovery behavior remains correct.
