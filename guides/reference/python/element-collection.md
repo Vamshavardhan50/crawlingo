@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class ElementCollection
 ```
 
-- [sdk/python/crawlingo/element.py:60](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L60)
+- [sdk/python/crawlingo/element.py:60](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L60)
 
 <a id="example"></a>
 
@@ -102,7 +102,7 @@ def __init__(self, core_collection: _CoreElementCollection=None, after_extract_h
 | after_extract_hooks | List[Callable] | Default: None | Python string callbacks applied after text extraction. Empty return values retain the previous string. |
 | items | List[Element] | Default: None | Materialized Python Element list. |
 
-- [Source · sdk/python/crawlingo/element.py:64](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L64)
+- [Source · sdk/python/crawlingo/element.py:64](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L64)
 
 <a id="text"></a>
 
@@ -118,7 +118,7 @@ Returns / value: str.
 def text(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/element.py:79](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L79)
+- [Source · sdk/python/crawlingo/element.py:79](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L79)
 
 <a id="texts"></a>
 
@@ -134,7 +134,7 @@ Returns / value: List[str].
 def texts(self) -> List[str]
 ```
 
-- [Source · sdk/python/crawlingo/element.py:85](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L85)
+- [Source · sdk/python/crawlingo/element.py:85](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L85)
 
 <a id="attr"></a>
 
@@ -154,7 +154,7 @@ def attr(self, name: str) -> str
 | --- | --- | --- | --- |
 | name | str | Required | Field, header or attribute name for this operation. |
 
-- [Source · sdk/python/crawlingo/element.py:91](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L91)
+- [Source · sdk/python/crawlingo/element.py:91](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L91)
 
 <a id="attrs"></a>
 
@@ -170,7 +170,7 @@ Returns / value: dict.
 def attrs(self) -> dict
 ```
 
-- [Source · sdk/python/crawlingo/element.py:97](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L97)
+- [Source · sdk/python/crawlingo/element.py:97](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L97)
 
 <a id="first"></a>
 
@@ -186,7 +186,7 @@ Returns / value: Optional[Element].
 def first(self) -> Optional[Element]
 ```
 
-- [Source · sdk/python/crawlingo/element.py:103](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L103)
+- [Source · sdk/python/crawlingo/element.py:103](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L103)
 
 <a id="last"></a>
 
@@ -202,7 +202,7 @@ Returns / value: Optional[Element].
 def last(self) -> Optional[Element]
 ```
 
-- [Source · sdk/python/crawlingo/element.py:110](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L110)
+- [Source · sdk/python/crawlingo/element.py:110](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L110)
 
 <a id="nth"></a>
 
@@ -222,7 +222,7 @@ def nth(self, n: int) -> Optional[Element]
 | --- | --- | --- | --- |
 | n | int | Required | Count or index; see the method description. |
 
-- [Source · sdk/python/crawlingo/element.py:117](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L117)
+- [Source · sdk/python/crawlingo/element.py:117](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L117)
 
 <a id="getitem"></a>
 
@@ -242,7 +242,7 @@ def __getitem__(self, index: int) -> Optional[Element]
 | --- | --- | --- | --- |
 | index | int | Required | Zero-based element index. |
 
-- [Source · sdk/python/crawlingo/element.py:124](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L124)
+- [Source · sdk/python/crawlingo/element.py:124](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L124)
 
 <a id="iter"></a>
 
@@ -258,7 +258,7 @@ Returns / value: Iterator[Element].
 def __iter__(self) -> Iterator[Element]
 ```
 
-- [Source · sdk/python/crawlingo/element.py:127](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L127)
+- [Source · sdk/python/crawlingo/element.py:127](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L127)
 
 <a id="len"></a>
 
@@ -274,7 +274,7 @@ Returns / value: int.
 def __len__(self) -> int
 ```
 
-- [Source · sdk/python/crawlingo/element.py:134](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L134)
+- [Source · sdk/python/crawlingo/element.py:134](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L134)
 
 <a id="filter"></a>
 
@@ -294,7 +294,7 @@ def filter(self, fn: Callable[[Element], bool]) -> 'ElementCollection'
 | --- | --- | --- | --- |
 | fn | Callable[[Element], bool] | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/element.py:139](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L139)
+- [Source · sdk/python/crawlingo/element.py:139](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L139)
 
 <a id="map"></a>
 
@@ -314,7 +314,7 @@ def map(self, fn: Callable[[Element], any]) -> list
 | --- | --- | --- | --- |
 | fn | Callable[[Element], any] | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/element.py:144](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L144)
+- [Source · sdk/python/crawlingo/element.py:144](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L144)
 
 <a id="repr"></a>
 
@@ -330,7 +330,7 @@ Returns / value: str.
 def __repr__(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/element.py:148](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L148)
+- [Source · sdk/python/crawlingo/element.py:148](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L148)
 
 <a id="errors"></a>
 

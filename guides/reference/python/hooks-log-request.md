@@ -25,7 +25,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 def log_request(req)
 ```
 
-- [sdk/python/crawlingo/hooks.py:18](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/hooks.py#L18)
+- [sdk/python/crawlingo/hooks.py:18](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/hooks.py#L18)
 
 <a id="members"></a>
 
@@ -55,7 +55,7 @@ def log_request(req)
 | --- | --- | --- | --- |
 | req | Not annotated | Required | before_fetch RequestContext with url and headers. |
 
-- [Source · sdk/python/crawlingo/hooks.py:18](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/hooks.py#L18)
+- [Source · sdk/python/crawlingo/hooks.py:18](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/hooks.py#L18)
 
 <a id="errors"></a>
 

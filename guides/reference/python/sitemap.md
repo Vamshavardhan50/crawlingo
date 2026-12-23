@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class Sitemap
 ```
 
-- [sdk/python/crawlingo/sitemap.py:42](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L42)
+- [sdk/python/crawlingo/sitemap.py:42](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L42)
 
 <a id="example"></a>
 
@@ -96,7 +96,7 @@ def __init__(self, sitemap_url: str, *, session: Optional[Session]=None)
 | sitemap_url | str | Required | URL of a sitemap XML document or index. |
 | session | Optional[Session] | Default: None | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:48](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L48)
+- [Source · sdk/python/crawlingo/sitemap.py:48](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L48)
 
 <a id="max-depth"></a>
 
@@ -116,7 +116,7 @@ def max_depth(self, depth: int) -> 'Sitemap'
 | --- | --- | --- | --- |
 | depth | int | Required | Nesting or crawl-hop limit, as specified by this method. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:52](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L52)
+- [Source · sdk/python/crawlingo/sitemap.py:52](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L52)
 
 <a id="follow"></a>
 
@@ -136,7 +136,7 @@ def follow(self, selector: str) -> 'Sitemap'
 | --- | --- | --- | --- |
 | selector | str | Required | Selector evaluated against the fetched DOM. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:57](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L57)
+- [Source · sdk/python/crawlingo/sitemap.py:57](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L57)
 
 <a id="limit"></a>
 
@@ -156,7 +156,7 @@ def limit(self, pages: int) -> 'Sitemap'
 | --- | --- | --- | --- |
 | pages | int | Required | Maximum downstream crawl pages. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:62](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L62)
+- [Source · sdk/python/crawlingo/sitemap.py:62](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L62)
 
 <a id="depth"></a>
 
@@ -176,7 +176,7 @@ def depth(self, max_depth: int) -> 'Sitemap'
 | --- | --- | --- | --- |
 | max_depth | int | Required | Maximum sitemap nesting or crawl depth, according to the API. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:67](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L67)
+- [Source · sdk/python/crawlingo/sitemap.py:67](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L67)
 
 <a id="concurrency"></a>
 
@@ -196,7 +196,7 @@ def concurrency(self, n: int) -> 'Sitemap'
 | --- | --- | --- | --- |
 | n | int | Required | Count or index; see the method description. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:72](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L72)
+- [Source · sdk/python/crawlingo/sitemap.py:72](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L72)
 
 <a id="delay"></a>
 
@@ -216,7 +216,7 @@ def delay(self, seconds: float) -> 'Sitemap'
 | --- | --- | --- | --- |
 | seconds | float | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:77](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L77)
+- [Source · sdk/python/crawlingo/sitemap.py:77](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L77)
 
 <a id="field"></a>
 
@@ -239,7 +239,7 @@ def field(self, name: str, selector: str, selector_type: str='css', default: Opt
 | selector_type | str | Default: 'css' | Selector engine for this field; supported values differ between builders. |
 | default | Optional[str] | Default: None | Fallback field value when extraction is empty. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:82](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L82)
+- [Source · sdk/python/crawlingo/sitemap.py:82](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L82)
 
 <a id="webhook"></a>
 
@@ -259,7 +259,7 @@ def webhook(self, url: str) -> 'Sitemap'
 | --- | --- | --- | --- |
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:87](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L87)
+- [Source · sdk/python/crawlingo/sitemap.py:87](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L87)
 
 <a id="list-urls"></a>
 
@@ -275,7 +275,7 @@ Returns / value: List[SitemapEntry].
 def list_urls(self) -> List[SitemapEntry]
 ```
 
-- [Source · sdk/python/crawlingo/sitemap.py:92](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L92)
+- [Source · sdk/python/crawlingo/sitemap.py:92](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L92)
 
 <a id="build"></a>
 
@@ -291,7 +291,7 @@ Returns / value: CrawlResults.
 def build(self) -> CrawlResults
 ```
 
-- [Source · sdk/python/crawlingo/sitemap.py:100](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L100)
+- [Source · sdk/python/crawlingo/sitemap.py:100](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L100)
 
 <a id="errors"></a>
 

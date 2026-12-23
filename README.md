@@ -9,7 +9,7 @@ want, validate each row, remove duplicates, and resume interrupted exports.
 The [developer pack](developer-pack) compares two runs by a stable key and
 gives you a searchable HTML report and a JSONL change log.
 
-**Start here:** [Run the CLI](#quick-start) · [Use an SDK](#use-an-sdk) · [Measured results and limits](#scale-and-current-scope) · [Contribute](CONTRIBUTING.md)
+**Start here:** [Run the CLI](#build-the-rust-cli) · [Use an SDK](#use-an-sdk) · [Measured results and limits](#scale-and-current-scope) · [Contribute](CONTRIBUTING.md)
 
 **See it work:** The [local product catalog](examples/product_dataset/README.md) demonstrates extraction, validation, deduplication and resume. Its expected result is two records from two pages, with one rejected row and one duplicate record; the example documents its intentional partial-success exit.
 

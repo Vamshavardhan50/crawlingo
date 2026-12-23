@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class FieldConstraint
 ```
 
-- [sdk/python/crawlingo/schema.py:13](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L13)
+- [sdk/python/crawlingo/schema.py:13](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L13)
 
 <a id="members"></a>
 
@@ -65,7 +65,7 @@ def __init__(self, name: str, field_type: FieldType, required: bool)
 | field_type | FieldType | Required | A FieldType enum member. |
 | required | bool | Required | Whether an empty or missing field is rejected. |
 
-- [Source · sdk/python/crawlingo/schema.py:15](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L15)
+- [Source · sdk/python/crawlingo/schema.py:15](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L15)
 
 <a id="name"></a>
 
@@ -81,7 +81,7 @@ Returns / value: str.
 def name(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/schema.py:19](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L19)
+- [Source · sdk/python/crawlingo/schema.py:19](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L19)
 
 <a id="field-type"></a>
 
@@ -97,7 +97,7 @@ Returns / value: FieldType.
 def field_type(self) -> FieldType
 ```
 
-- [Source · sdk/python/crawlingo/schema.py:23](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L23)
+- [Source · sdk/python/crawlingo/schema.py:23](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L23)
 
 <a id="required"></a>
 
@@ -113,7 +113,7 @@ Returns / value: bool.
 def required(self) -> bool
 ```
 
-- [Source · sdk/python/crawlingo/schema.py:27](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L27)
+- [Source · sdk/python/crawlingo/schema.py:27](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L27)
 
 <a id="errors"></a>
 

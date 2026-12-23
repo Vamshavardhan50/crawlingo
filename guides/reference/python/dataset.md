@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class Dataset
 ```
 
-- [sdk/python/crawlingo/dataset.py:12](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L12)
+- [sdk/python/crawlingo/dataset.py:12](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L12)
 
 <a id="example"></a>
 
@@ -97,7 +97,7 @@ def __init__(self, url: str, session: Optional[Session]=None)
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 | session | Optional[Session] | Default: None | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/python/crawlingo/dataset.py:16](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L16)
+- [Source · sdk/python/crawlingo/dataset.py:16](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L16)
 
 <a id="field"></a>
 
@@ -121,7 +121,7 @@ def field(self, name: str, selector: str, selector_type: str='css', transform: O
 | transform | Optional[Callable[[str], str]] | Default: None | Python callback applied to the extracted string; application exceptions propagate. |
 | default | Optional[str] | Default: None | Fallback field value when extraction is empty. |
 
-- [Source · sdk/python/crawlingo/dataset.py:23](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L23)
+- [Source · sdk/python/crawlingo/dataset.py:23](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L23)
 
 <a id="with-schema"></a>
 
@@ -141,7 +141,7 @@ def with_schema(self, schema: DatasetSchema) -> 'Dataset'
 | --- | --- | --- | --- |
 | schema | DatasetSchema | Required | DatasetSchema containing validation constraints. |
 
-- [Source · sdk/python/crawlingo/dataset.py:44](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L44)
+- [Source · sdk/python/crawlingo/dataset.py:44](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L44)
 
 <a id="auto-match"></a>
 
@@ -161,7 +161,7 @@ def auto_match(self, enabled: bool) -> 'Dataset'
 | --- | --- | --- | --- |
 | enabled | bool | Required | Enable or disable this behavior. |
 
-- [Source · sdk/python/crawlingo/dataset.py:52](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L52)
+- [Source · sdk/python/crawlingo/dataset.py:52](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L52)
 
 <a id="timeout"></a>
 
@@ -181,7 +181,7 @@ def timeout(self, seconds: int) -> 'Dataset'
 | --- | --- | --- | --- |
 | seconds | int | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/python/crawlingo/dataset.py:57](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L57)
+- [Source · sdk/python/crawlingo/dataset.py:57](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L57)
 
 <a id="headers"></a>
 
@@ -201,7 +201,7 @@ def headers(self, headers: dict) -> 'Dataset'
 | --- | --- | --- | --- |
 | headers | dict | Required | Header names and values; avoid sharing credentials across unrelated sites. |
 
-- [Source · sdk/python/crawlingo/dataset.py:62](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L62)
+- [Source · sdk/python/crawlingo/dataset.py:62](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L62)
 
 <a id="build"></a>
 
@@ -217,7 +217,7 @@ Returns / value: 'DatasetResult'.
 def build(self) -> 'DatasetResult'
 ```
 
-- [Source · sdk/python/crawlingo/dataset.py:67](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L67)
+- [Source · sdk/python/crawlingo/dataset.py:67](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L67)
 
 <a id="build-async"></a>
 
@@ -233,7 +233,7 @@ Returns / value: 'DatasetResult'.
 async def build_async(self) -> 'DatasetResult'
 ```
 
-- [Source · sdk/python/crawlingo/dataset.py:75](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L75)
+- [Source · sdk/python/crawlingo/dataset.py:75](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L75)
 
 <a id="extract-structured"></a>
 
@@ -253,7 +253,7 @@ def extract_structured(self, page: 'Page') -> list[dict[str, str]]
 | --- | --- | --- | --- |
 | page | 'Page' | Required | Page object to extract from; distinct from a page-number pagination parameter. |
 
-- [Source · sdk/python/crawlingo/dataset.py:85](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L85)
+- [Source · sdk/python/crawlingo/dataset.py:85](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L85)
 
 <a id="build-structured"></a>
 
@@ -269,7 +269,7 @@ Returns / value: list[dict[str, str]].
 def build_structured(self) -> list[dict[str, str]]
 ```
 
-- [Source · sdk/python/crawlingo/dataset.py:93](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L93)
+- [Source · sdk/python/crawlingo/dataset.py:93](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L93)
 
 <a id="save-json"></a>
 
@@ -290,7 +290,7 @@ def save_json(records: list[dict[str, str]], path: str)
 | records | list[dict[str, str]] | Required | In-memory row maps to export. |
 | path | str | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/python/crawlingo/dataset.py:101](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L101)
+- [Source · sdk/python/crawlingo/dataset.py:101](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L101)
 
 <a id="save-csv"></a>
 
@@ -311,7 +311,7 @@ def save_csv(records: list[dict[str, str]], path: str)
 | records | list[dict[str, str]] | Required | In-memory row maps to export. |
 | path | str | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/python/crawlingo/dataset.py:109](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L109)
+- [Source · sdk/python/crawlingo/dataset.py:109](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L109)
 
 <a id="errors"></a>
 

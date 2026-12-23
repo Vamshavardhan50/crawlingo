@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class CrawlingoError extends Error
 ```
 
-- [sdk/nodejs/src/errors.ts:13](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L13)
+- [sdk/nodejs/src/errors.ts:13](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L13)
 
 <a id="catch"></a>
 
@@ -85,7 +85,7 @@ Returns / value: string.
 static readonly defaultCode: string = 'GENERIC_FAILURE';
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L14)
+- [Source · sdk/nodejs/src/errors.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L14)
 
 <a id="code"></a>
 
@@ -101,7 +101,7 @@ Returns / value: string.
 readonly code: string;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:15](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L15)
+- [Source · sdk/nodejs/src/errors.ts:15](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L15)
 
 <a id="url"></a>
 
@@ -117,7 +117,7 @@ Returns / value: string | undefined.
 readonly url?: string;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:16](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L16)
+- [Source · sdk/nodejs/src/errors.ts:16](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L16)
 
 <a id="stage"></a>
 
@@ -133,7 +133,7 @@ Returns / value: string | undefined.
 readonly stage?: string;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:17](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L17)
+- [Source · sdk/nodejs/src/errors.ts:17](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L17)
 
 <a id="recoverable"></a>
 
@@ -149,7 +149,7 @@ Returns / value: boolean.
 readonly recoverable: boolean;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:18](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L18)
+- [Source · sdk/nodejs/src/errors.ts:18](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L18)
 
 <a id="suggestion"></a>
 
@@ -165,7 +165,7 @@ Returns / value: string | undefined.
 readonly suggestion?: string;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:19](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L19)
+- [Source · sdk/nodejs/src/errors.ts:19](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L19)
 
 <a id="seconds"></a>
 
@@ -181,7 +181,7 @@ Returns / value: number | undefined.
 readonly seconds?: number;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:20](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L20)
+- [Source · sdk/nodejs/src/errors.ts:20](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L20)
 
 <a id="host"></a>
 
@@ -197,7 +197,7 @@ Returns / value: string | undefined.
 readonly host?: string;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:21](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L21)
+- [Source · sdk/nodejs/src/errors.ts:21](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L21)
 
 <a id="constructor"></a>
 
@@ -218,7 +218,7 @@ constructor(message?: string, options?: CrawlingoErrorOptions): CrawlingoError
 | message | string | Default: 'Crawlingo operation failed' | Human-readable error description; do not parse it as a stable error code. |
 | options | CrawlingoErrorOptions | Default: {} | Optional settings object. Its inline signature lists the accepted keys and types. |
 
-- [Source · sdk/nodejs/src/errors.ts:23](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L23)
+- [Source · sdk/nodejs/src/errors.ts:23](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L23)
 
 <a id="errors"></a>
 

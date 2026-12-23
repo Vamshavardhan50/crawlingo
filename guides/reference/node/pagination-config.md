@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class PaginationConfig
 ```
 
-- [sdk/nodejs/src/pagination.ts:3](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/pagination.ts#L3)
+- [sdk/nodejs/src/pagination.ts:3](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/pagination.ts#L3)
 
 <a id="example"></a>
 
@@ -74,7 +74,7 @@ Returns / value: JsPaginationConfig.
 public readonly inner: JsPaginationConfig;
 ```
 
-- [Source · sdk/nodejs/src/pagination.ts:4](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/pagination.ts#L4)
+- [Source · sdk/nodejs/src/pagination.ts:4](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/pagination.ts#L4)
 
 <a id="next-link"></a>
 
@@ -94,7 +94,7 @@ nextLink(selector: string): PaginationConfig
 | --- | --- | --- | --- |
 | selector | string | Required | Selector evaluated against the fetched DOM. |
 
-- [Source · sdk/nodejs/src/pagination.ts:10](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/pagination.ts#L10)
+- [Source · sdk/nodejs/src/pagination.ts:10](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/pagination.ts#L10)
 
 <a id="page-number"></a>
 
@@ -116,7 +116,7 @@ pageNumber(urlTemplate: string, startPage: number, maxPages: number): Pagination
 | startPage | number | Required | First page number used by numbered pagination. |
 | maxPages | number | Required | Numbered-pagination bound passed to the native configuration. |
 
-- [Source · sdk/nodejs/src/pagination.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/pagination.ts#L14)
+- [Source · sdk/nodejs/src/pagination.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/pagination.ts#L14)
 
 <a id="url-pattern"></a>
 
@@ -137,7 +137,7 @@ urlPattern(pageRegex: string, maxPage: number): PaginationConfig
 | pageRegex | string | Required | Regular expression capturing the current page number in a URL. |
 | maxPage | number | Required | Upper page-number bound for pattern pagination. |
 
-- [Source · sdk/nodejs/src/pagination.ts:18](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/pagination.ts#L18)
+- [Source · sdk/nodejs/src/pagination.ts:18](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/pagination.ts#L18)
 
 <a id="errors"></a>
 

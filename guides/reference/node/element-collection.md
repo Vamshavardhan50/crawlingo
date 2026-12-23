@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class ElementCollection implements Iterable<Element>
 ```
 
-- [sdk/nodejs/src/element.ts:19](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L19)
+- [sdk/nodejs/src/element.ts:19](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L19)
 
 <a id="example"></a>
 
@@ -87,7 +87,7 @@ constructor(inner: JsElementCollection): ElementCollection
 | --- | --- | --- | --- |
 | inner | JsElementCollection | Required | Existing native handle for wrapper interop; not a URL or plain data object. |
 
-- [Source · sdk/nodejs/src/element.ts:20](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L20)
+- [Source · sdk/nodejs/src/element.ts:20](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L20)
 
 <a id="length"></a>
 
@@ -103,7 +103,7 @@ Returns / value: number.
 length: number
 ```
 
-- [Source · sdk/nodejs/src/element.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L22)
+- [Source · sdk/nodejs/src/element.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L22)
 
 <a id="text"></a>
 
@@ -119,7 +119,7 @@ Returns / value: string[].
 text: string[]
 ```
 
-- [Source · sdk/nodejs/src/element.ts:26](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L26)
+- [Source · sdk/nodejs/src/element.ts:26](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L26)
 
 <a id="html"></a>
 
@@ -135,7 +135,7 @@ Returns / value: string[].
 html: string[]
 ```
 
-- [Source · sdk/nodejs/src/element.ts:30](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L30)
+- [Source · sdk/nodejs/src/element.ts:30](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L30)
 
 <a id="attr"></a>
 
@@ -155,7 +155,7 @@ attr(name: string): (string | null)[]
 | --- | --- | --- | --- |
 | name | string | Required | Field, header or attribute name for this operation. |
 
-- [Source · sdk/nodejs/src/element.ts:34](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L34)
+- [Source · sdk/nodejs/src/element.ts:34](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L34)
 
 <a id="first"></a>
 
@@ -171,7 +171,7 @@ Returns / value: Element | null.
 first(): Element | null
 ```
 
-- [Source · sdk/nodejs/src/element.ts:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L38)
+- [Source · sdk/nodejs/src/element.ts:38](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L38)
 
 <a id="at"></a>
 
@@ -191,7 +191,7 @@ at(index: number): Element | null
 | --- | --- | --- | --- |
 | index | number | Required | Zero-based element index. |
 
-- [Source · sdk/nodejs/src/element.ts:43](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L43)
+- [Source · sdk/nodejs/src/element.ts:43](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L43)
 
 <a id="symbol-iterator"></a>
 
@@ -207,7 +207,7 @@ Returns / value: Iterator<Element, any, any>.
 [Symbol.iterator](): Iterator<Element>
 ```
 
-- [Source · sdk/nodejs/src/element.ts:48](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L48)
+- [Source · sdk/nodejs/src/element.ts:48](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L48)
 
 <a id="errors"></a>
 

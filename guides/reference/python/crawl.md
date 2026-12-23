@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class Crawl
 ```
 
-- [sdk/python/crawlingo/crawl.py:56](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L56)
+- [sdk/python/crawlingo/crawl.py:56](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L56)
 
 <a id="members"></a>
 
@@ -91,7 +91,7 @@ def __init__(self, start_url: str, session: Optional[Session]=None, _core_crawl=
 | session | Optional[Session] | Default: None | Shared request state. Omit only where the signature provides a default. |
 | _core_crawl | Not annotated | Default: None | Optional native crawl handle; normally supplied by the resumable factory. |
 
-- [Source · sdk/python/crawlingo/crawl.py:60](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L60)
+- [Source · sdk/python/crawlingo/crawl.py:60](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L60)
 
 <a id="resumable"></a>
 
@@ -113,7 +113,7 @@ def resumable(cls, start_url: str, path: str, session: Optional[Session]=None) -
 | path | str | Required | Filesystem path relative to the process working directory unless absolute. |
 | session | Optional[Session] | Default: None | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/python/crawlingo/crawl.py:71](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L71)
+- [Source · sdk/python/crawlingo/crawl.py:71](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L71)
 
 <a id="follow"></a>
 
@@ -133,7 +133,7 @@ def follow(self, selector: str) -> 'Crawl'
 | --- | --- | --- | --- |
 | selector | str | Required | Selector evaluated against the fetched DOM. |
 
-- [Source · sdk/python/crawlingo/crawl.py:83](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L83)
+- [Source · sdk/python/crawlingo/crawl.py:83](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L83)
 
 <a id="with-pagination"></a>
 
@@ -153,7 +153,7 @@ def with_pagination(self, config: PaginationConfig) -> 'Crawl'
 | --- | --- | --- | --- |
 | config | PaginationConfig | Required | Configuration object; see the linked job or pagination reference. |
 
-- [Source · sdk/python/crawlingo/crawl.py:91](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L91)
+- [Source · sdk/python/crawlingo/crawl.py:91](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L91)
 
 <a id="limit"></a>
 
@@ -173,7 +173,7 @@ def limit(self, pages: int) -> 'Crawl'
 | --- | --- | --- | --- |
 | pages | int | Required | Maximum downstream crawl pages. |
 
-- [Source · sdk/python/crawlingo/crawl.py:99](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L99)
+- [Source · sdk/python/crawlingo/crawl.py:99](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L99)
 
 <a id="depth"></a>
 
@@ -193,7 +193,7 @@ def depth(self, max_depth: int) -> 'Crawl'
 | --- | --- | --- | --- |
 | max_depth | int | Required | Maximum sitemap nesting or crawl depth, according to the API. |
 
-- [Source · sdk/python/crawlingo/crawl.py:107](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L107)
+- [Source · sdk/python/crawlingo/crawl.py:107](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L107)
 
 <a id="field"></a>
 
@@ -217,7 +217,7 @@ def field(self, name: str, selector: str, selector_type: str='css', default: Opt
 | default | Optional[str] | Default: None | Fallback field value when extraction is empty. |
 | extract_type | str | Default: 'text' | Extraction transformation such as text, price, datetime, url or attr:name, where supported. |
 
-- [Source · sdk/python/crawlingo/crawl.py:115](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L115)
+- [Source · sdk/python/crawlingo/crawl.py:115](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L115)
 
 <a id="auto-match"></a>
 
@@ -237,7 +237,7 @@ def auto_match(self, enabled: bool) -> 'Crawl'
 | --- | --- | --- | --- |
 | enabled | bool | Required | Enable or disable this behavior. |
 
-- [Source · sdk/python/crawlingo/crawl.py:136](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L136)
+- [Source · sdk/python/crawlingo/crawl.py:136](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L136)
 
 <a id="concurrency"></a>
 
@@ -257,7 +257,7 @@ def concurrency(self, n: int) -> 'Crawl'
 | --- | --- | --- | --- |
 | n | int | Required | Count or index; see the method description. |
 
-- [Source · sdk/python/crawlingo/crawl.py:141](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L141)
+- [Source · sdk/python/crawlingo/crawl.py:141](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L141)
 
 <a id="delay"></a>
 
@@ -277,7 +277,7 @@ def delay(self, seconds: float) -> 'Crawl'
 | --- | --- | --- | --- |
 | seconds | float | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/python/crawlingo/crawl.py:149](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L149)
+- [Source · sdk/python/crawlingo/crawl.py:149](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L149)
 
 <a id="browser"></a>
 
@@ -297,7 +297,7 @@ def browser(self, enabled: bool=True) -> 'Crawl'
 | --- | --- | --- | --- |
 | enabled | bool | Default: True | Enable or disable this behavior. |
 
-- [Source · sdk/python/crawlingo/crawl.py:157](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L157)
+- [Source · sdk/python/crawlingo/crawl.py:157](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L157)
 
 <a id="respect-robots"></a>
 
@@ -317,7 +317,7 @@ def respect_robots(self, enabled: bool) -> 'Crawl'
 | --- | --- | --- | --- |
 | enabled | bool | Required | Enable or disable this behavior. |
 
-- [Source · sdk/python/crawlingo/crawl.py:181](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L181)
+- [Source · sdk/python/crawlingo/crawl.py:181](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L181)
 
 <a id="cancel"></a>
 
@@ -333,7 +333,7 @@ Returns / value: Not annotated; see behavior notes.
 def cancel(self)
 ```
 
-- [Source · sdk/python/crawlingo/crawl.py:189](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L189)
+- [Source · sdk/python/crawlingo/crawl.py:189](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L189)
 
 <a id="webhook"></a>
 
@@ -355,7 +355,7 @@ def webhook(self, url: str) -> 'Crawl'
 | --- | --- | --- | --- |
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/python/crawlingo/crawl.py:196](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L196)
+- [Source · sdk/python/crawlingo/crawl.py:196](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L196)
 
 <a id="schedule"></a>
 
@@ -377,7 +377,7 @@ def schedule(self, interval_seconds: int)
 | --- | --- | --- | --- |
 | interval_seconds | int | Required | Repeat interval in seconds. See lifecycle restrictions before scheduling. |
 
-- [Source · sdk/python/crawlingo/crawl.py:204](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L204)
+- [Source · sdk/python/crawlingo/crawl.py:204](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L204)
 
 <a id="build"></a>
 
@@ -393,7 +393,7 @@ Returns / value: CrawlResults.
 def build(self) -> CrawlResults
 ```
 
-- [Source · sdk/python/crawlingo/crawl.py:213](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L213)
+- [Source · sdk/python/crawlingo/crawl.py:213](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L213)
 
 <a id="errors"></a>
 

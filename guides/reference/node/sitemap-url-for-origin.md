@@ -25,7 +25,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 sitemapUrlForOrigin(origin: string): string
 ```
 
-- [sdk/nodejs/src/sitemap.ts:21](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L21)
+- [sdk/nodejs/src/sitemap.ts:21](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L21)
 
 <a id="members"></a>
 
@@ -55,7 +55,7 @@ sitemapUrlForOrigin(origin: string): string
 | --- | --- | --- | --- |
 | origin | string | Required | Site origin used to construct the canonical /sitemap.xml URL. |
 
-- [Source · sdk/nodejs/src/sitemap.ts:21](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L21)
+- [Source · sdk/nodejs/src/sitemap.ts:21](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L21)
 
 <a id="errors"></a>
 

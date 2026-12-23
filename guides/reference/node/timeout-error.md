@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class TimeoutError extends CrawlingoError
 ```
 
-- [sdk/nodejs/src/errors.ts:40](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L40)
+- [sdk/nodejs/src/errors.ts:40](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L40)
 
 <a id="catch"></a>
 
@@ -69,7 +69,7 @@ Returns / value: "TIMEOUT".
 static readonly defaultCode = 'TIMEOUT';
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:40](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L40)
+- [Source · sdk/nodejs/src/errors.ts:40](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L40)
 
 <a id="errors"></a>
 

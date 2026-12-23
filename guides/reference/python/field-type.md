@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class FieldType(Enum)
 ```
 
-- [sdk/python/crawlingo/schema.py:5](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L5)
+- [sdk/python/crawlingo/schema.py:5](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L5)
 
 <a id="members"></a>
 
@@ -59,7 +59,7 @@ Returns / value: FieldType.
 String = _CoreFieldType.String
 ```
 
-- [Source · sdk/python/crawlingo/schema.py:7](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L7)
+- [Source · sdk/python/crawlingo/schema.py:7](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L7)
 
 <a id="integer"></a>
 
@@ -75,7 +75,7 @@ Returns / value: FieldType.
 Integer = _CoreFieldType.Integer
 ```
 
-- [Source · sdk/python/crawlingo/schema.py:8](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L8)
+- [Source · sdk/python/crawlingo/schema.py:8](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L8)
 
 <a id="float"></a>
 
@@ -91,7 +91,7 @@ Returns / value: FieldType.
 Float = _CoreFieldType.Float
 ```
 
-- [Source · sdk/python/crawlingo/schema.py:9](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L9)
+- [Source · sdk/python/crawlingo/schema.py:9](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L9)
 
 <a id="boolean"></a>
 
@@ -107,7 +107,7 @@ Returns / value: FieldType.
 Boolean = _CoreFieldType.Boolean
 ```
 
-- [Source · sdk/python/crawlingo/schema.py:10](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L10)
+- [Source · sdk/python/crawlingo/schema.py:10](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L10)
 
 <a id="errors"></a>
 

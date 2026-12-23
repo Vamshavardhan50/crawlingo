@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class DatasetSchema
 ```
 
-- [sdk/python/crawlingo/schema.py:31](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L31)
+- [sdk/python/crawlingo/schema.py:31](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L31)
 
 <a id="example"></a>
 
@@ -75,7 +75,7 @@ def __init__(self, _core_schema=None)
 | --- | --- | --- | --- |
 | _core_schema | Not annotated | Default: None | Optional native schema handle; omit to create an empty schema. |
 
-- [Source · sdk/python/crawlingo/schema.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L33)
+- [Source · sdk/python/crawlingo/schema.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L33)
 
 <a id="add-field"></a>
 
@@ -97,7 +97,7 @@ def add_field(self, name: str, field_type: FieldType, required: bool) -> 'Datase
 | field_type | FieldType | Required | A FieldType enum member. |
 | required | bool | Required | Whether an empty or missing field is rejected. |
 
-- [Source · sdk/python/crawlingo/schema.py:36](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L36)
+- [Source · sdk/python/crawlingo/schema.py:36](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L36)
 
 <a id="validate"></a>
 
@@ -117,7 +117,7 @@ def validate(self, record: Dict[str, str]) -> Dict[str, str]
 | --- | --- | --- | --- |
 | record | Dict[str, str] | Required | String-valued field map to validate. |
 
-- [Source · sdk/python/crawlingo/schema.py:41](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/schema.py#L41)
+- [Source · sdk/python/crawlingo/schema.py:41](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/schema.py#L41)
 
 <a id="errors"></a>
 

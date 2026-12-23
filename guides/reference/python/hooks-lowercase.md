@@ -25,7 +25,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 def lowercase(val: str) -> str
 ```
 
-- [sdk/python/crawlingo/hooks.py:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/hooks.py#L14)
+- [sdk/python/crawlingo/hooks.py:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/hooks.py#L14)
 
 <a id="members"></a>
 
@@ -55,7 +55,7 @@ def lowercase(val: str) -> str
 | --- | --- | --- | --- |
 | val | str | Required | Extracted string to clean or transform. |
 
-- [Source · sdk/python/crawlingo/hooks.py:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/hooks.py#L14)
+- [Source · sdk/python/crawlingo/hooks.py:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/hooks.py#L14)
 
 <a id="errors"></a>
 

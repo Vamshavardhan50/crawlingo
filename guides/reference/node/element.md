@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class Element
 ```
 
-- [sdk/nodejs/src/element.ts:3](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L3)
+- [sdk/nodejs/src/element.ts:3](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L3)
 
 <a id="example"></a>
 
@@ -76,7 +76,7 @@ constructor(inner: JsElement): Element
 | --- | --- | --- | --- |
 | inner | JsElement | Required | Existing native handle for wrapper interop; not a URL or plain data object. |
 
-- [Source · sdk/nodejs/src/element.ts:4](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L4)
+- [Source · sdk/nodejs/src/element.ts:4](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L4)
 
 <a id="text"></a>
 
@@ -92,7 +92,7 @@ Returns / value: string.
 text: string
 ```
 
-- [Source · sdk/nodejs/src/element.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L6)
+- [Source · sdk/nodejs/src/element.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L6)
 
 <a id="html"></a>
 
@@ -108,7 +108,7 @@ Returns / value: string.
 html: string
 ```
 
-- [Source · sdk/nodejs/src/element.ts:10](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L10)
+- [Source · sdk/nodejs/src/element.ts:10](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L10)
 
 <a id="attr"></a>
 
@@ -128,7 +128,7 @@ attr(name: string): string | null
 | --- | --- | --- | --- |
 | name | string | Required | Field, header or attribute name for this operation. |
 
-- [Source · sdk/nodejs/src/element.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/element.ts#L14)
+- [Source · sdk/nodejs/src/element.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/element.ts#L14)
 
 <a id="errors"></a>
 

@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class DatasetResult
 ```
 
-- [sdk/python/crawlingo/dataset.py:118](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L118)
+- [sdk/python/crawlingo/dataset.py:118](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L118)
 
 <a id="members"></a>
 
@@ -71,7 +71,7 @@ def __init__(self, core_result: _CoreDatasetResult)
 | --- | --- | --- | --- |
 | core_result | _CoreDatasetResult | Required | Native result handle produced by the engine. |
 
-- [Source · sdk/python/crawlingo/dataset.py:122](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L122)
+- [Source · sdk/python/crawlingo/dataset.py:122](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L122)
 
 <a id="to-json"></a>
 
@@ -91,7 +91,7 @@ def to_json(self, path: str)
 | --- | --- | --- | --- |
 | path | str | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/python/crawlingo/dataset.py:125](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L125)
+- [Source · sdk/python/crawlingo/dataset.py:125](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L125)
 
 <a id="to-csv"></a>
 
@@ -111,7 +111,7 @@ def to_csv(self, path: str)
 | --- | --- | --- | --- |
 | path | str | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/python/crawlingo/dataset.py:132](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L132)
+- [Source · sdk/python/crawlingo/dataset.py:132](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L132)
 
 <a id="to-parquet"></a>
 
@@ -131,7 +131,7 @@ def to_parquet(self, path: str)
 | --- | --- | --- | --- |
 | path | str | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/python/crawlingo/dataset.py:139](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L139)
+- [Source · sdk/python/crawlingo/dataset.py:139](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L139)
 
 <a id="to-dict"></a>
 
@@ -147,7 +147,7 @@ Returns / value: dict.
 def to_dict(self) -> dict
 ```
 
-- [Source · sdk/python/crawlingo/dataset.py:146](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L146)
+- [Source · sdk/python/crawlingo/dataset.py:146](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L146)
 
 <a id="df"></a>
 
@@ -163,7 +163,7 @@ Returns / value: Not annotated; see behavior notes.
 def df(self)
 ```
 
-- [Source · sdk/python/crawlingo/dataset.py:153](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L153)
+- [Source · sdk/python/crawlingo/dataset.py:153](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L153)
 
 <a id="getitem"></a>
 
@@ -183,7 +183,7 @@ def __getitem__(self, key: str) -> str
 | --- | --- | --- | --- |
 | key | str | Required | Field-map key or extraction field name. |
 
-- [Source · sdk/python/crawlingo/dataset.py:158](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L158)
+- [Source · sdk/python/crawlingo/dataset.py:158](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L158)
 
 <a id="repr"></a>
 
@@ -199,7 +199,7 @@ Returns / value: str.
 def __repr__(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/dataset.py:161](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset.py#L161)
+- [Source · sdk/python/crawlingo/dataset.py:161](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset.py#L161)
 
 <a id="errors"></a>
 

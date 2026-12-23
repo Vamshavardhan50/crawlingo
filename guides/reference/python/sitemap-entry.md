@@ -26,7 +26,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class SitemapEntry
 ```
 
-- [sdk/python/crawlingo/sitemap.py:16](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L16)
+- [sdk/python/crawlingo/sitemap.py:16](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L16)
 
 <a id="members"></a>
 
@@ -69,7 +69,7 @@ def __init__(self, loc: str, lastmod: Optional[str]=None, changefreq: Optional[s
 | changefreq | Optional[str] | Default: None | Optional advisory update-frequency string. |
 | priority | Optional[str] | Default: None | Optional original priority string; not a numeric validation guarantee. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:21](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L21)
+- [Source · sdk/python/crawlingo/sitemap.py:21](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L21)
 
 <a id="loc"></a>
 
@@ -85,7 +85,7 @@ Returns / value: str.
 loc: str
 ```
 
-- [Source · sdk/python/crawlingo/sitemap.py:28](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L28)
+- [Source · sdk/python/crawlingo/sitemap.py:28](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L28)
 
 <a id="lastmod"></a>
 
@@ -101,7 +101,7 @@ Returns / value: Optional[str].
 lastmod: Optional[str]
 ```
 
-- [Source · sdk/python/crawlingo/sitemap.py:29](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L29)
+- [Source · sdk/python/crawlingo/sitemap.py:29](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L29)
 
 <a id="changefreq"></a>
 
@@ -117,7 +117,7 @@ Returns / value: Optional[str].
 changefreq: Optional[str]
 ```
 
-- [Source · sdk/python/crawlingo/sitemap.py:30](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L30)
+- [Source · sdk/python/crawlingo/sitemap.py:30](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L30)
 
 <a id="priority"></a>
 
@@ -133,7 +133,7 @@ Returns / value: Optional[str].
 priority: Optional[str]
 ```
 
-- [Source · sdk/python/crawlingo/sitemap.py:31](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L31)
+- [Source · sdk/python/crawlingo/sitemap.py:31](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L31)
 
 <a id="repr"></a>
 
@@ -149,7 +149,7 @@ Returns / value: str.
 def __repr__(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/sitemap.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L33)
+- [Source · sdk/python/crawlingo/sitemap.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L33)
 
 <a id="errors"></a>
 

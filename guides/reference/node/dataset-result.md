@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class DatasetResult
 ```
 
-- [sdk/nodejs/src/dataset.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L7)
+- [sdk/nodejs/src/dataset.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L7)
 
 <a id="members"></a>
 
@@ -65,7 +65,7 @@ constructor(inner: JsDatasetResult): DatasetResult
 | --- | --- | --- | --- |
 | inner | JsDatasetResult | Required | Existing native handle for wrapper interop; not a URL or plain data object. |
 
-- [Source · sdk/nodejs/src/dataset.ts:8](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L8)
+- [Source · sdk/nodejs/src/dataset.ts:8](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L8)
 
 <a id="to-dict"></a>
 
@@ -81,7 +81,7 @@ Returns / value: Record<string, string>.
 toDict(): Record<string, string>
 ```
 
-- [Source · sdk/nodejs/src/dataset.ts:10](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L10)
+- [Source · sdk/nodejs/src/dataset.ts:10](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L10)
 
 <a id="to-json"></a>
 
@@ -101,7 +101,7 @@ toJson(path: string): Promise<void>
 | --- | --- | --- | --- |
 | path | string | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/nodejs/src/dataset.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L14)
+- [Source · sdk/nodejs/src/dataset.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L14)
 
 <a id="to-csv"></a>
 
@@ -121,7 +121,7 @@ toCsv(path: string): Promise<void>
 | --- | --- | --- | --- |
 | path | string | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/nodejs/src/dataset.ts:18](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L18)
+- [Source · sdk/nodejs/src/dataset.ts:18](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L18)
 
 <a id="to-parquet"></a>
 
@@ -141,7 +141,7 @@ toParquet(path: string): Promise<void>
 | --- | --- | --- | --- |
 | path | string | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/nodejs/src/dataset.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L22)
+- [Source · sdk/nodejs/src/dataset.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L22)
 
 <a id="errors"></a>
 

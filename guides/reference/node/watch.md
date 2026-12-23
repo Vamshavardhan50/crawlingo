@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class Watch
 ```
 
-- [sdk/nodejs/src/watch.ts:13](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/watch.ts#L13)
+- [sdk/nodejs/src/watch.ts:13](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/watch.ts#L13)
 
 <a id="example"></a>
 
@@ -86,7 +86,7 @@ constructor(url: string, session?: Session): Watch
 | url | string | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 | session | Session \| undefined | Optional | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/nodejs/src/watch.ts:16](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/watch.ts#L16)
+- [Source · sdk/nodejs/src/watch.ts:16](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/watch.ts#L16)
 
 <a id="field"></a>
 
@@ -108,7 +108,7 @@ field(name: string, selector: string, options?: { selectorType?: "css" | "xpath"
 | selector | string | Required | Selector evaluated against the fetched DOM. |
 | options | { selectorType?: "css" \| "xpath"; defaultVal?: string; } \| undefined | Optional | Optional settings object. Its inline signature lists the accepted keys and types. |
 
-- [Source · sdk/nodejs/src/watch.ts:21](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/watch.ts#L21)
+- [Source · sdk/nodejs/src/watch.ts:21](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/watch.ts#L21)
 
 <a id="interval"></a>
 
@@ -128,7 +128,7 @@ interval(seconds: number): this
 | --- | --- | --- | --- |
 | seconds | number | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/nodejs/src/watch.ts:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/watch.ts#L33)
+- [Source · sdk/nodejs/src/watch.ts:33](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/watch.ts#L33)
 
 <a id="run"></a>
 
@@ -148,7 +148,7 @@ run(callback: (err: Error | null, event: WatchChangeEvent) => void): void
 | --- | --- | --- | --- |
 | callback | (err: Error \| null, event: WatchChangeEvent) => void | Required | Application callback; check errors before consuming results. |
 
-- [Source · sdk/nodejs/src/watch.ts:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/watch.ts#L38)
+- [Source · sdk/nodejs/src/watch.ts:38](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/watch.ts#L38)
 
 <a id="stop"></a>
 
@@ -164,7 +164,7 @@ Returns / value: void.
 stop(): void
 ```
 
-- [Source · sdk/nodejs/src/watch.ts:54](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/watch.ts#L54)
+- [Source · sdk/nodejs/src/watch.ts:54](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/watch.ts#L54)
 
 <a id="errors"></a>
 

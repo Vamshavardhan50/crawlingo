@@ -32,7 +32,7 @@ export enum FieldType {
 }
 ```
 
-- [sdk/nodejs/src/schema.ts:4](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L4)
+- [sdk/nodejs/src/schema.ts:4](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L4)
 
 <a id="members"></a>
 
@@ -64,7 +64,7 @@ Returns / value: FieldType.String.
 String = 0
 ```
 
-- [Source · sdk/nodejs/src/schema.ts:5](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L5)
+- [Source · sdk/nodejs/src/schema.ts:5](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L5)
 
 <a id="integer"></a>
 
@@ -80,7 +80,7 @@ Returns / value: FieldType.Integer.
 Integer = 1
 ```
 
-- [Source · sdk/nodejs/src/schema.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L6)
+- [Source · sdk/nodejs/src/schema.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L6)
 
 <a id="float"></a>
 
@@ -96,7 +96,7 @@ Returns / value: FieldType.Float.
 Float = 2
 ```
 
-- [Source · sdk/nodejs/src/schema.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L7)
+- [Source · sdk/nodejs/src/schema.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L7)
 
 <a id="boolean"></a>
 
@@ -112,7 +112,7 @@ Returns / value: FieldType.Boolean.
 Boolean = 3
 ```
 
-- [Source · sdk/nodejs/src/schema.ts:8](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L8)
+- [Source · sdk/nodejs/src/schema.ts:8](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L8)
 
 <a id="errors"></a>
 

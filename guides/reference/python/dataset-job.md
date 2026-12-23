@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class DatasetJob
 ```
 
-- [sdk/python/crawlingo/dataset_job.py:9](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset_job.py#L9)
+- [sdk/python/crawlingo/dataset_job.py:9](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset_job.py#L9)
 
 <a id="example"></a>
 
@@ -85,7 +85,7 @@ def __init__(self, config: dict, session: Optional[Session]=None)
 | config | dict | Required | Configuration object; see the linked job or pagination reference. |
 | session | Optional[Session] | Default: None | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/python/crawlingo/dataset_job.py:10](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset_job.py#L10)
+- [Source · sdk/python/crawlingo/dataset_job.py:10](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset_job.py#L10)
 
 <a id="run"></a>
 
@@ -101,7 +101,7 @@ Returns / value: dict.
 def run(self) -> dict
 ```
 
-- [Source · sdk/python/crawlingo/dataset_job.py:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset_job.py#L14)
+- [Source · sdk/python/crawlingo/dataset_job.py:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset_job.py#L14)
 
 <a id="run-async"></a>
 
@@ -117,7 +117,7 @@ Returns / value: dict.
 async def run_async(self) -> dict
 ```
 
-- [Source · sdk/python/crawlingo/dataset_job.py:18](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset_job.py#L18)
+- [Source · sdk/python/crawlingo/dataset_job.py:18](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset_job.py#L18)
 
 <a id="cancel"></a>
 
@@ -133,7 +133,7 @@ Returns / value: None.
 def cancel(self) -> None
 ```
 
-- [Source · sdk/python/crawlingo/dataset_job.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/dataset_job.py#L33)
+- [Source · sdk/python/crawlingo/dataset_job.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/dataset_job.py#L33)
 
 <a id="errors"></a>
 

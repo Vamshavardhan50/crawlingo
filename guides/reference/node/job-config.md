@@ -45,7 +45,7 @@ export interface JobConfig {
 }
 ```
 
-- [sdk/nodejs/src/dataset-job.ts:17](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L17)
+- [sdk/nodejs/src/dataset-job.ts:17](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L17)
 
 <a id="members"></a>
 
@@ -105,7 +105,7 @@ Returns / value: string.
 urls_file: string;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:18](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L18)
+- [Source · sdk/nodejs/src/dataset-job.ts:18](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L18)
 
 <a id="output-dir"></a>
 
@@ -121,7 +121,7 @@ Returns / value: string.
 output_dir: string;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:19](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L19)
+- [Source · sdk/nodejs/src/dataset-job.ts:19](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L19)
 
 <a id="fields"></a>
 
@@ -137,7 +137,7 @@ Returns / value: JobField[].
 fields: JobField[];
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:20](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L20)
+- [Source · sdk/nodejs/src/dataset-job.ts:20](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L20)
 
 <a id="row-selector"></a>
 
@@ -153,7 +153,7 @@ Returns / value: string | undefined.
 row_selector?: string;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:21](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L21)
+- [Source · sdk/nodejs/src/dataset-job.ts:21](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L21)
 
 <a id="concurrency"></a>
 
@@ -169,7 +169,7 @@ Returns / value: number | undefined.
 concurrency?: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L22)
+- [Source · sdk/nodejs/src/dataset-job.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L22)
 
 <a id="checkpoint-pages"></a>
 
@@ -185,7 +185,7 @@ Returns / value: number | undefined.
 checkpoint_pages?: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:23](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L23)
+- [Source · sdk/nodejs/src/dataset-job.ts:23](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L23)
 
 <a id="checkpoint-bytes"></a>
 
@@ -201,7 +201,7 @@ Returns / value: number | undefined.
 checkpoint_bytes?: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:24](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L24)
+- [Source · sdk/nodejs/src/dataset-job.ts:24](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L24)
 
 <a id="max-response-bytes"></a>
 
@@ -217,7 +217,7 @@ Returns / value: number | undefined.
 max_response_bytes?: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:25](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L25)
+- [Source · sdk/nodejs/src/dataset-job.ts:25](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L25)
 
 <a id="max-records-per-page"></a>
 
@@ -233,7 +233,7 @@ Returns / value: number | undefined.
 max_records_per_page?: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:26](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L26)
+- [Source · sdk/nodejs/src/dataset-job.ts:26](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L26)
 
 <a id="max-record-bytes"></a>
 
@@ -249,7 +249,7 @@ Returns / value: number | undefined.
 max_record_bytes?: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:27](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L27)
+- [Source · sdk/nodejs/src/dataset-job.ts:27](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L27)
 
 <a id="deduplicate"></a>
 
@@ -265,7 +265,7 @@ Returns / value: boolean | undefined.
 deduplicate?: boolean;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:28](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L28)
+- [Source · sdk/nodejs/src/dataset-job.ts:28](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L28)
 
 <a id="dedup-fields"></a>
 
@@ -281,7 +281,7 @@ Returns / value: string[] | undefined.
 dedup_fields?: string[];
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:29](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L29)
+- [Source · sdk/nodejs/src/dataset-job.ts:29](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L29)
 
 <a id="respect-robots"></a>
 
@@ -297,7 +297,7 @@ Returns / value: boolean | undefined.
 respect_robots?: boolean;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:30](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L30)
+- [Source · sdk/nodejs/src/dataset-job.ts:30](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L30)
 
 <a id="browser-fallback"></a>
 
@@ -313,7 +313,7 @@ Returns / value: boolean | undefined.
 browser_fallback?: boolean;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:31](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L31)
+- [Source · sdk/nodejs/src/dataset-job.ts:31](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L31)
 
 <a id="browser-render"></a>
 
@@ -329,7 +329,7 @@ Returns / value: boolean | undefined.
 browser_render?: boolean;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:32](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L32)
+- [Source · sdk/nodejs/src/dataset-job.ts:32](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L32)
 
 <a id="browser-wait-ms"></a>
 
@@ -345,7 +345,7 @@ Returns / value: number | undefined.
 browser_wait_ms?: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L33)
+- [Source · sdk/nodejs/src/dataset-job.ts:33](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L33)
 
 <a id="browser-concurrency"></a>
 
@@ -361,7 +361,7 @@ Returns / value: number | undefined.
 browser_concurrency?: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:34](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L34)
+- [Source · sdk/nodejs/src/dataset-job.ts:34](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L34)
 
 <a id="format"></a>
 
@@ -377,7 +377,7 @@ Returns / value: "jsonl" | "csv" | undefined.
 format?: 'jsonl' | 'csv';
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:35](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L35)
+- [Source · sdk/nodejs/src/dataset-job.ts:35](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L35)
 
 <a id="errors"></a>
 

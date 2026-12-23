@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class AutoMatchFailed extends CrawlingoError
 ```
 
-- [sdk/nodejs/src/errors.ts:39](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L39)
+- [sdk/nodejs/src/errors.ts:39](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L39)
 
 <a id="catch"></a>
 
@@ -69,7 +69,7 @@ Returns / value: "AUTO_MATCH_FAILED".
 static readonly defaultCode = 'AUTO_MATCH_FAILED';
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:39](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L39)
+- [Source · sdk/nodejs/src/errors.ts:39](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L39)
 
 <a id="errors"></a>
 

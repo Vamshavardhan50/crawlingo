@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class Page
 ```
 
-- [sdk/nodejs/src/page.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L6)
+- [sdk/nodejs/src/page.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L6)
 
 <a id="example"></a>
 
@@ -102,7 +102,7 @@ constructor(nativePage: JsPage): Page
 | --- | --- | --- | --- |
 | nativePage | JsPage | Required | Existing native page handle; applications should normally call Page.create. |
 
-- [Source · sdk/nodejs/src/page.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L7)
+- [Source · sdk/nodejs/src/page.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L7)
 
 <a id="create"></a>
 
@@ -123,7 +123,7 @@ create(url: string, options?: { autoMatch?: boolean; timeout?: number; headers?:
 | url | string | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 | options | { autoMatch?: boolean; timeout?: number; headers?: Record<string, string>; cookies?: Record<string, string>; proxy?: string; browserProfile?: string; session?: Session; } \| undefined | Optional | Optional settings object. Its inline signature lists the accepted keys and types. |
 
-- [Source · sdk/nodejs/src/page.ts:12](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L12)
+- [Source · sdk/nodejs/src/page.ts:12](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L12)
 
 <a id="url"></a>
 
@@ -139,7 +139,7 @@ Returns / value: string.
 url: string
 ```
 
-- [Source · sdk/nodejs/src/page.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L37)
+- [Source · sdk/nodejs/src/page.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L37)
 
 <a id="status"></a>
 
@@ -155,7 +155,7 @@ Returns / value: number.
 status: number
 ```
 
-- [Source · sdk/nodejs/src/page.ts:41](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L41)
+- [Source · sdk/nodejs/src/page.ts:41](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L41)
 
 <a id="html"></a>
 
@@ -171,7 +171,7 @@ Returns / value: string.
 html: string
 ```
 
-- [Source · sdk/nodejs/src/page.ts:45](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L45)
+- [Source · sdk/nodejs/src/page.ts:45](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L45)
 
 <a id="title"></a>
 
@@ -187,7 +187,7 @@ Returns / value: string.
 title(): string
 ```
 
-- [Source · sdk/nodejs/src/page.ts:49](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L49)
+- [Source · sdk/nodejs/src/page.ts:49](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L49)
 
 <a id="css"></a>
 
@@ -207,7 +207,7 @@ css(selector: string): ElementCollection
 | --- | --- | --- | --- |
 | selector | string | Required | Selector evaluated against the fetched DOM. |
 
-- [Source · sdk/nodejs/src/page.ts:53](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L53)
+- [Source · sdk/nodejs/src/page.ts:53](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L53)
 
 <a id="xpath"></a>
 
@@ -227,7 +227,7 @@ xpath(query: string): ElementCollection
 | --- | --- | --- | --- |
 | query | string | Required | Supported XPath expression. |
 
-- [Source · sdk/nodejs/src/page.ts:57](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L57)
+- [Source · sdk/nodejs/src/page.ts:57](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L57)
 
 <a id="find-text"></a>
 
@@ -247,7 +247,7 @@ findText(text: string): ElementCollection
 | --- | --- | --- | --- |
 | text | string | Required | Text anchor used for matching. |
 
-- [Source · sdk/nodejs/src/page.ts:61](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L61)
+- [Source · sdk/nodejs/src/page.ts:61](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L61)
 
 <a id="after-text"></a>
 
@@ -267,7 +267,7 @@ afterText(text: string): ElementCollection
 | --- | --- | --- | --- |
 | text | string | Required | Text anchor used for matching. |
 
-- [Source · sdk/nodejs/src/page.ts:65](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L65)
+- [Source · sdk/nodejs/src/page.ts:65](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L65)
 
 <a id="before-text"></a>
 
@@ -287,7 +287,7 @@ beforeText(text: string): ElementCollection
 | --- | --- | --- | --- |
 | text | string | Required | Text anchor used for matching. |
 
-- [Source · sdk/nodejs/src/page.ts:69](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L69)
+- [Source · sdk/nodejs/src/page.ts:69](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L69)
 
 <a id="regex"></a>
 
@@ -307,7 +307,7 @@ regex(pattern: string): ElementCollection
 | --- | --- | --- | --- |
 | pattern | string | Required | Rust regular expression. |
 
-- [Source · sdk/nodejs/src/page.ts:73](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L73)
+- [Source · sdk/nodejs/src/page.ts:73](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L73)
 
 <a id="native-page"></a>
 
@@ -323,7 +323,7 @@ Returns / value: JsPage.
 public readonly nativePage: JsPage
 ```
 
-- [Source · sdk/nodejs/src/page.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/page.ts#L7)
+- [Source · sdk/nodejs/src/page.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/page.ts#L7)
 
 <a id="errors"></a>
 

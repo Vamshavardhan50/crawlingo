@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class DnsError(CrawlingoError)
 ```
 
-- [sdk/python/crawlingo/exceptions.py:37](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/exceptions.py#L37)
+- [sdk/python/crawlingo/exceptions.py:37](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/exceptions.py#L37)
 
 <a id="catch"></a>
 

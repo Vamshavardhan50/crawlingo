@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class Watch
 ```
 
-- [sdk/python/crawlingo/watch.py:6](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L6)
+- [sdk/python/crawlingo/watch.py:6](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L6)
 
 <a id="example"></a>
 
@@ -100,7 +100,7 @@ def __init__(self, url: str, session: Optional[Session]=None)
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 | session | Optional[Session] | Default: None | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/python/crawlingo/watch.py:10](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L10)
+- [Source · sdk/python/crawlingo/watch.py:10](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L10)
 
 <a id="field"></a>
 
@@ -124,7 +124,7 @@ def field(self, name: str, selector: str, selector_type: str='css', transform: O
 | transform | Optional[Callable[[str], str]] | Default: None | Python callback applied to the extracted string; application exceptions propagate. |
 | default | Optional[str] | Default: None | Fallback field value when extraction is empty. |
 
-- [Source · sdk/python/crawlingo/watch.py:17](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L17)
+- [Source · sdk/python/crawlingo/watch.py:17](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L17)
 
 <a id="interval"></a>
 
@@ -144,7 +144,7 @@ def interval(self, seconds: int) -> 'Watch'
 | --- | --- | --- | --- |
 | seconds | int | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/python/crawlingo/watch.py:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L38)
+- [Source · sdk/python/crawlingo/watch.py:38](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L38)
 
 <a id="auto-match"></a>
 
@@ -164,7 +164,7 @@ def auto_match(self, enabled: bool) -> 'Watch'
 | --- | --- | --- | --- |
 | enabled | bool | Required | Enable or disable this behavior. |
 
-- [Source · sdk/python/crawlingo/watch.py:46](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L46)
+- [Source · sdk/python/crawlingo/watch.py:46](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L46)
 
 <a id="on-change"></a>
 
@@ -184,7 +184,7 @@ def on_change(self, fn: Callable) -> 'Watch'
 | --- | --- | --- | --- |
 | fn | Callable | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/watch.py:51](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L51)
+- [Source · sdk/python/crawlingo/watch.py:51](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L51)
 
 <a id="on-price-change"></a>
 
@@ -204,7 +204,7 @@ def on_price_change(self, fn: Callable) -> 'Watch'
 | --- | --- | --- | --- |
 | fn | Callable | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/watch.py:59](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L59)
+- [Source · sdk/python/crawlingo/watch.py:59](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L59)
 
 <a id="on-stock-change"></a>
 
@@ -224,7 +224,7 @@ def on_stock_change(self, fn: Callable) -> 'Watch'
 | --- | --- | --- | --- |
 | fn | Callable | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/watch.py:67](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L67)
+- [Source · sdk/python/crawlingo/watch.py:67](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L67)
 
 <a id="on-element-added"></a>
 
@@ -244,7 +244,7 @@ def on_element_added(self, fn: Callable) -> 'Watch'
 | --- | --- | --- | --- |
 | fn | Callable | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/watch.py:75](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L75)
+- [Source · sdk/python/crawlingo/watch.py:75](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L75)
 
 <a id="on-element-removed"></a>
 
@@ -264,7 +264,7 @@ def on_element_removed(self, fn: Callable) -> 'Watch'
 | --- | --- | --- | --- |
 | fn | Callable | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/watch.py:83](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L83)
+- [Source · sdk/python/crawlingo/watch.py:83](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L83)
 
 <a id="run"></a>
 
@@ -280,7 +280,7 @@ Returns / value: Not annotated; see behavior notes.
 def run(self)
 ```
 
-- [Source · sdk/python/crawlingo/watch.py:91](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L91)
+- [Source · sdk/python/crawlingo/watch.py:91](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L91)
 
 <a id="run-async"></a>
 
@@ -296,7 +296,7 @@ Returns / value: Not annotated; see behavior notes.
 async def run_async(self)
 ```
 
-- [Source · sdk/python/crawlingo/watch.py:98](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L98)
+- [Source · sdk/python/crawlingo/watch.py:98](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L98)
 
 <a id="stop"></a>
 
@@ -312,7 +312,7 @@ Returns / value: Not annotated; see behavior notes.
 def stop(self)
 ```
 
-- [Source · sdk/python/crawlingo/watch.py:104](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/watch.py#L104)
+- [Source · sdk/python/crawlingo/watch.py:104](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/watch.py#L104)
 
 <a id="errors"></a>
 

@@ -31,7 +31,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class Session
 ```
 
-- [sdk/nodejs/src/session.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L14)
+- [sdk/nodejs/src/session.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L14)
 
 <a id="example"></a>
 
@@ -132,7 +132,7 @@ Returns / value: JsSession.
 public readonly inner: JsSession;
 ```
 
-- [Source · sdk/nodejs/src/session.ts:15](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L15)
+- [Source · sdk/nodejs/src/session.ts:15](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L15)
 
 <a id="constructor"></a>
 
@@ -152,7 +152,7 @@ constructor(inner?: JsSession): Session
 | --- | --- | --- | --- |
 | inner | JsSession \| undefined | Optional | Existing native handle for wrapper interop; not a URL or plain data object. |
 
-- [Source · sdk/nodejs/src/session.ts:17](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L17)
+- [Source · sdk/nodejs/src/session.ts:17](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L17)
 
 <a id="from-config"></a>
 
@@ -172,7 +172,7 @@ fromConfig(path?: string): Session
 | --- | --- | --- | --- |
 | path | string \| undefined | Optional | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/nodejs/src/session.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L22)
+- [Source · sdk/nodejs/src/session.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L22)
 
 <a id="headers"></a>
 
@@ -192,7 +192,7 @@ headers(headers: Record<string, string>): this
 | --- | --- | --- | --- |
 | headers | Record<string, string> | Required | Header names and values; avoid sharing credentials across unrelated sites. |
 
-- [Source · sdk/nodejs/src/session.ts:26](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L26)
+- [Source · sdk/nodejs/src/session.ts:26](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L26)
 
 <a id="cookies"></a>
 
@@ -212,7 +212,7 @@ cookies(cookies: Record<string, string>): this
 | --- | --- | --- | --- |
 | cookies | Record<string, string> | Required | Explicit cookie-name/value defaults. |
 
-- [Source · sdk/nodejs/src/session.ts:31](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L31)
+- [Source · sdk/nodejs/src/session.ts:31](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L31)
 
 <a id="get-cookies"></a>
 
@@ -228,7 +228,7 @@ Returns / value: Record<string, string>.
 getCookies(): Record<string, string>
 ```
 
-- [Source · sdk/nodejs/src/session.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L37)
+- [Source · sdk/nodejs/src/session.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L37)
 
 <a id="delete-cookie"></a>
 
@@ -248,7 +248,7 @@ deleteCookie(name: string): this
 | --- | --- | --- | --- |
 | name | string | Required | Field, header or attribute name for this operation. |
 
-- [Source · sdk/nodejs/src/session.ts:42](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L42)
+- [Source · sdk/nodejs/src/session.ts:42](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L42)
 
 <a id="clear-cookies"></a>
 
@@ -264,7 +264,7 @@ Returns / value: this.
 clearCookies(): this
 ```
 
-- [Source · sdk/nodejs/src/session.ts:48](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L48)
+- [Source · sdk/nodejs/src/session.ts:48](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L48)
 
 <a id="retries"></a>
 
@@ -284,7 +284,7 @@ retries(count: number): this
 | --- | --- | --- | --- |
 | count | number | Required | Count of additional retries after the initial attempt. |
 
-- [Source · sdk/nodejs/src/session.ts:54](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L54)
+- [Source · sdk/nodejs/src/session.ts:54](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L54)
 
 <a id="retry-backoff"></a>
 
@@ -304,7 +304,7 @@ retryBackoff(factor: number): this
 | --- | --- | --- | --- |
 | factor | number | Required | Finite multiplier, at least 1. |
 
-- [Source · sdk/nodejs/src/session.ts:63](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L63)
+- [Source · sdk/nodejs/src/session.ts:63](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L63)
 
 <a id="retry-delay"></a>
 
@@ -324,7 +324,7 @@ retryDelay(seconds: number): this
 | --- | --- | --- | --- |
 | seconds | number | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/nodejs/src/session.ts:72](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L72)
+- [Source · sdk/nodejs/src/session.ts:72](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L72)
 
 <a id="metrics"></a>
 
@@ -340,7 +340,7 @@ Returns / value: SessionMetrics.
 metrics(): SessionMetrics
 ```
 
-- [Source · sdk/nodejs/src/session.ts:80](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L80)
+- [Source · sdk/nodejs/src/session.ts:80](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L80)
 
 <a id="enable-response-cache"></a>
 
@@ -361,7 +361,7 @@ enableResponseCache(maxEntries?: number, ttlSeconds?: number): this
 | maxEntries | number | Default: 1024 | Maximum number of cached responses, not a total byte limit. |
 | ttlSeconds | number | Default: 300 | See the method behavior and exact type above. |
 
-- [Source · sdk/nodejs/src/session.ts:84](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L84)
+- [Source · sdk/nodejs/src/session.ts:84](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L84)
 
 <a id="basic-auth"></a>
 
@@ -382,7 +382,7 @@ basicAuth(username: string, password: string): this
 | username | string | Required | HTTP Basic username from application configuration. |
 | password | string | Required | HTTP Basic password; obtain it from protected application configuration. |
 
-- [Source · sdk/nodejs/src/session.ts:92](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L92)
+- [Source · sdk/nodejs/src/session.ts:92](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L92)
 
 <a id="bearer-auth"></a>
 
@@ -402,7 +402,7 @@ bearerAuth(token: string): this
 | --- | --- | --- | --- |
 | token | string | Required | Bearer credential managed by the application. |
 
-- [Source · sdk/nodejs/src/session.ts:97](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L97)
+- [Source · sdk/nodejs/src/session.ts:97](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L97)
 
 <a id="header-auth"></a>
 
@@ -423,7 +423,7 @@ headerAuth(name: string, value: string): this
 | name | string | Required | Field, header or attribute name for this operation. |
 | value | string | Required | Header or query value for the configured authentication method. |
 
-- [Source · sdk/nodejs/src/session.ts:102](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L102)
+- [Source · sdk/nodejs/src/session.ts:102](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L102)
 
 <a id="api-key-auth"></a>
 
@@ -444,7 +444,7 @@ apiKeyAuth(name: string, value: string): this
 | name | string | Required | Field, header or attribute name for this operation. |
 | value | string | Required | Header or query value for the configured authentication method. |
 
-- [Source · sdk/nodejs/src/session.ts:107](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L107)
+- [Source · sdk/nodejs/src/session.ts:107](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L107)
 
 <a id="proxy"></a>
 
@@ -464,7 +464,7 @@ proxy(proxyUrl: string): this
 | --- | --- | --- | --- |
 | proxyUrl | string | Required | Proxy endpoint URL accepted by the compiled HTTP transport. |
 
-- [Source · sdk/nodejs/src/session.ts:112](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L112)
+- [Source · sdk/nodejs/src/session.ts:112](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L112)
 
 <a id="rate-limit"></a>
 
@@ -484,7 +484,7 @@ rateLimit(requestsPerSecond: number): this
 | --- | --- | --- | --- |
 | requestsPerSecond | number | Required | Per-host rate for the shared session. |
 
-- [Source · sdk/nodejs/src/session.ts:117](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L117)
+- [Source · sdk/nodejs/src/session.ts:117](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L117)
 
 <a id="auto-match"></a>
 
@@ -504,7 +504,7 @@ autoMatch(enabled: boolean): this
 | --- | --- | --- | --- |
 | enabled | boolean | Required | Enable or disable this behavior. |
 
-- [Source · sdk/nodejs/src/session.ts:125](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L125)
+- [Source · sdk/nodejs/src/session.ts:125](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L125)
 
 <a id="timeout"></a>
 
@@ -524,7 +524,7 @@ timeout(seconds: number): this
 | --- | --- | --- | --- |
 | seconds | number | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/nodejs/src/session.ts:130](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L130)
+- [Source · sdk/nodejs/src/session.ts:130](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L130)
 
 <a id="fingerprint-path"></a>
 
@@ -544,7 +544,7 @@ fingerprintPath(path: string): this
 | --- | --- | --- | --- |
 | path | string | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/nodejs/src/session.ts:138](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L138)
+- [Source · sdk/nodejs/src/session.ts:138](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L138)
 
 <a id="fetcher-tier"></a>
 
@@ -564,7 +564,7 @@ fetcherTier(tier: "standard" | "stealthy" | "browser"): this
 | --- | --- | --- | --- |
 | tier | "standard" \| "stealthy" \| "browser" | Required | Transport mode supported by this binding and native build. |
 
-- [Source · sdk/nodejs/src/session.ts:143](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L143)
+- [Source · sdk/nodejs/src/session.ts:143](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L143)
 
 <a id="browser-profile"></a>
 
@@ -584,7 +584,7 @@ browserProfile(profile: "chrome" | "firefox" | "safari"): this
 | --- | --- | --- | --- |
 | profile | "chrome" \| "firefox" \| "safari" | Required | HTTP impersonation profile; this does not launch a browser. |
 
-- [Source · sdk/nodejs/src/session.ts:148](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L148)
+- [Source · sdk/nodejs/src/session.ts:148](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L148)
 
 <a id="auto-match-weights"></a>
 
@@ -604,7 +604,7 @@ autoMatchWeights(weights: Record<string, number>): this
 | --- | --- | --- | --- |
 | weights | Record<string, number> | Required | Named heuristic matching weights. Review extracted values after changing scores. |
 
-- [Source · sdk/nodejs/src/session.ts:153](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L153)
+- [Source · sdk/nodejs/src/session.ts:153](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L153)
 
 <a id="proxy-pool"></a>
 
@@ -624,7 +624,7 @@ proxyPool(proxies: string[]): this
 | --- | --- | --- | --- |
 | proxies | string[] | Required | Proxy URL list used when no static proxy is configured. |
 
-- [Source · sdk/nodejs/src/session.ts:158](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L158)
+- [Source · sdk/nodejs/src/session.ts:158](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L158)
 
 <a id="proxy-provider"></a>
 
@@ -644,7 +644,7 @@ proxyProvider(url: string | null): this
 | --- | --- | --- | --- |
 | url | string \| null | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/nodejs/src/session.ts:163](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L163)
+- [Source · sdk/nodejs/src/session.ts:163](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L163)
 
 <a id="clone"></a>
 
@@ -660,7 +660,7 @@ Returns / value: Session.
 clone(): Session
 ```
 
-- [Source · sdk/nodejs/src/session.ts:168](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L168)
+- [Source · sdk/nodejs/src/session.ts:168](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L168)
 
 <a id="destroy"></a>
 
@@ -676,7 +676,7 @@ Returns / value: void.
 destroy(): void
 ```
 
-- [Source · sdk/nodejs/src/session.ts:172](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L172)
+- [Source · sdk/nodejs/src/session.ts:172](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L172)
 
 <a id="errors"></a>
 

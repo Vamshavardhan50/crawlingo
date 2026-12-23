@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class PaginationConfig
 ```
 
-- [sdk/python/crawlingo/pagination.py:4](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/pagination.py#L4)
+- [sdk/python/crawlingo/pagination.py:4](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/pagination.py#L4)
 
 <a id="example"></a>
 
@@ -78,7 +78,7 @@ def __init__(self, _core_config=None)
 | --- | --- | --- | --- |
 | _core_config | Not annotated | Default: None | Native pagination handle; use the public pagination factories. |
 
-- [Source · sdk/python/crawlingo/pagination.py:8](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/pagination.py#L8)
+- [Source · sdk/python/crawlingo/pagination.py:8](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/pagination.py#L8)
 
 <a id="next-link"></a>
 
@@ -98,7 +98,7 @@ def next_link(cls, selector: str) -> 'PaginationConfig'
 | --- | --- | --- | --- |
 | selector | str | Required | Selector evaluated against the fetched DOM. |
 
-- [Source · sdk/python/crawlingo/pagination.py:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/pagination.py#L14)
+- [Source · sdk/python/crawlingo/pagination.py:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/pagination.py#L14)
 
 <a id="page-number"></a>
 
@@ -120,7 +120,7 @@ def page_number(cls, url_template: str, start_page: int, max_pages: int) -> 'Pag
 | start_page | int | Required | First page number used by numbered pagination. |
 | max_pages | int | Required | Numbered-pagination bound passed to the native configuration. |
 
-- [Source · sdk/python/crawlingo/pagination.py:19](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/pagination.py#L19)
+- [Source · sdk/python/crawlingo/pagination.py:19](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/pagination.py#L19)
 
 <a id="url-pattern"></a>
 
@@ -141,7 +141,7 @@ def url_pattern(cls, page_regex: str, max_page: int) -> 'PaginationConfig'
 | page_regex | str | Required | Regular expression capturing the current page number in a URL. |
 | max_page | int | Required | Upper page-number bound for pattern pagination. |
 
-- [Source · sdk/python/crawlingo/pagination.py:24](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/pagination.py#L24)
+- [Source · sdk/python/crawlingo/pagination.py:24](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/pagination.py#L24)
 
 <a id="errors"></a>
 

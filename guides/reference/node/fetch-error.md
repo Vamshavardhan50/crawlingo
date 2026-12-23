@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class FetchError extends CrawlingoError
 ```
 
-- [sdk/nodejs/src/errors.ts:36](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L36)
+- [sdk/nodejs/src/errors.ts:36](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L36)
 
 <a id="catch"></a>
 
@@ -69,7 +69,7 @@ Returns / value: "FETCH_FAILED".
 static readonly defaultCode = 'FETCH_FAILED';
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:36](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L36)
+- [Source · sdk/nodejs/src/errors.ts:36](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L36)
 
 <a id="errors"></a>
 

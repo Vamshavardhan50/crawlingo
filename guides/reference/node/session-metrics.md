@@ -34,7 +34,7 @@ export interface SessionMetrics {
 }
 ```
 
-- [sdk/nodejs/src/session.ts:4](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L4)
+- [sdk/nodejs/src/session.ts:4](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L4)
 
 <a id="members"></a>
 
@@ -72,7 +72,7 @@ Returns / value: number.
 requests: number;
 ```
 
-- [Source · sdk/nodejs/src/session.ts:5](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L5)
+- [Source · sdk/nodejs/src/session.ts:5](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L5)
 
 <a id="successes"></a>
 
@@ -88,7 +88,7 @@ Returns / value: number.
 successes: number;
 ```
 
-- [Source · sdk/nodejs/src/session.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L6)
+- [Source · sdk/nodejs/src/session.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L6)
 
 <a id="failures"></a>
 
@@ -104,7 +104,7 @@ Returns / value: number.
 failures: number;
 ```
 
-- [Source · sdk/nodejs/src/session.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L7)
+- [Source · sdk/nodejs/src/session.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L7)
 
 <a id="bytes-in"></a>
 
@@ -120,7 +120,7 @@ Returns / value: number.
 bytes_in: number;
 ```
 
-- [Source · sdk/nodejs/src/session.ts:8](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L8)
+- [Source · sdk/nodejs/src/session.ts:8](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L8)
 
 <a id="avg-latency-ms"></a>
 
@@ -136,7 +136,7 @@ Returns / value: number.
 avg_latency_ms: number;
 ```
 
-- [Source · sdk/nodejs/src/session.ts:9](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L9)
+- [Source · sdk/nodejs/src/session.ts:9](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L9)
 
 <a id="status-counts"></a>
 
@@ -152,7 +152,7 @@ Returns / value: Record<string, number>.
 status_counts: Record<string, number>;
 ```
 
-- [Source · sdk/nodejs/src/session.ts:10](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L10)
+- [Source · sdk/nodejs/src/session.ts:10](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L10)
 
 <a id="per-host"></a>
 
@@ -168,7 +168,7 @@ Returns / value: Record<string, { requests: number; successes: number; failures:
 per_host: Record<string,
 ```
 
-- [Source · sdk/nodejs/src/session.ts:11](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/session.ts#L11)
+- [Source · sdk/nodejs/src/session.ts:11](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/session.ts#L11)
 
 <a id="errors"></a>
 

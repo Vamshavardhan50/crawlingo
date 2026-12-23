@@ -25,7 +25,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 from crawlingo import hooks
 ```
 
-- [sdk/python/crawlingo/hooks.py:1](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/hooks.py#L1)
+- [sdk/python/crawlingo/hooks.py:1](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/hooks.py#L1)
 
 <a id="members"></a>
 
@@ -63,7 +63,7 @@ def strip_whitespace(val: str) -> str
 | --- | --- | --- | --- |
 | val | str | Required | Extracted string to clean or transform. |
 
-- [Source · sdk/python/crawlingo/hooks.py:6](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/hooks.py#L6)
+- [Source · sdk/python/crawlingo/hooks.py:6](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/hooks.py#L6)
 
 <a id="uppercase"></a>
 
@@ -83,7 +83,7 @@ def uppercase(val: str) -> str
 | --- | --- | --- | --- |
 | val | str | Required | Extracted string to clean or transform. |
 
-- [Source · sdk/python/crawlingo/hooks.py:10](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/hooks.py#L10)
+- [Source · sdk/python/crawlingo/hooks.py:10](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/hooks.py#L10)
 
 <a id="lowercase"></a>
 
@@ -103,7 +103,7 @@ def lowercase(val: str) -> str
 | --- | --- | --- | --- |
 | val | str | Required | Extracted string to clean or transform. |
 
-- [Source · sdk/python/crawlingo/hooks.py:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/hooks.py#L14)
+- [Source · sdk/python/crawlingo/hooks.py:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/hooks.py#L14)
 
 <a id="log-request"></a>
 
@@ -123,7 +123,7 @@ def log_request(req)
 | --- | --- | --- | --- |
 | req | Not annotated | Required | before_fetch RequestContext with url and headers. |
 
-- [Source · sdk/python/crawlingo/hooks.py:18](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/hooks.py#L18)
+- [Source · sdk/python/crawlingo/hooks.py:18](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/hooks.py#L18)
 
 <a id="log-response"></a>
 
@@ -143,7 +143,7 @@ def log_response(res)
 | --- | --- | --- | --- |
 | res | Not annotated | Required | after_fetch ResponseContext with HTTP status. |
 
-- [Source · sdk/python/crawlingo/hooks.py:22](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/hooks.py#L22)
+- [Source · sdk/python/crawlingo/hooks.py:22](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/hooks.py#L22)
 
 <a id="errors"></a>
 

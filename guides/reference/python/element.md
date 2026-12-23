@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class Element
 ```
 
-- [sdk/python/crawlingo/element.py:4](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L4)
+- [sdk/python/crawlingo/element.py:4](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L4)
 
 <a id="example"></a>
 
@@ -92,7 +92,7 @@ def __init__(self, core_element: _CoreElement, after_extract_hooks: List[Callabl
 | core_element | _CoreElement | Required | Native DOM element handle. |
 | after_extract_hooks | List[Callable] | Default: None | Python string callbacks applied after text extraction. Empty return values retain the previous string. |
 
-- [Source · sdk/python/crawlingo/element.py:8](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L8)
+- [Source · sdk/python/crawlingo/element.py:8](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L8)
 
 <a id="text"></a>
 
@@ -108,7 +108,7 @@ Returns / value: str.
 def text(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/element.py:17](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L17)
+- [Source · sdk/python/crawlingo/element.py:17](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L17)
 
 <a id="html"></a>
 
@@ -124,7 +124,7 @@ Returns / value: str.
 def html(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/element.py:21](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L21)
+- [Source · sdk/python/crawlingo/element.py:21](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L21)
 
 <a id="attr"></a>
 
@@ -144,7 +144,7 @@ def attr(self, name: str) -> str
 | --- | --- | --- | --- |
 | name | str | Required | Field, header or attribute name for this operation. |
 
-- [Source · sdk/python/crawlingo/element.py:25](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L25)
+- [Source · sdk/python/crawlingo/element.py:25](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L25)
 
 <a id="attrs"></a>
 
@@ -160,7 +160,7 @@ Returns / value: dict.
 def attrs(self) -> dict
 ```
 
-- [Source · sdk/python/crawlingo/element.py:29](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L29)
+- [Source · sdk/python/crawlingo/element.py:29](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L29)
 
 <a id="parent"></a>
 
@@ -176,7 +176,7 @@ Returns / value: 'Element'.
 def parent(self) -> 'Element'
 ```
 
-- [Source · sdk/python/crawlingo/element.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L33)
+- [Source · sdk/python/crawlingo/element.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L33)
 
 <a id="children"></a>
 
@@ -192,7 +192,7 @@ Returns / value: 'ElementCollection'.
 def children(self) -> 'ElementCollection'
 ```
 
-- [Source · sdk/python/crawlingo/element.py:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L38)
+- [Source · sdk/python/crawlingo/element.py:38](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L38)
 
 <a id="next"></a>
 
@@ -208,7 +208,7 @@ Returns / value: 'Element'.
 def next(self) -> 'Element'
 ```
 
-- [Source · sdk/python/crawlingo/element.py:42](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L42)
+- [Source · sdk/python/crawlingo/element.py:42](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L42)
 
 <a id="prev"></a>
 
@@ -224,7 +224,7 @@ Returns / value: 'Element'.
 def prev(self) -> 'Element'
 ```
 
-- [Source · sdk/python/crawlingo/element.py:47](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L47)
+- [Source · sdk/python/crawlingo/element.py:47](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L47)
 
 <a id="siblings"></a>
 
@@ -240,7 +240,7 @@ Returns / value: 'ElementCollection'.
 def siblings(self) -> 'ElementCollection'
 ```
 
-- [Source · sdk/python/crawlingo/element.py:52](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L52)
+- [Source · sdk/python/crawlingo/element.py:52](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L52)
 
 <a id="repr"></a>
 
@@ -256,7 +256,7 @@ Returns / value: str.
 def __repr__(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/element.py:56](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/element.py#L56)
+- [Source · sdk/python/crawlingo/element.py:56](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/element.py#L56)
 
 <a id="errors"></a>
 

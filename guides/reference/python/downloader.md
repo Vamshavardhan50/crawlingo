@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class Downloader
 ```
 
-- [sdk/python/crawlingo/download.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L33)
+- [sdk/python/crawlingo/download.py:33](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L33)
 
 <a id="example"></a>
 
@@ -85,7 +85,7 @@ def __init__(self, session: Optional[Session]=None)
 | --- | --- | --- | --- |
 | session | Optional[Session] | Default: None | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/python/crawlingo/download.py:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L38)
+- [Source · sdk/python/crawlingo/download.py:38](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L38)
 
 <a id="chunk-size"></a>
 
@@ -105,7 +105,7 @@ def chunk_size(self, size: int) -> 'Downloader'
 | --- | --- | --- | --- |
 | size | int | Required | Size in bytes. |
 
-- [Source · sdk/python/crawlingo/download.py:42](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L42)
+- [Source · sdk/python/crawlingo/download.py:42](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L42)
 
 <a id="allow-resume"></a>
 
@@ -125,7 +125,7 @@ def allow_resume(self, enabled: bool=True) -> 'Downloader'
 | --- | --- | --- | --- |
 | enabled | bool | Default: True | Enable or disable this behavior. |
 
-- [Source · sdk/python/crawlingo/download.py:47](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L47)
+- [Source · sdk/python/crawlingo/download.py:47](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L47)
 
 <a id="max-bytes"></a>
 
@@ -145,7 +145,7 @@ def max_bytes(self, n: int) -> 'Downloader'
 | --- | --- | --- | --- |
 | n | int | Required | Count or index; see the method description. |
 
-- [Source · sdk/python/crawlingo/download.py:52](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L52)
+- [Source · sdk/python/crawlingo/download.py:52](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L52)
 
 <a id="download"></a>
 
@@ -166,7 +166,7 @@ def download(self, url: str, dest: str) -> DownloadResult
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 | dest | str | Required | Destination file path; existing content may be replaced or resumed. |
 
-- [Source · sdk/python/crawlingo/download.py:57](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L57)
+- [Source · sdk/python/crawlingo/download.py:57](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L57)
 
 <a id="download-to-memory"></a>
 
@@ -186,7 +186,7 @@ def download_to_memory(self, url: str) -> Tuple[DownloadResult, bytes]
 | --- | --- | --- | --- |
 | url | str | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/python/crawlingo/download.py:73](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L73)
+- [Source · sdk/python/crawlingo/download.py:73](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L73)
 
 <a id="errors"></a>
 

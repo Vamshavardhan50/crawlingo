@@ -26,7 +26,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class ChangeEvent
 ```
 
-- [src/change/detector.rs:148](https://github.com/Vamshavardhan50/crawlingo/blob/main/src/change/detector.rs#L148)
+- [src/change/detector.rs:148](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/src/change/detector.rs#L148)
 
 <a id="members"></a>
 
@@ -66,7 +66,7 @@ Returns / value: str.
 url: str
 ```
 
-- [Source · src/change/detector.rs:150](https://github.com/Vamshavardhan50/crawlingo/blob/main/src/change/detector.rs#L150)
+- [Source · src/change/detector.rs:150](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/src/change/detector.rs#L150)
 
 <a id="field"></a>
 
@@ -82,7 +82,7 @@ Returns / value: str.
 field: str
 ```
 
-- [Source · src/change/detector.rs:152](https://github.com/Vamshavardhan50/crawlingo/blob/main/src/change/detector.rs#L152)
+- [Source · src/change/detector.rs:152](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/src/change/detector.rs#L152)
 
 <a id="change-type"></a>
 
@@ -98,7 +98,7 @@ Returns / value: str.
 change_type: str
 ```
 
-- [Source · src/change/detector.rs:154](https://github.com/Vamshavardhan50/crawlingo/blob/main/src/change/detector.rs#L154)
+- [Source · src/change/detector.rs:154](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/src/change/detector.rs#L154)
 
 <a id="old-value"></a>
 
@@ -114,7 +114,7 @@ Returns / value: str.
 old_value: str
 ```
 
-- [Source · src/change/detector.rs:156](https://github.com/Vamshavardhan50/crawlingo/blob/main/src/change/detector.rs#L156)
+- [Source · src/change/detector.rs:156](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/src/change/detector.rs#L156)
 
 <a id="new-value"></a>
 
@@ -130,7 +130,7 @@ Returns / value: str.
 new_value: str
 ```
 
-- [Source · src/change/detector.rs:158](https://github.com/Vamshavardhan50/crawlingo/blob/main/src/change/detector.rs#L158)
+- [Source · src/change/detector.rs:158](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/src/change/detector.rs#L158)
 
 <a id="diff"></a>
 
@@ -146,7 +146,7 @@ Returns / value: str.
 diff: str
 ```
 
-- [Source · src/change/detector.rs:160](https://github.com/Vamshavardhan50/crawlingo/blob/main/src/change/detector.rs#L160)
+- [Source · src/change/detector.rs:160](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/src/change/detector.rs#L160)
 
 <a id="detected-at"></a>
 
@@ -162,7 +162,7 @@ Returns / value: str.
 detected_at: str
 ```
 
-- [Source · src/change/detector.rs:162](https://github.com/Vamshavardhan50/crawlingo/blob/main/src/change/detector.rs#L162)
+- [Source · src/change/detector.rs:162](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/src/change/detector.rs#L162)
 
 <a id="similarity-score"></a>
 
@@ -178,7 +178,7 @@ Returns / value: float.
 similarity_score: float
 ```
 
-- [Source · src/change/detector.rs:164](https://github.com/Vamshavardhan50/crawlingo/blob/main/src/change/detector.rs#L164)
+- [Source · src/change/detector.rs:164](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/src/change/detector.rs#L164)
 
 <a id="errors"></a>
 

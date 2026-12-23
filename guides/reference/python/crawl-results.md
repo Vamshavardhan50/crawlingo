@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class CrawlResults
 ```
 
-- [sdk/python/crawlingo/crawl.py:8](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L8)
+- [sdk/python/crawlingo/crawl.py:8](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L8)
 
 <a id="members"></a>
 
@@ -73,7 +73,7 @@ def __init__(self, results: List[DatasetResult])
 | --- | --- | --- | --- |
 | results | List[DatasetResult] | Required | List of DatasetResult wrappers retained in memory. |
 
-- [Source · sdk/python/crawlingo/crawl.py:12](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L12)
+- [Source · sdk/python/crawlingo/crawl.py:12](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L12)
 
 <a id="to-json"></a>
 
@@ -93,7 +93,7 @@ def to_json(self, path: str)
 | --- | --- | --- | --- |
 | path | str | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/python/crawlingo/crawl.py:15](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L15)
+- [Source · sdk/python/crawlingo/crawl.py:15](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L15)
 
 <a id="to-csv"></a>
 
@@ -113,7 +113,7 @@ def to_csv(self, path: str)
 | --- | --- | --- | --- |
 | path | str | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/python/crawlingo/crawl.py:22](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L22)
+- [Source · sdk/python/crawlingo/crawl.py:22](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L22)
 
 <a id="to-parquet"></a>
 
@@ -133,7 +133,7 @@ def to_parquet(self, path: str)
 | --- | --- | --- | --- |
 | path | str | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/python/crawlingo/crawl.py:34](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L34)
+- [Source · sdk/python/crawlingo/crawl.py:34](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L34)
 
 <a id="df"></a>
 
@@ -149,7 +149,7 @@ Returns / value: Not annotated; see behavior notes.
 def df(self)
 ```
 
-- [Source · sdk/python/crawlingo/crawl.py:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L38)
+- [Source · sdk/python/crawlingo/crawl.py:38](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L38)
 
 <a id="iter"></a>
 
@@ -165,7 +165,7 @@ Returns / value: iter.
 def __iter__(self) -> iter
 ```
 
-- [Source · sdk/python/crawlingo/crawl.py:43](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L43)
+- [Source · sdk/python/crawlingo/crawl.py:43](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L43)
 
 <a id="len"></a>
 
@@ -181,7 +181,7 @@ Returns / value: int.
 def __len__(self) -> int
 ```
 
-- [Source · sdk/python/crawlingo/crawl.py:46](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L46)
+- [Source · sdk/python/crawlingo/crawl.py:46](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L46)
 
 <a id="getitem"></a>
 
@@ -201,7 +201,7 @@ def __getitem__(self, idx) -> DatasetResult
 | --- | --- | --- | --- |
 | idx | Not annotated | Required | Python list index for CrawlResults; negative indices follow list semantics. |
 
-- [Source · sdk/python/crawlingo/crawl.py:49](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L49)
+- [Source · sdk/python/crawlingo/crawl.py:49](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L49)
 
 <a id="repr"></a>
 
@@ -217,7 +217,7 @@ Returns / value: str.
 def __repr__(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/crawl.py:52](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/crawl.py#L52)
+- [Source · sdk/python/crawlingo/crawl.py:52](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/crawl.py#L52)
 
 <a id="errors"></a>
 

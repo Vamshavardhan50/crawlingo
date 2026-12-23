@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class Dataset
 ```
 
-- [sdk/nodejs/src/dataset.ts:33](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L33)
+- [sdk/nodejs/src/dataset.ts:33](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L33)
 
 <a id="example"></a>
 
@@ -96,7 +96,7 @@ constructor(url: string, session?: Session): Dataset
 | url | string | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 | session | Session \| undefined | Optional | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/nodejs/src/dataset.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L37)
+- [Source · sdk/nodejs/src/dataset.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L37)
 
 <a id="field"></a>
 
@@ -118,7 +118,7 @@ field(name: string, selector: string, options?: { selectorType?: "css" | "xpath"
 | selector | string | Required | Selector evaluated against the fetched DOM. |
 | options | { selectorType?: "css" \| "xpath" \| "regex" \| "text" \| "after_text" \| "before_text"; defaultVal?: string; extractType?: string; } \| undefined | Optional | Optional settings object. Its inline signature lists the accepted keys and types. |
 
-- [Source · sdk/nodejs/src/dataset.ts:42](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L42)
+- [Source · sdk/nodejs/src/dataset.ts:42](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L42)
 
 <a id="with-schema"></a>
 
@@ -138,7 +138,7 @@ withSchema(schema: DatasetSchema): this
 | --- | --- | --- | --- |
 | schema | DatasetSchema | Required | DatasetSchema containing validation constraints. |
 
-- [Source · sdk/nodejs/src/dataset.ts:56](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L56)
+- [Source · sdk/nodejs/src/dataset.ts:56](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L56)
 
 <a id="auto-match"></a>
 
@@ -158,7 +158,7 @@ autoMatch(enabled: boolean): this
 | --- | --- | --- | --- |
 | enabled | boolean | Required | Enable or disable this behavior. |
 
-- [Source · sdk/nodejs/src/dataset.ts:61](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L61)
+- [Source · sdk/nodejs/src/dataset.ts:61](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L61)
 
 <a id="timeout"></a>
 
@@ -178,7 +178,7 @@ timeout(seconds: number): this
 | --- | --- | --- | --- |
 | seconds | number | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/nodejs/src/dataset.ts:66](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L66)
+- [Source · sdk/nodejs/src/dataset.ts:66](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L66)
 
 <a id="headers"></a>
 
@@ -198,7 +198,7 @@ headers(headers: Record<string, string>): this
 | --- | --- | --- | --- |
 | headers | Record<string, string> | Required | Header names and values; avoid sharing credentials across unrelated sites. |
 
-- [Source · sdk/nodejs/src/dataset.ts:71](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L71)
+- [Source · sdk/nodejs/src/dataset.ts:71](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L71)
 
 <a id="build"></a>
 
@@ -214,7 +214,7 @@ Returns / value: Promise<DatasetResult>.
 build(): Promise<DatasetResult>
 ```
 
-- [Source · sdk/nodejs/src/dataset.ts:76](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L76)
+- [Source · sdk/nodejs/src/dataset.ts:76](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L76)
 
 <a id="extract-structured"></a>
 
@@ -234,7 +234,7 @@ extractStructured(page: Page | JsPage): Array<Record<string, string>>
 | --- | --- | --- | --- |
 | page | Page \| JsPage | Required | Page object to extract from; distinct from a page-number pagination parameter. |
 
-- [Source · sdk/nodejs/src/dataset.ts:85](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L85)
+- [Source · sdk/nodejs/src/dataset.ts:85](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L85)
 
 <a id="build-structured"></a>
 
@@ -250,7 +250,7 @@ Returns / value: Promise<Record<string, string>[]>.
 buildStructured(): Promise<Array<Record<string, string>>>
 ```
 
-- [Source · sdk/nodejs/src/dataset.ts:93](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L93)
+- [Source · sdk/nodejs/src/dataset.ts:93](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L93)
 
 <a id="save-json"></a>
 
@@ -271,7 +271,7 @@ saveJson(records: Array<Record<string, string>>, path: string): void
 | records | Record<string, string>[] | Required | In-memory row maps to export. |
 | path | string | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/nodejs/src/dataset.ts:101](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L101)
+- [Source · sdk/nodejs/src/dataset.ts:101](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L101)
 
 <a id="save-csv"></a>
 
@@ -292,7 +292,7 @@ saveCsv(records: Array<Record<string, string>>, path: string): void
 | records | Record<string, string>[] | Required | In-memory row maps to export. |
 | path | string | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/nodejs/src/dataset.ts:109](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset.ts#L109)
+- [Source · sdk/nodejs/src/dataset.ts:109](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset.ts#L109)
 
 <a id="errors"></a>
 

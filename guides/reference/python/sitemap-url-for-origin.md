@@ -25,7 +25,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 def sitemap_url_for_origin(origin: str) -> str
 ```
 
-- [sdk/python/crawlingo/sitemap.py:37](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L37)
+- [sdk/python/crawlingo/sitemap.py:37](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L37)
 
 <a id="members"></a>
 
@@ -55,7 +55,7 @@ def sitemap_url_for_origin(origin: str) -> str
 | --- | --- | --- | --- |
 | origin | str | Required | Site origin used to construct the canonical /sitemap.xml URL. |
 
-- [Source · sdk/python/crawlingo/sitemap.py:37](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/sitemap.py#L37)
+- [Source · sdk/python/crawlingo/sitemap.py:37](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/sitemap.py#L37)
 
 <a id="errors"></a>
 

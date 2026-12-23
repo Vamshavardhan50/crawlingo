@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class FieldConstraint
 ```
 
-- [sdk/nodejs/src/schema.ts:11](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L11)
+- [sdk/nodejs/src/schema.ts:11](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L11)
 
 <a id="members"></a>
 
@@ -59,7 +59,7 @@ Returns / value: string.
 public readonly name: string;
 ```
 
-- [Source · sdk/nodejs/src/schema.ts:12](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L12)
+- [Source · sdk/nodejs/src/schema.ts:12](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L12)
 
 <a id="field-type"></a>
 
@@ -75,7 +75,7 @@ Returns / value: FieldType.
 public readonly fieldType: FieldType;
 ```
 
-- [Source · sdk/nodejs/src/schema.ts:13](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L13)
+- [Source · sdk/nodejs/src/schema.ts:13](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L13)
 
 <a id="required"></a>
 
@@ -91,7 +91,7 @@ Returns / value: boolean.
 public readonly required: boolean;
 ```
 
-- [Source · sdk/nodejs/src/schema.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L14)
+- [Source · sdk/nodejs/src/schema.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L14)
 
 <a id="constructor"></a>
 
@@ -113,7 +113,7 @@ constructor(name: string, fieldType: FieldType, required: boolean): FieldConstra
 | fieldType | FieldType | Required | A FieldType enum member. |
 | required | boolean | Required | Whether an empty or missing field is rejected. |
 
-- [Source · sdk/nodejs/src/schema.ts:16](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L16)
+- [Source · sdk/nodejs/src/schema.ts:16](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L16)
 
 <a id="errors"></a>
 

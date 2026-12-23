@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class Sitemap
 ```
 
-- [sdk/nodejs/src/sitemap.ts:28](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L28)
+- [sdk/nodejs/src/sitemap.ts:28](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L28)
 
 <a id="example"></a>
 
@@ -95,7 +95,7 @@ constructor(sitemapUrl: string, opts?: { session?: Session; }): Sitemap
 | sitemapUrl | string | Required | URL of a sitemap XML document or index. |
 | opts | { session?: Session; } | Default: {} | Optional extraction settings; use only the keys declared by this method. |
 
-- [Source · sdk/nodejs/src/sitemap.ts:32](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L32)
+- [Source · sdk/nodejs/src/sitemap.ts:32](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L32)
 
 <a id="max-depth"></a>
 
@@ -115,7 +115,7 @@ maxDepth(depth: number): this
 | --- | --- | --- | --- |
 | depth | number | Required | Nesting or crawl-hop limit, as specified by this method. |
 
-- [Source · sdk/nodejs/src/sitemap.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L37)
+- [Source · sdk/nodejs/src/sitemap.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L37)
 
 <a id="follow"></a>
 
@@ -135,7 +135,7 @@ follow(selector: string): this
 | --- | --- | --- | --- |
 | selector | string | Required | Selector evaluated against the fetched DOM. |
 
-- [Source · sdk/nodejs/src/sitemap.ts:42](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L42)
+- [Source · sdk/nodejs/src/sitemap.ts:42](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L42)
 
 <a id="limit"></a>
 
@@ -155,7 +155,7 @@ limit(pages: number): this
 | --- | --- | --- | --- |
 | pages | number | Required | Maximum downstream crawl pages. |
 
-- [Source · sdk/nodejs/src/sitemap.ts:47](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L47)
+- [Source · sdk/nodejs/src/sitemap.ts:47](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L47)
 
 <a id="depth"></a>
 
@@ -175,7 +175,7 @@ depth(maxDepth: number): this
 | --- | --- | --- | --- |
 | maxDepth | number | Required | Maximum sitemap nesting or crawl depth, according to the API. |
 
-- [Source · sdk/nodejs/src/sitemap.ts:52](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L52)
+- [Source · sdk/nodejs/src/sitemap.ts:52](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L52)
 
 <a id="concurrency"></a>
 
@@ -195,7 +195,7 @@ concurrency(n: number): this
 | --- | --- | --- | --- |
 | n | number | Required | Count or index; see the method description. |
 
-- [Source · sdk/nodejs/src/sitemap.ts:57](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L57)
+- [Source · sdk/nodejs/src/sitemap.ts:57](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L57)
 
 <a id="delay"></a>
 
@@ -215,7 +215,7 @@ delay(seconds: number): this
 | --- | --- | --- | --- |
 | seconds | number | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/nodejs/src/sitemap.ts:62](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L62)
+- [Source · sdk/nodejs/src/sitemap.ts:62](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L62)
 
 <a id="field"></a>
 
@@ -238,7 +238,7 @@ field(name: string, selector: string, selectorType?: string, defaultValue?: stri
 | selectorType | string | Default: 'css' | Selector engine for this field; supported values differ between builders. |
 | defaultValue | string \| undefined | Optional | Fallback string when extraction produces no value. |
 
-- [Source · sdk/nodejs/src/sitemap.ts:68](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L68)
+- [Source · sdk/nodejs/src/sitemap.ts:68](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L68)
 
 <a id="webhook"></a>
 
@@ -258,7 +258,7 @@ webhook(url: string): this
 | --- | --- | --- | --- |
 | url | string | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/nodejs/src/sitemap.ts:73](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L73)
+- [Source · sdk/nodejs/src/sitemap.ts:73](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L73)
 
 <a id="list-urls"></a>
 
@@ -274,7 +274,7 @@ Returns / value: Promise<SitemapEntry[]>.
 listUrls(): Promise<SitemapEntry[]>
 ```
 
-- [Source · sdk/nodejs/src/sitemap.ts:79](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L79)
+- [Source · sdk/nodejs/src/sitemap.ts:79](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L79)
 
 <a id="build"></a>
 
@@ -290,7 +290,7 @@ Returns / value: Promise<DatasetResult[]>.
 build(): Promise<DatasetResult[]>
 ```
 
-- [Source · sdk/nodejs/src/sitemap.ts:92](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L92)
+- [Source · sdk/nodejs/src/sitemap.ts:92](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L92)
 
 <a id="errors"></a>
 

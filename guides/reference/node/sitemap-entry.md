@@ -31,7 +31,7 @@ export interface SitemapEntry {
 }
 ```
 
-- [sdk/nodejs/src/sitemap.ts:13](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L13)
+- [sdk/nodejs/src/sitemap.ts:13](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L13)
 
 <a id="members"></a>
 
@@ -63,7 +63,7 @@ Returns / value: string.
 loc: string;
 ```
 
-- [Source · sdk/nodejs/src/sitemap.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L14)
+- [Source · sdk/nodejs/src/sitemap.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L14)
 
 <a id="lastmod"></a>
 
@@ -79,7 +79,7 @@ Returns / value: string | undefined.
 lastmod?: string;
 ```
 
-- [Source · sdk/nodejs/src/sitemap.ts:15](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L15)
+- [Source · sdk/nodejs/src/sitemap.ts:15](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L15)
 
 <a id="changefreq"></a>
 
@@ -95,7 +95,7 @@ Returns / value: string | undefined.
 changefreq?: string;
 ```
 
-- [Source · sdk/nodejs/src/sitemap.ts:16](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L16)
+- [Source · sdk/nodejs/src/sitemap.ts:16](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L16)
 
 <a id="priority"></a>
 
@@ -111,7 +111,7 @@ Returns / value: string | undefined.
 priority?: string;
 ```
 
-- [Source · sdk/nodejs/src/sitemap.ts:17](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/sitemap.ts#L17)
+- [Source · sdk/nodejs/src/sitemap.ts:17](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/sitemap.ts#L17)
 
 <a id="errors"></a>
 

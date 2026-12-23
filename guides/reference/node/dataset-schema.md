@@ -27,7 +27,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class DatasetSchema
 ```
 
-- [sdk/nodejs/src/schema.ts:23](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L23)
+- [sdk/nodejs/src/schema.ts:23](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L23)
 
 <a id="example"></a>
 
@@ -73,7 +73,7 @@ Returns / value: JsDatasetSchema.
 public readonly inner: JsDatasetSchema;
 ```
 
-- [Source · sdk/nodejs/src/schema.ts:24](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L24)
+- [Source · sdk/nodejs/src/schema.ts:24](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L24)
 
 <a id="constructor"></a>
 
@@ -89,7 +89,7 @@ Returns / value: DatasetSchema.
 constructor(): DatasetSchema
 ```
 
-- [Source · sdk/nodejs/src/schema.ts:26](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L26)
+- [Source · sdk/nodejs/src/schema.ts:26](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L26)
 
 <a id="add-field"></a>
 
@@ -111,7 +111,7 @@ addField(name: string, fieldType: FieldType, required: boolean): this
 | fieldType | FieldType | Required | A FieldType enum member. |
 | required | boolean | Required | Whether an empty or missing field is rejected. |
 
-- [Source · sdk/nodejs/src/schema.ts:30](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L30)
+- [Source · sdk/nodejs/src/schema.ts:30](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L30)
 
 <a id="validate"></a>
 
@@ -131,7 +131,7 @@ validate(record: Record<string, string>): Record<string, string>
 | --- | --- | --- | --- |
 | record | Record<string, string> | Required | String-valued field map to validate. |
 
-- [Source · sdk/nodejs/src/schema.ts:35](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/schema.ts#L35)
+- [Source · sdk/nodejs/src/schema.ts:35](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/schema.ts#L35)
 
 <a id="errors"></a>
 

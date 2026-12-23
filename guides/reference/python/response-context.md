@@ -25,7 +25,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class ResponseContext
 ```
 
-- [sdk/python/crawlingo/page.py:77](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L77)
+- [sdk/python/crawlingo/page.py:77](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L77)
 
 <a id="members"></a>
 
@@ -57,7 +57,7 @@ def __init__(self, status)
 | --- | --- | --- | --- |
 | status | Not annotated | Required | HTTP response status code. |
 
-- [Source · sdk/python/crawlingo/page.py:78](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L78)
+- [Source · sdk/python/crawlingo/page.py:78](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L78)
 
 <a id="status"></a>
 
@@ -73,7 +73,7 @@ Returns / value: Not annotated.
 status: Not annotated
 ```
 
-- [Source · sdk/python/crawlingo/page.py:79](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L79)
+- [Source · sdk/python/crawlingo/page.py:79](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L79)
 
 <a id="errors"></a>
 

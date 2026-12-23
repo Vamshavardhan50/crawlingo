@@ -34,7 +34,7 @@ export interface CrawlingoErrorOptions extends ErrorOptions {
 }
 ```
 
-- [sdk/nodejs/src/errors.ts:2](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L2)
+- [sdk/nodejs/src/errors.ts:2](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L2)
 
 <a id="members"></a>
 
@@ -72,7 +72,7 @@ Returns / value: string | undefined.
 code?: string;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:3](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L3)
+- [Source · sdk/nodejs/src/errors.ts:3](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L3)
 
 <a id="url"></a>
 
@@ -88,7 +88,7 @@ Returns / value: string | undefined.
 url?: string;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:4](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L4)
+- [Source · sdk/nodejs/src/errors.ts:4](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L4)
 
 <a id="stage"></a>
 
@@ -104,7 +104,7 @@ Returns / value: string | undefined.
 stage?: string;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:5](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L5)
+- [Source · sdk/nodejs/src/errors.ts:5](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L5)
 
 <a id="recoverable"></a>
 
@@ -120,7 +120,7 @@ Returns / value: boolean | undefined.
 recoverable?: boolean;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L6)
+- [Source · sdk/nodejs/src/errors.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L6)
 
 <a id="suggestion"></a>
 
@@ -136,7 +136,7 @@ Returns / value: string | undefined.
 suggestion?: string;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L7)
+- [Source · sdk/nodejs/src/errors.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L7)
 
 <a id="seconds"></a>
 
@@ -152,7 +152,7 @@ Returns / value: number | undefined.
 seconds?: number;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:8](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L8)
+- [Source · sdk/nodejs/src/errors.ts:8](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L8)
 
 <a id="host"></a>
 
@@ -168,7 +168,7 @@ Returns / value: string | undefined.
 host?: string;
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:9](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L9)
+- [Source · sdk/nodejs/src/errors.ts:9](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L9)
 
 <a id="errors"></a>
 

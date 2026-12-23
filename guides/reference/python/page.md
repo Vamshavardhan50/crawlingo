@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class Page
 ```
 
-- [sdk/python/crawlingo/page.py:6](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L6)
+- [sdk/python/crawlingo/page.py:6](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L6)
 
 <a id="example"></a>
 
@@ -112,7 +112,7 @@ def create(cls, url: str, auto_match: bool=False, timeout: Optional[int]=None, r
 | proxy | str | Default: None | Per-request proxy URL; overrides the relevant session default. |
 | session | Optional['Session'] | Default: None | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/python/crawlingo/page.py:11](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L11)
+- [Source · sdk/python/crawlingo/page.py:11](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L11)
 
 <a id="init"></a>
 
@@ -139,7 +139,7 @@ def __init__(self, url: str, auto_match: bool=False, timeout: Optional[int]=None
 | proxy | str | Default: None | Per-request proxy URL; overrides the relevant session default. |
 | session | Optional['Session'] | Default: None | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/python/crawlingo/page.py:35](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L35)
+- [Source · sdk/python/crawlingo/page.py:35](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L35)
 
 <a id="url"></a>
 
@@ -155,7 +155,7 @@ Returns / value: str.
 def url(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/page.py:112](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L112)
+- [Source · sdk/python/crawlingo/page.py:112](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L112)
 
 <a id="status"></a>
 
@@ -171,7 +171,7 @@ Returns / value: int.
 def status(self) -> int
 ```
 
-- [Source · sdk/python/crawlingo/page.py:116](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L116)
+- [Source · sdk/python/crawlingo/page.py:116](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L116)
 
 <a id="html"></a>
 
@@ -187,7 +187,7 @@ Returns / value: str.
 def html(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/page.py:120](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L120)
+- [Source · sdk/python/crawlingo/page.py:120](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L120)
 
 <a id="title"></a>
 
@@ -203,7 +203,7 @@ Returns / value: str.
 def title(self) -> str
 ```
 
-- [Source · sdk/python/crawlingo/page.py:124](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L124)
+- [Source · sdk/python/crawlingo/page.py:124](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L124)
 
 <a id="css"></a>
 
@@ -223,7 +223,7 @@ def css(self, selector: str) -> ElementCollection
 | --- | --- | --- | --- |
 | selector | str | Required | Selector evaluated against the fetched DOM. |
 
-- [Source · sdk/python/crawlingo/page.py:128](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L128)
+- [Source · sdk/python/crawlingo/page.py:128](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L128)
 
 <a id="xpath"></a>
 
@@ -243,7 +243,7 @@ def xpath(self, query: str) -> ElementCollection
 | --- | --- | --- | --- |
 | query | str | Required | Supported XPath expression. |
 
-- [Source · sdk/python/crawlingo/page.py:132](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L132)
+- [Source · sdk/python/crawlingo/page.py:132](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L132)
 
 <a id="find-text"></a>
 
@@ -263,7 +263,7 @@ def find_text(self, text: str) -> ElementCollection
 | --- | --- | --- | --- |
 | text | str | Required | Text anchor used for matching. |
 
-- [Source · sdk/python/crawlingo/page.py:136](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L136)
+- [Source · sdk/python/crawlingo/page.py:136](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L136)
 
 <a id="after-text"></a>
 
@@ -283,7 +283,7 @@ def after_text(self, text: str) -> ElementCollection
 | --- | --- | --- | --- |
 | text | str | Required | Text anchor used for matching. |
 
-- [Source · sdk/python/crawlingo/page.py:140](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L140)
+- [Source · sdk/python/crawlingo/page.py:140](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L140)
 
 <a id="before-text"></a>
 
@@ -303,7 +303,7 @@ def before_text(self, text: str) -> ElementCollection
 | --- | --- | --- | --- |
 | text | str | Required | Text anchor used for matching. |
 
-- [Source · sdk/python/crawlingo/page.py:144](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L144)
+- [Source · sdk/python/crawlingo/page.py:144](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L144)
 
 <a id="regex"></a>
 
@@ -323,7 +323,7 @@ def regex(self, pattern: str) -> ElementCollection
 | --- | --- | --- | --- |
 | pattern | str | Required | Rust regular expression. |
 
-- [Source · sdk/python/crawlingo/page.py:148](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L148)
+- [Source · sdk/python/crawlingo/page.py:148](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L148)
 
 <a id="before-fetch"></a>
 
@@ -343,7 +343,7 @@ def before_fetch(self, fn) -> 'Page'
 | --- | --- | --- | --- |
 | fn | Not annotated | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/page.py:156](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L156)
+- [Source · sdk/python/crawlingo/page.py:156](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L156)
 
 <a id="after-fetch"></a>
 
@@ -363,7 +363,7 @@ def after_fetch(self, fn) -> 'Page'
 | --- | --- | --- | --- |
 | fn | Not annotated | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/page.py:160](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L160)
+- [Source · sdk/python/crawlingo/page.py:160](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L160)
 
 <a id="before-parse"></a>
 
@@ -383,7 +383,7 @@ def before_parse(self, fn) -> 'Page'
 | --- | --- | --- | --- |
 | fn | Not annotated | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/page.py:164](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L164)
+- [Source · sdk/python/crawlingo/page.py:164](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L164)
 
 <a id="after-extract"></a>
 
@@ -403,7 +403,7 @@ def after_extract(self, fn) -> 'Page'
 | --- | --- | --- | --- |
 | fn | Not annotated | Required | Application callback invoked with the documented value or event. |
 
-- [Source · sdk/python/crawlingo/page.py:169](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/page.py#L169)
+- [Source · sdk/python/crawlingo/page.py:169](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/page.py#L169)
 
 <a id="errors"></a>
 

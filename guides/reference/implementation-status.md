@@ -6,7 +6,7 @@ A source audit of available APIs, binding gaps and delivery limits. No fabricate
 
 ## Inventory provenance
 
-Version 1.0.0-alpha.3; base engine commit 2400f4248e87b3b209fad82aa4ed3abae5f55d6f. The source snapshot includes unpublished working-tree changes.
+Version 1.0.0-alpha.3; base engine commit 03cedb4858a2354754435c195ac6cb46f7e84df0. The source snapshot is clean.
 
 Source digest: d3fe7d7acbb61ddf3a3598d392b83f042daedbd096b1834d3c47b2e6efccba73. The JSON inventory includes individual file SHA-256 hashes. Generate a new snapshot when source changes.
 

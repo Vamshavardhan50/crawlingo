@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class SelectorError extends CrawlingoError
 ```
 
-- [sdk/nodejs/src/errors.ts:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L38)
+- [sdk/nodejs/src/errors.ts:38](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L38)
 
 <a id="catch"></a>
 
@@ -69,7 +69,7 @@ Returns / value: "SELECTOR_FAILED".
 static readonly defaultCode = 'SELECTOR_FAILED';
 ```
 
-- [Source · sdk/nodejs/src/errors.ts:38](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/errors.ts#L38)
+- [Source · sdk/nodejs/src/errors.ts:38](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/errors.ts#L38)
 
 <a id="errors"></a>
 

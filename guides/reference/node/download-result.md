@@ -39,7 +39,7 @@ export interface DownloadResult {
 }
 ```
 
-- [sdk/nodejs/src/download.ts:12](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L12)
+- [sdk/nodejs/src/download.ts:12](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L12)
 
 <a id="members"></a>
 
@@ -75,7 +75,7 @@ Returns / value: string.
 url: string;
 ```
 
-- [Source · sdk/nodejs/src/download.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L14)
+- [Source · sdk/nodejs/src/download.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L14)
 
 <a id="status"></a>
 
@@ -91,7 +91,7 @@ Returns / value: number.
 status: number;
 ```
 
-- [Source · sdk/nodejs/src/download.ts:16](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L16)
+- [Source · sdk/nodejs/src/download.ts:16](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L16)
 
 <a id="bytes-written"></a>
 
@@ -107,7 +107,7 @@ Returns / value: number.
 bytesWritten: number;
 ```
 
-- [Source · sdk/nodejs/src/download.ts:18](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L18)
+- [Source · sdk/nodejs/src/download.ts:18](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L18)
 
 <a id="content-type"></a>
 
@@ -123,7 +123,7 @@ Returns / value: string.
 contentType: string;
 ```
 
-- [Source · sdk/nodejs/src/download.ts:20](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L20)
+- [Source · sdk/nodejs/src/download.ts:20](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L20)
 
 <a id="suggested-filename"></a>
 
@@ -139,7 +139,7 @@ Returns / value: string | undefined.
 suggestedFilename?: string;
 ```
 
-- [Source · sdk/nodejs/src/download.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L22)
+- [Source · sdk/nodejs/src/download.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L22)
 
 <a id="resumed"></a>
 
@@ -155,7 +155,7 @@ Returns / value: boolean.
 resumed: boolean;
 ```
 
-- [Source · sdk/nodejs/src/download.ts:24](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L24)
+- [Source · sdk/nodejs/src/download.ts:24](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L24)
 
 <a id="errors"></a>
 

@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class Downloader
 ```
 
-- [sdk/nodejs/src/download.ts:30](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L30)
+- [sdk/nodejs/src/download.ts:30](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L30)
 
 <a id="example"></a>
 
@@ -83,7 +83,7 @@ constructor(session?: Session): Downloader
 | --- | --- | --- | --- |
 | session | Session \| undefined | Optional | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/nodejs/src/download.ts:34](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L34)
+- [Source · sdk/nodejs/src/download.ts:34](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L34)
 
 <a id="allow-resume"></a>
 
@@ -103,7 +103,7 @@ allowResume(enabled: boolean): this
 | --- | --- | --- | --- |
 | enabled | boolean | Required | Enable or disable this behavior. |
 
-- [Source · sdk/nodejs/src/download.ts:39](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L39)
+- [Source · sdk/nodejs/src/download.ts:39](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L39)
 
 <a id="max-bytes"></a>
 
@@ -123,7 +123,7 @@ maxBytes(n: number): this
 | --- | --- | --- | --- |
 | n | number | Required | Count or index; see the method description. |
 
-- [Source · sdk/nodejs/src/download.ts:44](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L44)
+- [Source · sdk/nodejs/src/download.ts:44](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L44)
 
 <a id="download"></a>
 
@@ -144,7 +144,7 @@ download(url: string, dest: string): Promise<DownloadResult>
 | url | string | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 | dest | string | Required | Destination file path; existing content may be replaced or resumed. |
 
-- [Source · sdk/nodejs/src/download.ts:52](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L52)
+- [Source · sdk/nodejs/src/download.ts:52](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L52)
 
 <a id="download-to-memory"></a>
 
@@ -164,7 +164,7 @@ downloadToMemory(url: string): Promise<{ result: DownloadResult; data: Buffer; }
 | --- | --- | --- | --- |
 | url | string | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/nodejs/src/download.ts:67](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/download.ts#L67)
+- [Source · sdk/nodejs/src/download.ts:67](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/download.ts#L67)
 
 <a id="errors"></a>
 

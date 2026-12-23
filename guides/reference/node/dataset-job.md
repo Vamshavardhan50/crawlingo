@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class DatasetJob
 ```
 
-- [sdk/nodejs/src/dataset-job.ts:52](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L52)
+- [sdk/nodejs/src/dataset-job.ts:52](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L52)
 
 <a id="example"></a>
 
@@ -83,7 +83,7 @@ constructor(config: JobConfig, session?: Session): DatasetJob
 | config | JobConfig | Required | Configuration object; see the linked job or pagination reference. |
 | session | Session | Default: new Session() | Shared request state. Omit only where the signature provides a default. |
 
-- [Source · sdk/nodejs/src/dataset-job.ts:54](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L54)
+- [Source · sdk/nodejs/src/dataset-job.ts:54](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L54)
 
 <a id="run"></a>
 
@@ -99,7 +99,7 @@ Returns / value: Promise<JobReport>.
 run(): Promise<JobReport>
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:57](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L57)
+- [Source · sdk/nodejs/src/dataset-job.ts:57](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L57)
 
 <a id="cancel"></a>
 
@@ -115,7 +115,7 @@ Returns / value: void.
 cancel(): void
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:58](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L58)
+- [Source · sdk/nodejs/src/dataset-job.ts:58](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L58)
 
 <a id="errors"></a>
 

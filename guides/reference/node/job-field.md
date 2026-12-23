@@ -36,7 +36,7 @@ export interface JobField {
 }
 ```
 
-- [sdk/nodejs/src/dataset-job.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L6)
+- [sdk/nodejs/src/dataset-job.ts:6](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L6)
 
 <a id="members"></a>
 
@@ -78,7 +78,7 @@ Returns / value: string.
 name: string;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L7)
+- [Source · sdk/nodejs/src/dataset-job.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L7)
 
 <a id="selector"></a>
 
@@ -94,7 +94,7 @@ Returns / value: string.
 selector: string;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:8](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L8)
+- [Source · sdk/nodejs/src/dataset-job.ts:8](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L8)
 
 <a id="selector-type"></a>
 
@@ -110,7 +110,7 @@ Returns / value: "css" | "xpath" | "regex" | "text" | "after_text" | "before_tex
 selector_type?: 'css' | 'xpath' | 'regex' | 'text' | 'after_text' | 'before_text';
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:9](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L9)
+- [Source · sdk/nodejs/src/dataset-job.ts:9](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L9)
 
 <a id="extract-type"></a>
 
@@ -126,7 +126,7 @@ Returns / value: "text" | "price" | "datetime" | "url" | `attr:${string}` | unde
 extract_type?: 'text' | 'price' | 'datetime' | 'url' | `attr:${string}`;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:10](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L10)
+- [Source · sdk/nodejs/src/dataset-job.ts:10](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L10)
 
 <a id="required"></a>
 
@@ -142,7 +142,7 @@ Returns / value: boolean | undefined.
 required?: boolean;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:11](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L11)
+- [Source · sdk/nodejs/src/dataset-job.ts:11](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L11)
 
 <a id="default"></a>
 
@@ -158,7 +158,7 @@ Returns / value: string | undefined.
 default?: string;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:12](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L12)
+- [Source · sdk/nodejs/src/dataset-job.ts:12](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L12)
 
 <a id="data-type"></a>
 
@@ -174,7 +174,7 @@ Returns / value: "string" | "boolean" | "integer" | "float" | undefined.
 data_type?: 'string' | 'integer' | 'float' | 'boolean';
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:13](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L13)
+- [Source · sdk/nodejs/src/dataset-job.ts:13](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L13)
 
 <a id="normalize-whitespace"></a>
 
@@ -190,7 +190,7 @@ Returns / value: boolean | undefined.
 normalize_whitespace?: boolean;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L14)
+- [Source · sdk/nodejs/src/dataset-job.ts:14](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L14)
 
 <a id="min-length"></a>
 
@@ -206,7 +206,7 @@ Returns / value: number | undefined.
 min_length?: number;
 ```
 
-- [Source · sdk/nodejs/src/dataset-job.ts:15](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/dataset-job.ts#L15)
+- [Source · sdk/nodejs/src/dataset-job.ts:15](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/dataset-job.ts#L15)
 
 <a id="errors"></a>
 

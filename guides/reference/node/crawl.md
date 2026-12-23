@@ -29,7 +29,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 export class Crawl
 ```
 
-- [sdk/nodejs/src/crawl.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L7)
+- [sdk/nodejs/src/crawl.ts:7](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L7)
 
 <a id="example"></a>
 
@@ -105,7 +105,7 @@ constructor(startUrl: string, session?: Session, inner?: JsCrawl): Crawl
 | session | Session \| undefined | Optional | Shared request state. Omit only where the signature provides a default. |
 | inner | JsCrawl \| undefined | Optional | Existing native handle for wrapper interop; not a URL or plain data object. |
 
-- [Source · sdk/nodejs/src/crawl.ts:12](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L12)
+- [Source · sdk/nodejs/src/crawl.ts:12](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L12)
 
 <a id="resumable"></a>
 
@@ -127,7 +127,7 @@ resumable(startUrl: string, session: Session, path: string): Crawl
 | session | Session | Required | Shared request state. Omit only where the signature provides a default. |
 | path | string | Required | Filesystem path relative to the process working directory unless absolute. |
 
-- [Source · sdk/nodejs/src/crawl.ts:17](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L17)
+- [Source · sdk/nodejs/src/crawl.ts:17](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L17)
 
 <a id="auto-match"></a>
 
@@ -147,7 +147,7 @@ autoMatch(enabled: boolean): this
 | --- | --- | --- | --- |
 | enabled | boolean | Required | Enable or disable this behavior. |
 
-- [Source · sdk/nodejs/src/crawl.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L22)
+- [Source · sdk/nodejs/src/crawl.ts:22](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L22)
 
 <a id="follow"></a>
 
@@ -167,7 +167,7 @@ follow(selector: string): this
 | --- | --- | --- | --- |
 | selector | string | Required | Selector evaluated against the fetched DOM. |
 
-- [Source · sdk/nodejs/src/crawl.ts:27](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L27)
+- [Source · sdk/nodejs/src/crawl.ts:27](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L27)
 
 <a id="with-pagination"></a>
 
@@ -187,7 +187,7 @@ withPagination(config: PaginationConfig): this
 | --- | --- | --- | --- |
 | config | PaginationConfig | Required | Configuration object; see the linked job or pagination reference. |
 
-- [Source · sdk/nodejs/src/crawl.ts:32](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L32)
+- [Source · sdk/nodejs/src/crawl.ts:32](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L32)
 
 <a id="limit"></a>
 
@@ -207,7 +207,7 @@ limit(limitNum: number): this
 | --- | --- | --- | --- |
 | limitNum | number | Required | Maximum number of pages to collect. |
 
-- [Source · sdk/nodejs/src/crawl.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L37)
+- [Source · sdk/nodejs/src/crawl.ts:37](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L37)
 
 <a id="depth"></a>
 
@@ -227,7 +227,7 @@ depth(depthNum: number): this
 | --- | --- | --- | --- |
 | depthNum | number | Required | Maximum link-following depth from seed pages. |
 
-- [Source · sdk/nodejs/src/crawl.ts:42](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L42)
+- [Source · sdk/nodejs/src/crawl.ts:42](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L42)
 
 <a id="concurrency"></a>
 
@@ -247,7 +247,7 @@ concurrency(n: number): this
 | --- | --- | --- | --- |
 | n | number | Required | Count or index; see the method description. |
 
-- [Source · sdk/nodejs/src/crawl.ts:47](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L47)
+- [Source · sdk/nodejs/src/crawl.ts:47](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L47)
 
 <a id="delay"></a>
 
@@ -267,7 +267,7 @@ delay(seconds: number): this
 | --- | --- | --- | --- |
 | seconds | number | Required | Time in seconds; see the method-specific range and timing semantics. |
 
-- [Source · sdk/nodejs/src/crawl.ts:52](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L52)
+- [Source · sdk/nodejs/src/crawl.ts:52](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L52)
 
 <a id="field"></a>
 
@@ -289,7 +289,7 @@ field(name: string, selector: string, options?: { selectorType?: "css" | "xpath"
 | selector | string | Required | Selector evaluated against the fetched DOM. |
 | options | { selectorType?: "css" \| "xpath"; defaultVal?: string; extractType?: string; } \| undefined | Optional | Optional settings object. Its inline signature lists the accepted keys and types. |
 
-- [Source · sdk/nodejs/src/crawl.ts:57](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L57)
+- [Source · sdk/nodejs/src/crawl.ts:57](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L57)
 
 <a id="webhook"></a>
 
@@ -309,7 +309,7 @@ webhook(url: string): this
 | --- | --- | --- | --- |
 | url | string | Required | HTTP(S) source URL; verify the target is appropriate for your application. |
 
-- [Source · sdk/nodejs/src/crawl.ts:70](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L70)
+- [Source · sdk/nodejs/src/crawl.ts:70](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L70)
 
 <a id="respect-robots"></a>
 
@@ -329,7 +329,7 @@ respectRobots(enabled: boolean): this
 | --- | --- | --- | --- |
 | enabled | boolean | Required | Enable or disable this behavior. |
 
-- [Source · sdk/nodejs/src/crawl.ts:75](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L75)
+- [Source · sdk/nodejs/src/crawl.ts:75](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L75)
 
 <a id="cancel"></a>
 
@@ -345,7 +345,7 @@ Returns / value: void.
 cancel(): void
 ```
 
-- [Source · sdk/nodejs/src/crawl.ts:80](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L80)
+- [Source · sdk/nodejs/src/crawl.ts:80](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L80)
 
 <a id="schedule"></a>
 
@@ -367,7 +367,7 @@ schedule(intervalSeconds: number): void
 | --- | --- | --- | --- |
 | intervalSeconds | number | Required | Repeat interval in seconds. See lifecycle restrictions before scheduling. |
 
-- [Source · sdk/nodejs/src/crawl.ts:84](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L84)
+- [Source · sdk/nodejs/src/crawl.ts:84](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L84)
 
 <a id="run"></a>
 
@@ -383,7 +383,7 @@ Returns / value: Promise<DatasetResult[]>.
 run(): Promise<DatasetResult[]>
 ```
 
-- [Source · sdk/nodejs/src/crawl.ts:91](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/nodejs/src/crawl.ts#L91)
+- [Source · sdk/nodejs/src/crawl.ts:91](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/nodejs/src/crawl.ts#L91)
 
 <a id="errors"></a>
 

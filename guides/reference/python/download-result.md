@@ -26,7 +26,7 @@ Signatures and source locations are generated from the SDK wrappers. Clean snaps
 class DownloadResult
 ```
 
-- [sdk/python/crawlingo/download.py:16](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L16)
+- [sdk/python/crawlingo/download.py:16](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L16)
 
 <a id="members"></a>
 
@@ -62,7 +62,7 @@ Returns / value: str.
 url: str
 ```
 
-- [Source · sdk/python/crawlingo/download.py:19](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L19)
+- [Source · sdk/python/crawlingo/download.py:19](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L19)
 
 <a id="status"></a>
 
@@ -78,7 +78,7 @@ Returns / value: int.
 status: int
 ```
 
-- [Source · sdk/python/crawlingo/download.py:21](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L21)
+- [Source · sdk/python/crawlingo/download.py:21](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L21)
 
 <a id="bytes-written"></a>
 
@@ -94,7 +94,7 @@ Returns / value: int.
 bytes_written: int
 ```
 
-- [Source · sdk/python/crawlingo/download.py:23](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L23)
+- [Source · sdk/python/crawlingo/download.py:23](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L23)
 
 <a id="content-type"></a>
 
@@ -110,7 +110,7 @@ Returns / value: str.
 content_type: str
 ```
 
-- [Source · sdk/python/crawlingo/download.py:25](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L25)
+- [Source · sdk/python/crawlingo/download.py:25](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L25)
 
 <a id="suggested-filename"></a>
 
@@ -126,7 +126,7 @@ Returns / value: Optional[str].
 suggested_filename: Optional[str]
 ```
 
-- [Source · sdk/python/crawlingo/download.py:27](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L27)
+- [Source · sdk/python/crawlingo/download.py:27](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L27)
 
 <a id="resumed"></a>
 
@@ -142,7 +142,7 @@ Returns / value: bool.
 resumed: bool
 ```
 
-- [Source · sdk/python/crawlingo/download.py:29](https://github.com/Vamshavardhan50/crawlingo/blob/main/sdk/python/crawlingo/download.py#L29)
+- [Source · sdk/python/crawlingo/download.py:29](https://github.com/Vamshavardhan50/crawlingo/blob/03cedb4858a2354754435c195ac6cb46f7e84df0/sdk/python/crawlingo/download.py#L29)
 
 <a id="errors"></a>
 
